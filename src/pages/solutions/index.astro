@@ -159,7 +159,8 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
   </section>
 
   <!-- ============ HOW PARTNERSHIPS WORK (reveal panels) ============ -->
-  <section class="section">
+  <!-- No bottom padding: the evidence strip below carries the gap (56px). -->
+  <section class="section" style="padding-bottom: 0;">
     <div class="wrap">
       <h2>Simple to set up, runs on autopilot</h2>
 
@@ -396,6 +397,11 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
     letter-spacing: -0.03em;
     line-height: 1;
     color: var(--ink);
+  }
+  @media (max-width: 919px) {
+    /* Narrow screens: the caption wraps, so left-align it and center the number
+       against it; otherwise the number sits stranded at the far left. */
+    .annot__chip { text-align: left; align-items: center; gap: 12px; }
   }
   @media (min-width: 920px) {
     /* Dock the chip over the card corner on wide screens only. */
