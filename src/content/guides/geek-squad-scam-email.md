@@ -238,7 +238,7 @@ If your parent already called, the steps above are still theirs to take. Offer t
 
 </div>
 
-Knowing that line and using it when a $489.99 charge lands in your inbox are two different things. The scammers rehearse their side all day; most of us never rehearse ours. That's what we're building at ScamPrep: practice emails, texts and calls that feel like the real thing, with friendly coaching after a slip. [How it works](/how-it-works). For the bigger picture, including the accounts worth locking down together, see [how to protect your parent from scams](/guides/protect-your-parent-from-scams).
+Knowing that line and using it when a $489.99 charge lands in your inbox are two different things. The scammers rehearse their side all day; most of us never rehearse ours. That's what ScamPrep is: practice emails, texts and calls that feel like the real thing, with friendly coaching after a slip. [How it works](/how-it-works). For the bigger picture, including the accounts worth locking down together, see [how to protect your parent from scams](/guides/protect-your-parent-from-scams).
 
 ## How to report a fake Geek Squad email
 

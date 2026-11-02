@@ -196,4 +196,4 @@ The answer is a few agreed principles:
 - Anyone who says "don't tell your family" is a scammer
 - Anything that nags at you gets checked through a number you look up yourself
 
-But reading these rules isn't the same as having them ready when a kind, official-sounding voice is on the line. That's what we're building ScamPrep for: practice calls and messages that simulate real scams, with warm coaching if ever there's a slip, so the response is familiar when it counts. You invite, they opt in. [How it works](/how-it-works).
+But reading these rules isn't the same as having them ready when a kind, official-sounding voice is on the line. That's what ScamPrep is for: practice calls and messages that simulate real scams, with warm coaching if ever there's a slip, so the response is familiar when it counts. You invite, they opt in. [How it works](/how-it-works).

@@ -81,7 +81,7 @@ Each step is explained below, with what it does and what to expect.
 
 ## If you're the parent reading this
 
-Someone who loves you probably sent you this page. The people who run these scams are professionals, and they fool careful, intelligent people of every age, including people who study this for a living. What follows is a deal between two adults, and everything on this page is done together or not at all. (I'm the founder of ScamPrep, where we're building realistic scam practice for older adults who opt in. More on that near the end. The rest of this page is advice, not a product.)
+Someone who loves you probably sent you this page. The people who run these scams are professionals, and they fool careful, intelligent people of every age, including people who study this for a living. What follows is a deal between two adults, and everything on this page is done together or not at all. (I'm the founder of ScamPrep, which gives older adults who opt in realistic practice against scams. More on that near the end. The rest of this page is advice, not a product.)
 
 ## How to talk to your parent about scams
 
@@ -161,7 +161,7 @@ So instead of a bigger talk, build a small habit:
 - Every couple of weeks, ask: "Get any strange calls or texts lately?" Then look at them together, without tapping anything, and sort out which were scams.
 - Run the rule once as a practice call. Say so up front: "Let me be the fraud department for a second." You call about a problem with their account; they say out loud what they'd do, which is hang up and call the number on the back of the card. Nobody dials anything. It takes thirty seconds, and now it's something they've done, not only something they've heard.
 
-That habit is what we're building ScamPrep to make routine. You invite your parent, they opt in themselves, and they get practice scams by email, text and phone on no set schedule, friendly coaching the moment one catches them, and a report every three months on how they're doing. [How it works](/how-it-works). The kitchen-table version above costs nothing and is worth doing either way.
+That habit is what ScamPrep makes routine. You invite your parent, they opt in themselves, and they get practice scams by email, text and phone on no set schedule, friendly coaching the moment one catches them, and a report every three months on how they're doing. [How it works](/how-it-works). The kitchen-table version above costs nothing and is worth doing either way.
 
 ## Where protection ends and taking over begins
 
