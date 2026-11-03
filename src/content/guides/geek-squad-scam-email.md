@@ -79,7 +79,7 @@ sources:
     date: June 2026
   - publisher: Microsoft
     title: Protect yourself from tech support scams
-    url: https://support.microsoft.com/en-us/office/protect-yourself-from-tech-support-scams
+    url: https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks
   - publisher: FBI Internet Crime Complaint Center
     title: Tech support fraud (2018 public service announcement)
     url: https://www.ic3.gov/PSA/2018/PSA180328
@@ -205,7 +205,7 @@ Don't feel embarrassed or ashamed; you're far from the only person this has happ
     - **Payment app or money transfer service** (PayPal, Zelle, Western Union and the like): report it to that company too, not only your bank.
     - **Gift cards:** call the company that issued the cards and [ask for a refund](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed). Keep the cards and the receipts.
 3. **Lock your accounts from a clean device.** Change your email password first, then your bank's, then anywhere you reused the old one. Turn on two-step verification where it's offered. Don't wait for the computer to be fixed before doing this.
-4. **Clean up the computer.** Uninstall any program the caller had you install, which Microsoft says to do after [giving scammers access to your device](https://support.microsoft.com/en-us/office/protect-yourself-from-tech-support-scams). Then [update your security software, run a scan and delete anything it flags](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed). If you'd rather have help, go to someone you choose yourself. [Stores that sell computers offer in-person support](https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams), and that includes the real Geek Squad desk at a Best Buy store.
+4. **Clean up the computer.** Uninstall any program the caller had you install, which Microsoft says to do after [giving scammers access to your device](https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks). Then [update your security software, run a scan and delete anything it flags](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed). If you'd rather have help, go to someone you choose yourself. [Stores that sell computers offer in-person support](https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams), and that includes the real Geek Squad desk at a Best Buy store.
 5. **Keep everything.** Don't delete the email. Save the number they used, screenshots, and every transaction and reference number. The FBI asks tech support scam victims to [keep all original documentation](https://www.ic3.gov/PSA/2018/PSA180328).
 6. **Report it** ([see where, below](#how-to-report-a-fake-geek-squad-email)). If money went out, file at [ic3.gov](https://www.ic3.gov/) the same day if you can, with the transaction details. If you're 60+, or helping someone who is, the National Elder Fraud Hotline at [833-372-8311](https://ovc.ojp.gov/program/stop-elder-fraud/providing-help-restoring-hope) (weekdays 10 a.m. to 6 p.m. Eastern) can help with the rest.
 7. **Expect a follow-up call.** The FTC says scammers [buy, sell and trade lists](https://consumer.ftc.gov/articles/refund-and-recovery-scams) of people who have already been scammed successfully. If anyone calls offering to help you get your money back, hang up and call your bank on the number you know.

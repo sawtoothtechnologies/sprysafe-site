@@ -53,7 +53,7 @@ sources:
     date: updated February 2026
   - publisher: Apple Support
     title: Manage unknown callers on iPhone
-    url: https://support.apple.com/111106
+    url: https://support.apple.com/en-us/111106
   - publisher: Senior Medicare Patrol
     title: SMP national resource center (home page, with the toll-free number)
     url: https://smpresource.org/
@@ -151,7 +151,7 @@ Expect more calls for a while. Once you've engaged with one of these callers, ev
 
 Honest answer: you probably can't make them stop entirely, but you can make them quieter. Two things drive the volume. It's open enrollment season, and if you've ever stayed on the line with one of these callers, that number is worth more to them now.
 
-- **Send unknown numbers to voicemail.** On an iPhone, go to Settings, then Apps, then Phone, then [Screen Unknown Callers](https://support.apple.com/111106), and choose Silence. Calls from numbers not in your contacts are silenced and sent to voicemail, where a real caller can leave a message. Check whether your phone has a similar setting if it isn't an iPhone. Before you turn it on, save your doctors, pharmacy and family as contacts, so their calls still ring.
+- **Send unknown numbers to voicemail.** On an iPhone, go to Settings, then Apps, then Phone, then [Screen Unknown Callers](https://support.apple.com/en-us/111106), and choose Silence. Calls from numbers not in your contacts are silenced and sent to voicemail, where a real caller can leave a message. Check whether your phone has a similar setting if it isn't an iPhone. Before you turn it on, save your doctors, pharmacy and family as contacts, so their calls still ring.
 - **Ask your phone company what it can block.** The FCC suggests [talking to your carrier about call blocking tools](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts) and checking what your phone can do on its own.
 - **Register with the Do Not Call list.** It's free at [donotcall.gov](https://www.donotcall.gov/) or 1-888-382-1222, calling from the number you want to register. The FCC describes it as a list that legitimate telemarketers agree not to call. It won't stop a scammer, and it won't tell you whether a given caller is real, but it does thin out the legitimate sales calls so the rest stand out.
 - **Don't press anything, and don't call back.** The FTC says [don't press a number](https://consumer.ftc.gov/articles/how-block-unwanted-calls), which can lead to more robocalls, and don't call back. You'll see advice online to answer and waste the caller's time until they give up. I'd skip it. Every call you take tells them the number is live.

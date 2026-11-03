@@ -3,6 +3,26 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import { faqs } from '../data/faqs.js';
+
+// FAQ answers allow inline HTML; schema.org wants plain text. Paragraph breaks
+// become spaces, inline tags are dropped without adding whitespace.
+const plainText = (html) =>
+  html
+    .replace(/<\/(p|li|ul|ol)>/g, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+// Built from the same data the page renders, so the schema cannot drift.
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: plainText(item.a) },
+  })),
+};
 ---
 
 <Base
@@ -10,6 +30,10 @@ import { faqs } from '../data/faqs.js';
   shareTitle="Questions about consent, safety and cost"
   description="How consent works, how often practice scams arrive, what the quarterly Resilience Report shows, and what it costs."
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
   <section class="section" style="padding-bottom: 0;">
     <div class="wrap prose">
       <p class="kicker">Fair questions, honest answers</p>

@@ -193,7 +193,7 @@ That reaction is normal, and it will pass. If it's weighing on you, talk to some
 ## In the next few weeks
 
 - Check your bank and card statements every week for a couple of months, and report anything odd the day you see it.
-- Pull your free credit reports at [AnnualCreditReport.com](https://www.annualcreditreport.com/).
+- Pull your free credit reports at [AnnualCreditReport.com](https://www.annualcreditreport.com/index.action).
 - Set up a password manager, and turn on a passkey or two-step verification for your email and bank, where they offer it.
 - Make your social media profiles visible to friends only.
 - Keep your notes and reference numbers in one place, in case a bank or investigator calls back. (Before you answer their questions, hang up and call them back on a number you look up.)
