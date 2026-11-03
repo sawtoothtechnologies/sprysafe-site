@@ -504,28 +504,92 @@ test.describe('consent form', () => {
     await expect(page.locator('#name')).toHaveValue('Carol Jones');
   });
 
+  test('the page stays focused: logo-only header, what-to-expect and privacy links', async ({ page }) => {
+    await page.goto('/consent');
+    await expect(page.locator('.site-header .logo')).toBeVisible();
+    await expect(page.locator('#site-nav')).toHaveCount(0);
+    await expect(page.locator('.menu-toggle')).toHaveCount(0);
+    await expect(page.locator('main a[href="/what-to-expect"]')).toBeVisible();
+    await expect(page.locator('main a[href="/privacy"]')).toBeVisible();
+  });
+
   test('a bare visit leaves the fields blank and the page still works', async ({ page }) => {
     await page.goto('/consent');
     for (const id of ['#name', '#email', '#phone']) await expect(page.locator(id)).toHaveValue('');
     await expect(page.locator('#intro')).toContainText('You signed up for ScamPrep');
   });
 
-  test('all three channel boxes start checked', async ({ page }) => {
+  test('the all-channels box starts checked, with the three behind the caret also checked', async ({ page }) => {
     await page.goto(INVITE);
+    await expect(page.locator('#channel_all')).toBeChecked();
+    await expect(page.locator('#channel_email')).toBeHidden();
+    await page.locator('#channels summary').click();
     for (const id of ['#channel_email', '#channel_text', '#channel_call']) {
+      await expect(page.locator(id)).toBeVisible();
       await expect(page.locator(id)).toBeChecked();
     }
+  });
+
+  test('the all-channels box drives the three, and any uncheck turns it off', async ({ page }) => {
+    await page.goto('/consent');
+    await page.waitForLoadState('domcontentloaded');
+    // Unchecking the one box opens the list so the person can pick.
+    await page.locator('label[for="channel_all"]').click();
+    await expect(page.locator('#channels')).toHaveAttribute('open', '');
+    for (const id of ['#channel_email', '#channel_text', '#channel_call']) await expect(page.locator(id)).not.toBeChecked();
+    // Checking it again checks all three.
+    await page.locator('label[for="channel_all"]').click();
+    for (const id of ['#channel_email', '#channel_text', '#channel_call']) await expect(page.locator(id)).toBeChecked();
+    // Unchecking any single channel turns the all-channels box off.
+    await page.locator('label[for="channel_text"]').click();
+    await expect(page.locator('#channel_all')).not.toBeChecked();
+    // Re-checking the last one turns it back on.
+    await page.locator('label[for="channel_text"]').click();
+    await expect(page.locator('#channel_all')).toBeChecked();
+  });
+
+  test('no channels at all is blocked and nothing is sent', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await page.goto(INVITE);
+    await page.waitForLoadState('domcontentloaded');
+    await page.locator('label[for="channel_all"]').click();
+    await submit(page);
+    await page.waitForTimeout(500);
+    expect(sent.length).toBe(0);
+    await expect(page.locator('#form-error')).toBeVisible();
+    await expect(page.locator('#form-error')).toContainText('at least one practice channel');
   });
 
   test('the report question names the buyer, and buyer=self or no buyer hides it', async ({ page }) => {
     await page.goto(INVITE);
     await expect(page.locator('#report-field')).toBeVisible();
-    await expect(page.locator('#report-field legend')).toContainText('Share my quarterly Resilience Report with Sarah');
-    await expect(page.locator('#share_yes')).toBeChecked();
+    await expect(page.locator('#report-field label')).toContainText('Allow Sarah to see my quarterly Resilience Report');
+    await expect(page.locator('#share_report')).toBeChecked();
     await page.goto('/consent?buyer=self');
     await expect(page.locator('#report-field')).toBeHidden();
     await page.goto('/consent');
     await expect(page.locator('#report-field')).toBeHidden();
+  });
+
+  test('the info button explains the Resilience Report', async ({ page }) => {
+    await page.goto(INVITE);
+    await expect(page.locator('#report-tip')).toBeHidden();
+    await page.locator('.info__btn').click();
+    await expect(page.locator('#report-tip')).toBeVisible();
+    await expect(page.locator('#report-tip')).toContainText('Every three months');
+    await page.keyboard.press('Escape');
+    await page.mouse.move(0, 0); // on a mouse, hovering the icon also shows the tip
+    await expect(page.locator('#report-tip')).toBeHidden();
+  });
+
+  test('unchecking the share box records an explicit No', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await page.goto(INVITE);
+    await page.waitForLoadState('domcontentloaded');
+    await page.locator('label[for="share_report"]').click();
+    await submit(page);
+    await expect(page.locator('h1')).toHaveText("You're enrolled");
+    expect(fieldsOf(sent[0]).share_report).toBe('No');
   });
 
   test('empty required fields are blocked and nothing is sent', async ({ page }) => {
@@ -554,6 +618,7 @@ test.describe('consent form', () => {
       channel_email: 'Yes', channel_text: 'Yes', channel_call: 'Yes', share_report: 'Yes',
     });
     expect(f._gotcha, 'the empty honeypot must be left out').toBeUndefined();
+    expect(f.channel_all, 'the all-channels convenience box is not part of the record').toBeUndefined();
   });
 
   test('an unchecked channel is left out, and no buyer means no report answer', async ({ page }) => {
@@ -562,12 +627,15 @@ test.describe('consent form', () => {
     await page.fill('#name', 'Carol');
     await page.fill('#email', 'carol@example.com');
     await page.fill('#phone', '2085551234');
+    await page.locator('#channels summary').click();
     await page.locator('label[for="channel_call"]').click();
+    await expect(page.locator('#channel_all')).not.toBeChecked();
     await submit(page);
     await expect(page.locator('h1')).toHaveText("You're enrolled");
     const f = fieldsOf(sent[0]);
     expect(f).toMatchObject({ channel_email: 'Yes', channel_text: 'Yes' });
     expect(f.channel_call, 'unchecked phone-call channel must not be sent').toBeUndefined();
+    expect(f.channel_all, 'the all-channels convenience box is not part of the record').toBeUndefined();
     expect(f.share_report, 'self signup has nobody to share the report with').toBeUndefined();
     expect(f.buyer, 'no buyer was given, so none is sent').toBeUndefined();
   });
@@ -608,6 +676,122 @@ test.describe('consent form', () => {
     await page.waitForTimeout(800);
     expect(posted).toBe(true);
     await ctx.close();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Welcome form: a "Myself" recipient consents in place (Formspree is mocked)
+// ---------------------------------------------------------------------------
+test.describe('welcome form self-enrollment', () => {
+  const capture = async (page, reply) => {
+    const sent = [];
+    await page.route('https://formspree.io/**', async (route) => {
+      sent.push(route.request().postData() || '');
+      return reply(route);
+    });
+    return sent;
+  };
+  const ok = (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  const fieldsOf = (body) => {
+    const out = {};
+    for (const m of body.matchAll(/name="([^"]+)"\r\n\r\n([\s\S]*?)\r\n--/g)) out[m[1]] = m[2];
+    if (!Object.keys(out).length) for (const [k, v] of new URLSearchParams(body)) out[k] = v;
+    return out;
+  };
+  const fillPerson = async (page, n, p) => {
+    await page.fill(`#person_${n}_first`, p.first);
+    await page.fill(`#person_${n}_last`, p.last);
+    await page.fill(`#person_${n}_email`, p.email);
+    if (p.cell) await page.fill(`#person_${n}_cell`, p.cell);
+    await page.selectOption(`#person_${n}_relationship`, p.rel);
+  };
+  const start = async (page) => {
+    await page.goto('/welcome');
+    await page.waitForLoadState('domcontentloaded');
+    await page.fill('#buyer_email', 'buyer@example.com');
+  };
+  const submit = (page) => page.locator('#welcome-form button[type=submit]').click();
+
+  test('choosing Myself reveals the channel consent inside the card', async ({ page }) => {
+    await start(page);
+    await expect(page.locator('[data-role="self-consent"]')).toBeHidden();
+    await expect(page.locator('#self-terms')).toBeHidden();
+    await page.selectOption('#person_1_relationship', 'Myself');
+    await expect(page.locator('[data-role="self-consent"]')).toBeVisible();
+    await expect(page.locator('#person_1_channel_all')).toBeChecked();
+    await expect(page.locator('#self-terms')).toBeVisible();
+    await expect(page.locator('#self-terms')).toContainText('you agree to receive practice emails');
+    await page.selectOption('#person_1_relationship', 'Parent');
+    await expect(page.locator('[data-role="self-consent"]')).toBeHidden();
+    await expect(page.locator('#self-terms')).toBeHidden();
+  });
+
+  test('a self-only enrollment consents in place and shows enrolled-now language', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await start(page);
+    await fillPerson(page, 1, { first: 'Carol', last: 'Jones', email: 'carol@example.com', cell: '2085551234', rel: 'Myself' });
+    await submit(page);
+    await expect(page.locator('#done')).toBeVisible();
+    await expect(page.locator('#intro')).toContainText("You're enrolled");
+    await expect(page.locator('#intro')).not.toContainText('invite');
+    await expect(page.locator('#talking-points')).toBeHidden();
+    await expect(page.locator('#next-invite')).toBeHidden();
+    const f = fieldsOf(sent[0]);
+    expect(f).toMatchObject({
+      person_1_channel_email: 'Yes', person_1_channel_text: 'Yes', person_1_channel_call: 'Yes',
+      consent_version: 'v1',
+    });
+    expect(f.person_1_channel_all, 'the all-channels convenience box is not part of the record').toBeUndefined();
+  });
+
+  test('text and call consent needs a cell number; email-only works without one', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await start(page);
+    await fillPerson(page, 1, { first: 'Carol', last: 'Jones', email: 'carol@example.com', rel: 'Myself' });
+    await submit(page);
+    await page.waitForTimeout(400);
+    expect(sent.length).toBe(0);
+    await expect(page.locator('#form-error')).toContainText('cell number');
+    await page.locator('#person_1_body details summary').click();
+    await page.locator('label[for="person_1_channel_text"]').click();
+    await page.locator('label[for="person_1_channel_call"]').click();
+    await expect(page.locator('#person_1_channel_all')).not.toBeChecked();
+    await submit(page);
+    await expect(page.locator('#done')).toBeVisible();
+    const f = fieldsOf(sent[0]);
+    expect(f.person_1_channel_email).toBe('Yes');
+    expect(f.person_1_channel_text).toBeUndefined();
+    expect(f.person_1_channel_call).toBeUndefined();
+  });
+
+  test('an enrollment for someone else sends no channel fields and keeps invite language', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await start(page);
+    await fillPerson(page, 1, { first: 'Mary', last: 'Jones', email: 'mary@example.com', rel: 'Parent' });
+    await submit(page);
+    await expect(page.locator('#done')).toBeVisible();
+    await expect(page.locator('#intro')).toContainText("We'll email Mary an invite shortly from hello@getscamprep.com");
+    const f = fieldsOf(sent[0]);
+    for (const k of ['person_1_channel_email', 'person_1_channel_text', 'person_1_channel_call', 'consent_version']) {
+      expect(f[k], `${k} must not be sent for someone who consents by invite`).toBeUndefined();
+    }
+    expect(await page.locator('#message').inputValue()).not.toContain('signed up too');
+  });
+
+  test('buyer plus parent: enrolled plus invite language, and the heads-up says so', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await start(page);
+    await fillPerson(page, 1, { first: 'Carol', last: 'Jones', email: 'carol@example.com', cell: '2085551234', rel: 'Myself' });
+    await page.locator('#add-person').click();
+    await fillPerson(page, 2, { first: 'Mary', last: 'Jones', email: 'mary@example.com', rel: 'Parent' });
+    await submit(page);
+    await expect(page.locator('#done')).toBeVisible();
+    await expect(page.locator('#intro')).toContainText("You're enrolled. We'll email Mary an invite shortly from hello@getscamprep.com");
+    await expect(page.locator('#next-invite')).toContainText("You're already enrolled");
+    expect(await page.locator('#message').inputValue()).toContain("I've signed up too, so we'll both be practicing");
+    const f = fieldsOf(sent[0]);
+    expect(f).toMatchObject({ person_1_channel_email: 'Yes', consent_version: 'v1' });
+    expect(f.person_2_channel_email, 'the parent consents on /consent, not here').toBeUndefined();
   });
 });
 

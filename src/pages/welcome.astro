@@ -22,6 +22,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   title="Welcome | ScamPrep"
   description="Finish setting up ScamPrep. Tell us who's enrolling, and we'll email each person a short invite to say yes."
   noindex
+  noHeaderNav
 >
   <section class="section welcome">
     <div class="wrap welcome__wrap">
@@ -89,6 +90,12 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
             </div>
           </details>
 
+          <p class="self-consent__terms" id="self-terms" hidden>
+            By selecting "Finish setup," you agree to receive practice emails, texts
+            and calls from ScamPrep yourself, on the channels you checked above. You
+            can stop any channel, or unenroll entirely, at any time by emailing
+            <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>.
+          </p>
           <button class="btn btn--primary welcome__submit" type="submit" id="submit">Finish setup</button>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
@@ -184,6 +191,35 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
             <option>Other family</option>
             <option>Friend</option>
           </select>
+        </div>
+        <!-- Enrolling yourself: you're already here, so you consent in place and
+             no invite email is sent. Mirrors the channel controls on /consent. -->
+        <div class="self-consent" data-role="self-consent" hidden>
+          <p class="self-consent__label">Your practice channels</p>
+          <label class="choice" data-for="channel_all">
+            <input type="checkbox" data-name="channel_all" value="Yes" checked />
+            <span>Receive practice through all channels (recommended)</span>
+          </label>
+          <details class="channels">
+            <summary class="channels__summary">
+              Choose channels individually
+              <svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="channels__list">
+              <label class="choice" data-for="channel_email">
+                <input type="checkbox" data-name="channel_email" value="Yes" checked />
+                <span>Email</span>
+              </label>
+              <label class="choice" data-for="channel_text">
+                <input type="checkbox" data-name="channel_text" value="Yes" checked />
+                <span>Text message</span>
+              </label>
+              <label class="choice" data-for="channel_call">
+                <input type="checkbox" data-name="channel_call" value="Yes" checked />
+                <span>Phone call</span>
+              </label>
+            </div>
+          </details>
         </div>
         <button type="button" class="person__remove">
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M5.5 5.5l.8 10.6a1 1 0 0 0 1 .9h5.4a1 1 0 0 0 1-.9l.8-10.6M8.5 8.5v5.5M11.5 8.5v5.5" /></svg>
@@ -289,11 +325,20 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   };
 
   // The heads-up box only makes sense when someone other than the buyer is enrolling.
+  // A "Myself" card consents in place: its channel controls and the agreement
+  // line above the button appear, and no invite email goes to the buyer.
   const update = () => {
+    cards().forEach((c) => {
+      const block = c.querySelector<HTMLElement>('[data-role="self-consent"]');
+      if (block) block.hidden = (c.querySelector('select') as HTMLSelectElement).value !== 'Myself';
+    });
+    $('self-terms').hidden = !relationships().includes('Myself');
     const self = allMyself() && relationships().every((r) => r !== '');
     headsUp.hidden = self;
     if (self) waitBox.checked = false;
   };
+  const channelBoxesOf = (card: HTMLElement) =>
+    ['channel_email', 'channel_text', 'channel_call'].map((n) => card.querySelector(`[data-name="${n}"]`) as HTMLInputElement);
 
   const addPerson = (focus: boolean) => {
     if (cards().length >= max) return;
@@ -312,6 +357,18 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
       else openOnly(card);
     });
     card.querySelector('select')!.addEventListener('change', update);
+    // One box covers all three channels, like /consent: unchecking it opens the
+    // list to pick from; unchecking any one channel turns the one box off.
+    const allBox = card.querySelector('[data-name="channel_all"]') as HTMLInputElement;
+    const chans = channelBoxesOf(card);
+    const list = card.querySelector('details.channels') as HTMLDetailsElement;
+    allBox.addEventListener('change', () => {
+      chans.forEach((b) => { b.checked = allBox.checked; });
+      if (!allBox.checked) list.open = true;
+    });
+    chans.forEach((b) => b.addEventListener('change', () => {
+      allBox.checked = chans.every((x) => x.checked);
+    }));
     people.appendChild(card);
     renumber();
     openOnly(card);
@@ -360,6 +417,24 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     }
     const myselfCount = relationships().filter((r) => r === 'Myself').length;
     if (!first && myselfCount > 1) message = 'Only one recipient can be "Myself." Please check the relationships.';
+    // A "Myself" card is a consent: it needs at least one channel, and a cell
+    // number when text or phone practice is checked.
+    const selfCard = cards().find((c) => valueOf(c, 'relationship') === 'Myself');
+    if (!first && !message && selfCard) {
+      const [email, text, call] = channelBoxesOf(selfCard);
+      const cell = selfCard.querySelector('[data-name="cell"]') as HTMLInputElement;
+      if (![email, text, call].some((b) => b.checked)) {
+        message = 'Please choose at least one practice channel for yourself.';
+        selfCard.querySelector('[data-name="channel_all"]')!.closest('.choice')!.classList.add('field-error');
+        (selfCard.querySelector('details.channels') as HTMLDetailsElement).open = true;
+        openOnly(selfCard);
+      } else if ((text.checked || call.checked) && !cell.value.trim()) {
+        message = 'Add your cell number so practice texts and calls can reach you, or uncheck those channels.';
+        cell.classList.add('field-error');
+        openOnly(selfCard);
+        cell.focus();
+      }
+    }
     if (first) {
       const card = first.closest('fieldset.person') as HTMLElement | null;
       if (card) openOnly(card);
@@ -392,29 +467,33 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     const list = cards().map((c) => ({ name: valueOf(c, 'first'), self: valueOf(c, 'relationship') === 'Myself' }));
     const others = list.filter((p) => !p.self).map((p) => p.name);
     const hasSelf = list.some((p) => p.self);
-    const who = joinNames([...(hasSelf ? ['you'] : []), ...others]);
-    const invites = list.length > 1 ? 'invites' : 'an invite';
+    const invites = others.length > 1 ? 'invites' : 'an invite';
     const from = 'from hello@getscamprep.com';
+    // A "Myself" card consented on this page, so no invite goes to the buyer:
+    // the intro confirms their enrollment, and invites are for the others only.
     let text: string;
     if (!others.length) {
-      text = `We'll email you an invite shortly ${from}.`;
-    } else if (waitBox.checked && hasSelf) {
-      text = `We'll email you an invite shortly, then wait a day before emailing ${joinNames(others)}. Invites come ${from}.`;
+      text = `You're enrolled. Your first practice will arrive sometime in the next couple of weeks, and you won't know it's us until afterward.`;
+    } else if (hasSelf && waitBox.checked) {
+      text = `You're enrolled. We'll wait a day, then email ${joinNames(others)} ${invites} ${from}.`;
+    } else if (hasSelf) {
+      text = `You're enrolled. We'll email ${joinNames(others)} ${invites} shortly ${from}.`;
     } else if (waitBox.checked) {
-      text = `We'll wait a day, then email ${who} ${invites} ${from}.`;
+      text = `We'll wait a day, then email ${joinNames(others)} ${invites} ${from}.`;
     } else {
-      text = `We'll email ${who} ${invites} shortly ${from}.`;
+      text = `We'll email ${joinNames(others)} ${invites} shortly ${from}.`;
     }
     // Heads-up message, addressed to everyone else on the form by first name.
     if (others.length) {
-      $<HTMLTextAreaElement>('message').value = headsUpMessage(joinNames(others));
+      const together = hasSelf ? (others.length > 1 ? "we'll all be practicing" : "we'll both be practicing") : '';
+      $<HTMLTextAreaElement>('message').value = headsUpMessage(joinNames(others), together);
       syncText();
     }
-    // Someone enrolling only themselves gets next steps written to them.
+    // Someone enrolling only themselves is done: no invites, just what comes next.
     if (!others.length) {
-      $('next-invite').innerHTML = '<strong>Your invite comes</strong> from hello@getscamprep.com. Nothing starts until you say yes.';
+      $('next-invite').hidden = true;
       $('next-noyes').hidden = true;
-      $('next-practice').innerHTML = '<strong>Practice begins</strong> with a short scam briefing a few days after you say yes, followed by 4 to 6 drills a month through your chosen channels: email, text, or phone. Drills arrive on no set schedule.';
+      $('next-practice').innerHTML = '<strong>Practice begins</strong> with a short scam briefing in the next few days, followed by 4 to 6 drills a month through the channels you chose. Drills arrive on no set schedule.';
       $('next-report').innerHTML = '<strong>Every three months,</strong> you get a Resilience Report showing what you\'ve caught.';
     }
     // One other person: singular wording, so the steps don't read as if there were a crowd.
@@ -423,6 +502,15 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
       $('next-noyes').innerHTML = '<strong>If they haven\'t said yes within a week,</strong> we\'ll let you know. If they haven\'t accepted after 21 days, we\'ll refund you in full.';
       $('next-practice').innerHTML = '<strong>Practice begins</strong> with a short scam briefing a few days after they say yes, followed by 4 to 6 drills a month through their chosen channels: email, text, or phone. Drills arrive on no set schedule.';
       $('next-report').innerHTML = '<strong>Every three months,</strong> they get a Resilience Report showing what they\'ve caught, and you get a copy if they choose to share it.';
+    }
+    // The buyer plus others: the buyer is already enrolled, the invites are for the rest.
+    if (hasSelf && others.length) {
+      $('next-invite').innerHTML = others.length === 1
+        ? '<strong>They get an invite</strong> from hello@getscamprep.com. Nothing starts for them until they say yes, and we\'ll email you when they do. You\'re already enrolled, so no invite for you.'
+        : '<strong>Each of them gets an invite</strong> from hello@getscamprep.com. Nothing starts for them until they say yes, and we\'ll email you when they do. You\'re already enrolled, so no invite for you.';
+      if (others.length === 1) {
+        $('next-noyes').innerHTML = '<strong>If they haven\'t said yes within a week,</strong> we\'ll let you know. If they haven\'t accepted after 21 days, we\'ll refund you for their spot.';
+      }
     }
     $('kicker').textContent = "You're all set";
     $('heading').textContent = "Thanks, that's everything we need";
@@ -435,9 +523,12 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     $('heading').focus({ preventScroll: true });
   };
 
-  // Heads-up message: editable, then copy it or open the phone's messages app with it filled in.
-  const headsUpMessage = (names: string) =>
-    `Hi ${names}, I thought you might like ScamPrep. It sends practice scam messages and short alerts to help you spot scams. ` +
+  // Heads-up message: editable, then copy it or open the phone's messages app with it
+  // filled in. When the buyer enrolled themself too, the message says so: joining
+  // them is a warmer ask than signing them up.
+  const headsUpMessage = (names: string, together: string) =>
+    `Hi ${names}, I thought you might like ScamPrep. It sends practice scam messages and short alerts to help you stay immune to scams, even as they get more cunning. ` +
+    (together ? `I've signed up too, so ${together}. ` : '') +
     `You'll get an invitation from hello@getscamprep.com. It's your choice to accept your invite, and nothing starts unless you say yes. ` +
     `Here's how it works: getscamprep.com/what-to-expect`;
   const messageBox = $<HTMLTextAreaElement>('message');
@@ -473,6 +564,16 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     }
     data.set('wait_a_day', waitBox.checked && !headsUp.hidden ? 'Yes' : 'No');
     data.set('people_count', String(cards().length));
+    // Channel fields are a consent record, so they belong to "Myself" cards only;
+    // for everyone else the channels are chosen on /consent, from their invite.
+    // The all-channels box itself is a convenience, never part of the record.
+    cards().forEach((c, i) => {
+      if (valueOf(c, 'relationship') !== 'Myself') {
+        for (const n of ['channel_email', 'channel_text', 'channel_call']) data.delete(`person_${i + 1}_${n}`);
+      }
+    });
+    for (const k of Array.from(data.keys())) if (/_channel_all$/.test(k)) data.delete(k);
+    if (relationships().includes('Myself')) data.set('consent_version', 'v1');
     let res: Response | null = null;
     try {
       res = await send(data);
@@ -557,7 +658,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   .person__summary { flex: 1; min-width: 0; color: var(--gray-700); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .person.is-open .person__summary { visibility: hidden; }
   .is-single .person__toggle { cursor: default; }
-  .is-single .chev { display: none; }
+  .is-single .person__toggle .chev { display: none; }
   .person__body { display: none; clear: both; padding: 2px 20px 8px; }
   .person.is-open .person__body { display: block; }
   /* Small, muted, and clearly a delete: trash icon, outline button. */
@@ -581,7 +682,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   .person__remove[hidden] { display: none; }
 
   .chev { flex: none; margin-left: auto; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
-  .person.is-open .chev, .tailor[open] .chev { transform: rotate(180deg); }
+  .person.is-open .person__toggle .chev, .tailor[open] .chev { transform: rotate(180deg); }
 
   .add-row { margin: 4px 0 0; }
   .add-btn { display: inline-flex; align-items: center; gap: 8px; padding-left: 22px; padding-right: 24px; }
@@ -605,6 +706,49 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   .heads-up__text strong { color: var(--ink); }
   .heads-up input { width: 22px; height: 22px; flex: none; accent-color: var(--ink); margin: 1px 0 0; }
   #heads-up[hidden] + .tailor { margin-top: 28px; }
+
+  /* Enrolling yourself: consent controls inside the recipient card, mirroring /consent.
+     One box covers all channels; the three sit behind the caret. */
+  .self-consent { margin: 2px 0 20px; }
+  .self-consent[hidden] { display: none; }
+  .self-consent__label { font-weight: 700; margin: 0 0 8px; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    margin: 0 0 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-ctrl);
+    /* The card behind these rows is already lit (glow), so an unchecked row stays
+       warm and translucent rather than flashing to white; the amber line and the
+       checkmark carry the checked state. */
+    background: rgba(255, 255, 255, 0.45);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .choice:has(input:checked) { background: var(--glow); border-color: var(--amber); }
+  .choice input { width: 22px; height: 22px; flex: none; accent-color: var(--ink); margin: 0; font: inherit; }
+  .choice.field-error { border-color: var(--alert); box-shadow: 0 0 0 3px rgba(179, 54, 46, 0.12); }
+  .channels__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0;
+    list-style: none;
+    cursor: pointer;
+    color: var(--gray-700);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .channels__summary::-webkit-details-marker { display: none; }
+  .channels[open] .chev { transform: rotate(180deg); }
+  .channels__list { padding: 6px 0 2px; }
+  .self-consent__terms { font-size: 1rem; line-height: 1.55; color: var(--gray-700); margin: 0 0 18px; }
+  .self-consent__terms[hidden] { display: none; }
+  .self-consent__terms a { color: var(--ink); }
 
   /* Optional tailoring questions, closed by default. */
   .tailor { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-bg); margin: 0 0 28px; }

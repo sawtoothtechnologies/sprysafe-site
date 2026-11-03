@@ -20,6 +20,7 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
   title="Consent | ScamPrep"
   description="Confirm that you'd like to receive ScamPrep practice scams and scam alerts by email, text and phone. Nothing is sent until you say yes."
   noindex
+  noHeaderNav
 >
   <section class="section consent">
     <div class="wrap consent__wrap">
@@ -27,10 +28,14 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
       <p class="lede" id="intro">
         <span id="intro-who">You signed up for ScamPrep.</span>
         ScamPrep sends realistic practice scams (by email, text and phone) and
-        real-time scam alerts.
+        real-time scam alerts. Practice arrives 4 to 6 times a month, on no set
+        schedule.
       </p>
 
       <div id="setup">
+        <p class="consent__expect">
+          Want the full picture first? <a href="/what-to-expect">See what to expect</a>.
+        </p>
         <form class="form-card consent__form" id="consent-form" method="POST" action={FORM_ACTION} novalidate>
           <input type="hidden" name="_subject" value="ScamPrep consent confirmed" />
           <input type="hidden" name="form" value="consent" />
@@ -55,37 +60,58 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
             <input type="tel" id="phone" name="phone" autocomplete="tel" required />
           </div>
 
-          <fieldset class="choice-group">
-            <legend>We strongly recommend practice on all three channels. Uncheck any you'd rather skip.</legend>
-            <label class="choice" for="channel_email">
-              <input type="checkbox" id="channel_email" name="channel_email" value="Yes" checked />
-              <span>Email</span>
+          <hr class="section-rule" />
+          <section class="choice-group">
+            <h2 class="consent__h2">Communication channels</h2>
+            <label class="choice choice--all" for="channel_all">
+              <input type="checkbox" id="channel_all" name="channel_all" value="Yes" checked />
+              <span>Receive practice through all channels (recommended)</span>
             </label>
-            <label class="choice" for="channel_text">
-              <input type="checkbox" id="channel_text" name="channel_text" value="Yes" checked />
-              <span>Text message</span>
-            </label>
-            <label class="choice" for="channel_call">
-              <input type="checkbox" id="channel_call" name="channel_call" value="Yes" checked />
-              <span>Phone call</span>
-            </label>
-          </fieldset>
+            <!-- A plain details element, so the list opens without JavaScript too.
+                 The script also opens it when the all-channels box is unchecked. -->
+            <details class="channels" id="channels">
+              <summary class="channels__summary">
+                Choose channels individually
+                <svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </summary>
+              <div class="channels__list">
+                <label class="choice" for="channel_email">
+                  <input type="checkbox" id="channel_email" name="channel_email" value="Yes" checked />
+                  <span>Email</span>
+                </label>
+                <label class="choice" for="channel_text">
+                  <input type="checkbox" id="channel_text" name="channel_text" value="Yes" checked />
+                  <span>Text message</span>
+                </label>
+                <label class="choice" for="channel_call">
+                  <input type="checkbox" id="channel_call" name="channel_call" value="Yes" checked />
+                  <span>Phone call</span>
+                </label>
+              </div>
+            </details>
+          </section>
 
-          <fieldset class="choice-group" id="report-field" hidden>
-            <legend>Share my quarterly Resilience Report with <span id="report-buyer">them</span></legend>
-            <label class="choice" for="share_yes">
-              <input type="radio" id="share_yes" name="share_report" value="Yes" checked />
-              <span>Yes</span>
+          <!-- Only shown when someone else signed the person up; a self signup has
+               nobody to share the report with, so the whole section stays hidden. -->
+          <div id="report-field" hidden>
+            <hr class="section-rule" />
+            <div class="h2-row">
+              <h2 class="consent__h2">Resilience Report recipients</h2>
+              <span class="info">
+                <button type="button" class="info__btn" aria-expanded="false" aria-label="What is the Resilience Report?"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" /><path d="M10 9v5" /><circle class="dot" cx="10" cy="6" r="1.1" /></svg></button>
+                <span class="info__tip" role="tooltip" id="report-tip">Every three months, ScamPrep sends you a short report of the practice that arrived and what you caught. This shares a copy with the person who signed you up.</span>
+              </span>
+            </div>
+            <label class="choice" for="share_report">
+              <input type="checkbox" id="share_report" name="share_report" value="Yes" checked />
+              <span>Allow <span id="report-buyer">them</span> to see my quarterly Resilience Report</span>
             </label>
-            <label class="choice" for="share_no">
-              <input type="radio" id="share_no" name="share_report" value="No" />
-              <span>No</span>
-            </label>
-          </fieldset>
+          </div>
 
+          <hr class="section-rule" />
           <p class="consent__terms">
-            By selecting "Yes, enroll me," I agree to receive practice emails, texts
-            and calls from ScamPrep on the channels checked above. I can stop any
+            By selecting "Yes, enroll me," you agree to receive practice emails, texts
+            and calls from ScamPrep on the channels checked above. You can stop any
             channel, or unenroll entirely, at any time by emailing
             <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>.
           </p>
@@ -93,6 +119,10 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
           <button class="btn btn--primary consent__submit" type="submit" id="submit">Yes, enroll me!</button>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
+        <p class="footnote consent__privacy">
+          We use these details strictly to run ScamPrep for you.
+          Read our <a href="/privacy">privacy policy</a> and <a href="/promise">promise</a>.
+        </p>
       </div>
 
       <div id="done" hidden>
@@ -129,6 +159,32 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
     $('report-field').hidden = false;
   }
 
+  // One box covers all three channels. Unchecking it opens the list so the person
+  // can pick; unchecking any one channel turns the all-channels box off too.
+  const allBox = $<HTMLInputElement>('channel_all');
+  const channelBoxes = ['channel_email', 'channel_text', 'channel_call'].map((id) => $<HTMLInputElement>(id));
+  const channelList = $<HTMLDetailsElement>('channels');
+  allBox.addEventListener('change', () => {
+    channelBoxes.forEach((b) => { b.checked = allBox.checked; });
+    if (!allBox.checked) channelList.open = true;
+  });
+  channelBoxes.forEach((b) => b.addEventListener('change', () => {
+    allBox.checked = channelBoxes.every((x) => x.checked);
+  }));
+
+  // Info icon: hover shows the tip on a mouse; a tap or click toggles it, so it
+  // works on phones too. Tapping elsewhere or pressing Escape closes it.
+  const closeTips = (except?: Element) =>
+    document.querySelectorAll('.info__btn[aria-expanded="true"]').forEach((b) => {
+      if (b !== except) b.setAttribute('aria-expanded', 'false');
+    });
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest('.info__btn');
+    closeTips(btn || undefined);
+    if (btn) btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTips(); });
+
   // Plain-language checks, shown in one place, instead of the browser's own bubbles.
   const validate = (): string | null => {
     form.querySelectorAll('.field-error').forEach((el) => el.classList.remove('field-error'));
@@ -145,6 +201,11 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
           message = badEmail ? 'That email address doesn\'t look right. Please check it.' : 'A few required details are missing. They\'re outlined above.';
         }
       }
+    }
+    if (!first && !channelBoxes.some((b) => b.checked)) {
+      allBox.closest('.choice')!.classList.add('field-error');
+      channelList.open = true;
+      message = 'Please choose at least one practice channel.';
     }
     if (first) first.focus();
     return message || null;
@@ -190,8 +251,12 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
     for (const [k, v] of Array.from(data.entries())) {
       if (typeof v === 'string' && !v.trim()) data.delete(k);
     }
+    // The three channel fields carry the truth; the all-channels box is a convenience.
+    data.delete('channel_all');
     // The report question only applies when someone else signed the person up.
+    // A consent record should say No explicitly, not by omission.
     if ($('report-field').hidden) data.delete('share_report');
+    else data.set('share_report', $<HTMLInputElement>('share_report').checked ? 'Yes' : 'No');
     let res: Response | null = null;
     try {
       res = await send(data);
@@ -217,15 +282,24 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
      themself, so everything sits a step above the site's usual sizes. */
   .consent__wrap { max-width: 640px; }
   .consent .lede { font-size: 1.2rem; line-height: 1.6; }
-  .consent__form { margin-top: 32px; max-width: none; font-size: 1.125rem; }
+  .consent__expect { margin: 12px 0 0; font-size: 1.05rem; }
+  .consent__form { margin-top: 28px; max-width: none; font-size: 1.125rem; }
+  .consent__privacy { margin: 14px 4px 0; line-height: 1.5; }
+  .consent__privacy a { color: inherit; }
   .consent__form :global(.field label) { font-size: 1.125rem; }
   .consent__form :global(.field input) { font-size: 1.125rem; min-height: 48px; }
 
   /* The honeypot sits off-screen for people; bots fill it and are dropped. */
   .gotcha { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
-  .choice-group { border: 0; padding: 0; margin: 0 0 26px; }
-  .choice-group legend { padding: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.45; color: var(--ink); margin-bottom: 12px; }
+  /* The form reads as sections: contact details, channels, report, then the
+     consent itself, each separated by a hairline and a short bold title. */
+  .section-rule { border: 0; border-top: 1px solid var(--divider); margin: 26px 0; }
+  .consent__h2 { font-size: 1.35rem; margin: 0 0 16px; }
+  .choice-group { border: 0; padding: 0; margin: 0; }
+  /* A section title with the info icon sitting on the same line. */
+  .h2-row { position: relative; display: flex; align-items: center; gap: 2px; margin: 0 0 12px; }
+  .h2-row .consent__h2 { flex: 1; margin: 0; }
   .choice {
     display: flex;
     align-items: center;
@@ -241,8 +315,69 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
   }
   .choice:has(input:checked) { background: var(--glow); border-color: var(--amber); }
   .choice input { width: 24px; height: 24px; flex: none; accent-color: var(--ink); margin: 0; font: inherit; }
+  .choice.field-error { border-color: var(--alert); box-shadow: 0 0 0 3px rgba(179, 54, 46, 0.12); }
 
-  .consent__terms { font-size: 1.05rem; line-height: 1.55; color: var(--gray-700); margin: 28px 0 18px; }
+  /* The three channels sit behind a caret; most people only need the one box above. */
+  .channels { margin: 0; }
+  .channels__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0;
+    margin: 2px 0 0;
+    list-style: none;
+    cursor: pointer;
+    color: var(--gray-700);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .channels__summary::-webkit-details-marker { display: none; }
+  .chev { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
+  .channels[open] .chev { transform: rotate(180deg); }
+  .channels__list { padding: 6px 0 2px; }
+
+  .info__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    color: var(--gray-500);
+    cursor: pointer;
+  }
+  .info__btn svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .info__btn .dot { fill: currentColor; stroke: none; }
+  .info__btn:hover, .info__btn[aria-expanded="true"] { color: var(--ink); }
+  .info__tip {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 5;
+    padding: 10px 14px;
+    background: var(--white);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-ctrl);
+    box-shadow: 0 8px 24px -12px rgba(18, 17, 15, 0.28);
+    color: var(--ink-2);
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .info__btn[aria-expanded="true"] + .info__tip { display: block; }
+  @media (hover: hover) {
+    .info:hover .info__tip { display: block; }
+  }
+
+  /* The agreement itself: quieter and smaller than the controls, but never
+     below the site's 16px floor. */
+  .consent__terms { font-size: 1rem; line-height: 1.55; color: var(--gray-700); margin: 0 0 18px; }
   .consent__terms a { color: inherit; }
 
   .consent__submit { width: 100%; min-height: 56px; font-size: 1.125rem; }
@@ -259,8 +394,11 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
   .form-error a { color: var(--ink); font-weight: 700; }
   #heading:focus { outline: none; }
 
+  @media (prefers-reduced-motion: reduce) {
+    .chev { transition: none; }
+  }
   @media (max-width: 600px) {
     .consent__form { padding: 26px 18px; }
-    .consent .lede, .consent__form, .consent__terms { font-size: 1.125rem; }
+    .consent .lede, .consent__form { font-size: 1.125rem; }
   }
 </style>

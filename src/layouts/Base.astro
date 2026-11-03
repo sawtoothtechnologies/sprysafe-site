@@ -12,6 +12,7 @@ const {
   noindex = false, // keep the page out of search results (it still returns 200)
   noCanonical = false, // omit canonical and og:url, for pages with no address of their own (404)
   ogType = 'website', // 'article' for guides
+  noHeaderNav = false, // logo-only header for one-job pages (/consent), where every nav link is an exit
 } = Astro.props;
 const year = new Date().getFullYear();
 const site = Astro.site ?? new URL('https://getscamprep.com');
@@ -91,16 +92,20 @@ const orgSchema = {
           <span>ScamPrep</span>
         </a>
 
-        <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
-          Menu
-        </button>
+        {!noHeaderNav && (
+          <>
+            <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+              Menu
+            </button>
 
-        <nav id="site-nav" class="site-nav" aria-label="Main">
-          <a href="/how-it-works">How it works</a>
-          <a href="/solutions">For financial advisors</a>
-          <a href="/about">About</a>
-          <a href="/pricing" class="btn btn--ink btn--nav">See plans</a>
-        </nav>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+              <a href="/how-it-works">How it works</a>
+              <a href="/solutions">For financial advisors</a>
+              <a href="/about">About</a>
+              <a href="/pricing" class="btn btn--ink btn--nav">See plans</a>
+            </nav>
+          </>
+        )}
       </div>
     </header>
 
