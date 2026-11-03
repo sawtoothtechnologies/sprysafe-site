@@ -95,7 +95,7 @@ sources:
     title: How to recognize and avoid phishing scams
     url: https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams
     date: September 2022
-related: [what-to-do-if-you-have-been-scammed, parent-being-scammed, protect-your-parent-from-scams]
+related: [mcafee-scam, what-to-do-if-you-have-been-scammed, parent-being-scammed, protect-your-parent-from-scams]
 ---
 
 If an email says Geek Squad is charging you hundreds of dollars and gives you a number to call, don't call it. Check your card or bank statement for the charge, then sign in at BestBuy.com (type the address yourself) to see whether any plan is due to renew. If there's neither, treat it as a scam and delete it.
@@ -165,7 +165,7 @@ In short: yes, selectively. Here's what Best Buy says:
 - Trusted brands [won't contact you asking for personal information or payment](https://www.bestbuy.com/site/privacy-policy/protect-yourself/pcmcat266100050002.c?id=pcmcat266100050002) about a support issue unless you contacted them first. Even then, Best Buy's advice is to hang up and call its public support line yourself, not a number the caller gives you.
 - Most legitimate companies, Best Buy included, [won't ask you to "verify" personal information](https://www.bestbuy.com/site/privacy-policy/protect-yourself/pcmcat266100050002.c?id=pcmcat266100050002) through an email.
 
-The same scam also shows up as a pop-up on your computer claiming to be from Geek Squad. The FTC says real security pop-ups [never ask you to call a phone number](https://consumer.ftc.gov/consumer-alerts/2025/04/seemingly-urgent-security-messages-could-lead-tech-support-scams), so one that does is a scam.
+The same scam also shows up as a pop-up on your computer claiming to be from Geek Squad. The FTC says real security pop-ups [never ask you to call a phone number](https://consumer.ftc.gov/consumer-alerts/2025/04/seemingly-urgent-security-messages-could-lead-tech-support-scams), so one that does is a scam. Same scam, different logo: our [McAfee guide](/guides/mcafee-scam) covers the pop-up version in full, including how to stop it coming back.
 
 ## The real Geek Squad phone number, and where to get it
 
@@ -238,7 +238,7 @@ If your parent already called, the steps above are still theirs to take. Offer t
 
 </div>
 
-Knowing that line and using it when a $489.99 charge lands in your inbox are two different things. The scammers rehearse their side all day; most of us never rehearse ours. That's what ScamPrep is: practice emails, texts and calls that feel like the real thing, with friendly coaching after a slip. [How it works](/how-it-works). For the bigger picture, including the accounts worth locking down together, see [how to protect your parent from scams](/guides/protect-your-parent-from-scams).
+Knowing that line and using it when a $489.99 charge lands in your inbox are two different things. The scammers rehearse their side all day; most of us never rehearse ours. That's what ScamPrep provides: practice emails, texts, and calls that feel like the real thing, with friendly coaching after a slip. [How it works](/how-it-works). For the bigger picture, including the accounts worth locking down together, see [how to protect your parent from scams](/guides/protect-your-parent-from-scams).
 
 ## How to report a fake Geek Squad email
 
