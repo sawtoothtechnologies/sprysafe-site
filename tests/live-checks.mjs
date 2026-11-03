@@ -155,7 +155,7 @@ if (PROD) {
 }
 
 // 7. Third parties the site depends on.
-for (const [id, what] of [['moeajjvb', 'Stay in touch signups'], ['mbggyean', 'post-purchase enrollment details from /welcome']]) {
+for (const [id, what] of [['moeajjvb', 'Stay in touch signups'], ['mbggyean', 'post-purchase enrollment details from /welcome'], ['xrpprbee', 'consent confirmations from /consent']]) {
   const r = await get(`https://formspree.io/f/${id}`).catch((e) => ({ status: e.message }));
   const status = formEndpointStatus(r.status);
   if (status === 'missing') fail(`Formspree form ${id} returns 404: ${what} would be lost`);

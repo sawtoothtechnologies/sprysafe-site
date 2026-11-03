@@ -1,0 +1,266 @@
+---
+import Base from '../layouts/Base.astro';
+
+// The one-click consent page. A recipient lands here from their invite email
+// after a family member enrolled them on /welcome. Nothing is sent until they
+// submit this form themselves: personal consent, recorded in one place.
+// Prefill comes from the invite link's query params (name, email, phone, buyer,
+// eid); every prefilled field stays editable, and the params go nowhere except
+// into the form fields below.
+//
+// FORM BACKEND: Formspree, the consent form (ID xrpprbee). Separate from the
+// Stay in touch form (moeajjvb) and the /welcome enrollment form (mbggyean), so
+// consent records never mix with signups. Keep reCAPTCHA OFF: the page submits
+// with fetch and a captcha would silently block it.
+// Kept out of search: noindex here, and filtered from the sitemap in astro.config.mjs.
+const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
+---
+
+<Base
+  title="Consent | ScamPrep"
+  description="Confirm that you'd like to receive ScamPrep practice scams and scam alerts by email, text and phone. Nothing is sent until you say yes."
+  noindex
+>
+  <section class="section consent">
+    <div class="wrap consent__wrap">
+      <h1 id="heading" tabindex="-1">You're almost enrolled in ScamPrep</h1>
+      <p class="lede" id="intro">
+        <span id="intro-who">You signed up for ScamPrep.</span>
+        ScamPrep sends realistic practice scams (by email, text and phone) and
+        real-time scam alerts.
+      </p>
+
+      <div id="setup">
+        <form class="form-card consent__form" id="consent-form" method="POST" action={FORM_ACTION} novalidate>
+          <input type="hidden" name="_subject" value="ScamPrep consent confirmed" />
+          <input type="hidden" name="form" value="consent" />
+          <input type="hidden" name="eid" id="eid" value="" />
+          <input type="hidden" name="buyer" id="buyer" value="" />
+          <input type="hidden" name="consent_version" value="v1" />
+          <div class="gotcha" aria-hidden="true">
+            <label for="_gotcha">Leave this field empty</label>
+            <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+          </div>
+
+          <fieldset class="choice-group">
+            <legend>We strongly recommend practice on all three channels. Uncheck any you'd rather skip.</legend>
+            <label class="choice" for="channel_email">
+              <input type="checkbox" id="channel_email" name="channel_email" value="Yes" checked />
+              <span>Email</span>
+            </label>
+            <label class="choice" for="channel_text">
+              <input type="checkbox" id="channel_text" name="channel_text" value="Yes" checked />
+              <span>Text message</span>
+            </label>
+            <label class="choice" for="channel_call">
+              <input type="checkbox" id="channel_call" name="channel_call" value="Yes" checked />
+              <span>Phone call</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="choice-group" id="report-field" hidden>
+            <legend>Share my quarterly Resilience Report with <span id="report-buyer">them</span></legend>
+            <label class="choice" for="share_yes">
+              <input type="radio" id="share_yes" name="share_report" value="Yes" checked />
+              <span>Yes</span>
+            </label>
+            <label class="choice" for="share_no">
+              <input type="radio" id="share_no" name="share_report" value="No" />
+              <span>No</span>
+            </label>
+          </fieldset>
+
+          <p class="consent__terms">
+            By selecting "Yes, enroll me," I agree to receive practice emails, texts
+            and calls from ScamPrep on the channels checked above. I can stop any
+            channel, or unenroll entirely, at any time by emailing
+            <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>.
+          </p>
+
+          <button class="btn btn--primary consent__submit" type="submit" id="submit">Yes, enroll me!</button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </div>
+
+      <div id="done" hidden>
+        <p class="lede">
+          Your first practice will arrive sometime in the next couple of weeks.
+          We won't tell you when, and you won't know it's us until afterward.
+          If you ever want to check on something, email
+          <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('consent-form');
+  const errorEl = $('form-error');
+
+  // Prefill from the invite link. The params fill form fields and nothing else;
+  // text goes in through value/textContent, never markup. Everything stays editable.
+  const query = new URLSearchParams(location.search);
+  const param = (k: string) => (query.get(k) || '').trim();
+  for (const k of ['name', 'email', 'phone', 'buyer', 'eid']) {
+    const v = param(k);
+    if (v) $<HTMLInputElement>(k).value = v;
+  }
+  const buyer = param('buyer');
+  // The buyer's name personalizes the intro and the report question. Someone who
+  // signed themself up (no buyer, or buyer=self) has nobody to share a report with.
+  if (buyer && buyer.toLowerCase() !== 'self') {
+    $('intro-who').textContent = `${buyer} signed you up for ScamPrep to reinforce your strength against scams.`;
+    $('report-buyer').textContent = buyer;
+    $('report-field').hidden = false;
+  }
+
+  // Plain-language checks, shown in one place, instead of the browser's own bubbles.
+  const validate = (): string | null => {
+    form.querySelectorAll('.field-error').forEach((el) => el.classList.remove('field-error'));
+    let first: HTMLElement | null = null;
+    let message = '';
+    for (const el of form.querySelectorAll<HTMLInputElement>('[required]')) {
+      if (el.closest('[hidden]')) continue;
+      const v = el.value.trim();
+      const badEmail = el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (!v || badEmail) {
+        el.classList.add('field-error');
+        if (!first) {
+          first = el;
+          message = badEmail ? 'That email address doesn\'t look right. Please check it.' : 'A few required details are missing. They\'re outlined above.';
+        }
+      }
+    }
+    if (first) first.focus();
+    return message || null;
+  };
+
+  const showError = (message: string, contact = true) => {
+    errorEl.innerHTML = message + (contact ? ' If it keeps happening, email <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a> and we\'ll set things up for you.' : '');
+    errorEl.hidden = false;
+    errorEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+
+  const send = async (data: FormData) => {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
+    try {
+      return await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: ctl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const showDone = () => {
+    $('heading').textContent = "You're enrolled";
+    $('intro').hidden = true;
+    $('setup').hidden = true;
+    $('done').hidden = false;
+    window.scrollTo({ top: 0 });
+    $('heading').focus({ preventScroll: true });
+  };
+
+  let sending = false;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    errorEl.hidden = true;
+    const problem = validate();
+    if (problem) { showError(problem, false); return; }
+    sending = true;
+    const btn = $<HTMLButtonElement>('submit');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    const data = new FormData(form);
+    for (const [k, v] of Array.from(data.entries())) {
+      if (typeof v === 'string' && !v.trim()) data.delete(k);
+    }
+    // The report question only applies when someone else signed the person up.
+    if ($('report-field').hidden) data.delete('share_report');
+    let res: Response | null = null;
+    try {
+      res = await send(data);
+      if (res.status >= 500) throw new Error(String(res.status));
+    } catch {
+      await new Promise((r) => setTimeout(r, 1500));
+      try { res = await send(data); } catch { res = null; }
+    }
+    if (res && res.ok) { showDone(); return; }
+    sending = false;
+    btn.disabled = false;
+    btn.textContent = 'Yes, enroll me!';
+    if (res && res.status >= 400 && res.status < 500) {
+      showError('That didn\'t go through. Please check your details and try again.');
+    } else {
+      showError('We couldn\'t reach our sign-up service just now. Your details are still here, so please try again in a moment.');
+    }
+  });
+</script>
+
+<style>
+  /* One column, large type, big targets: this page is read by the older adult
+     themself, so everything sits a step above the site's usual sizes. */
+  .consent__wrap { max-width: 640px; }
+  .consent .lede { font-size: 1.2rem; line-height: 1.6; }
+  .consent__form { margin-top: 32px; max-width: none; font-size: 1.125rem; }
+  .consent__form :global(.field label) { font-size: 1.125rem; }
+  .consent__form :global(.field input) { font-size: 1.125rem; min-height: 48px; }
+
+  /* The honeypot sits off-screen for people; bots fill it and are dropped. */
+  .gotcha { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+  .choice-group { border: 0; padding: 0; margin: 0 0 26px; }
+  .choice-group legend { padding: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.45; color: var(--ink); margin-bottom: 12px; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    margin: 0 0 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-ctrl);
+    background: var(--white);
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+  .choice:has(input:checked) { background: var(--glow); border-color: var(--amber); }
+  .choice input { width: 24px; height: 24px; flex: none; accent-color: var(--ink); margin: 0; font: inherit; }
+
+  .consent__terms { font-size: 1.05rem; line-height: 1.55; color: var(--gray-700); margin: 28px 0 18px; }
+  .consent__terms a { color: inherit; }
+
+  .consent__submit { width: 100%; min-height: 56px; font-size: 1.125rem; }
+  .form-error {
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    border: 1px solid var(--alert-line);
+    border-radius: var(--radius-ctrl);
+    background: var(--alert-tint);
+    color: var(--ink);
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  .form-error a { color: var(--ink); font-weight: 700; }
+  #heading:focus { outline: none; }
+
+  @media (max-width: 600px) {
+    .consent__form { padding: 26px 18px; }
+    .consent .lede, .consent__form, .consent__terms { font-size: 1.125rem; }
+  }
+</style>

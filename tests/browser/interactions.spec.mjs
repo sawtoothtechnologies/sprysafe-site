@@ -465,6 +465,153 @@ test.describe('stay-in-touch form', () => {
 });
 
 // ---------------------------------------------------------------------------
+// Consent form at /consent (Formspree is always mocked; nothing real is sent)
+// ---------------------------------------------------------------------------
+test.describe('consent form', () => {
+  const capture = async (page, reply) => {
+    const sent = [];
+    await page.route('https://formspree.io/**', async (route) => {
+      sent.push(route.request().postData() || '');
+      return reply(route);
+    });
+    return sent;
+  };
+  const ok = (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  const fieldsOf = (body) => {
+    const out = {};
+    for (const m of body.matchAll(/name="([^"]+)"\r\n\r\n([\s\S]*?)\r\n--/g)) out[m[1]] = m[2];
+    if (!Object.keys(out).length) for (const [k, v] of new URLSearchParams(body)) out[k] = v;
+    return out;
+  };
+  // A typical invite link: recipient details and the buyer's name, all prefilled.
+  const INVITE = '/consent?name=Carol&email=carol%40example.com&phone=2085551234&buyer=Sarah&eid=SP-001';
+  const submit = async (page) => {
+    // The form's script runs just before DOMContentLoaded; submitting earlier would
+    // be a plain no-JavaScript post, which is a different test (see welcome/stay-in-touch).
+    await page.waitForLoadState('domcontentloaded');
+    await page.locator('#consent-form button[type=submit]').click();
+  };
+
+  test('the invite link prefills every field, and they stay editable', async ({ page }) => {
+    await page.goto(INVITE);
+    await expect(page.locator('#name')).toHaveValue('Carol');
+    await expect(page.locator('#email')).toHaveValue('carol@example.com');
+    await expect(page.locator('#phone')).toHaveValue('2085551234');
+    await expect(page.locator('#buyer')).toHaveValue('Sarah');
+    await expect(page.locator('#eid')).toHaveValue('SP-001');
+    await expect(page.locator('#intro')).toContainText('Sarah signed you up for ScamPrep');
+    await page.fill('#name', 'Carol Jones');
+    await expect(page.locator('#name')).toHaveValue('Carol Jones');
+  });
+
+  test('a bare visit leaves the fields blank and the page still works', async ({ page }) => {
+    await page.goto('/consent');
+    for (const id of ['#name', '#email', '#phone']) await expect(page.locator(id)).toHaveValue('');
+    await expect(page.locator('#intro')).toContainText('You signed up for ScamPrep');
+  });
+
+  test('all three channel boxes start checked', async ({ page }) => {
+    await page.goto(INVITE);
+    for (const id of ['#channel_email', '#channel_text', '#channel_call']) {
+      await expect(page.locator(id)).toBeChecked();
+    }
+  });
+
+  test('the report question names the buyer, and buyer=self or no buyer hides it', async ({ page }) => {
+    await page.goto(INVITE);
+    await expect(page.locator('#report-field')).toBeVisible();
+    await expect(page.locator('#report-field legend')).toContainText('Share my quarterly Resilience Report with Sarah');
+    await expect(page.locator('#share_yes')).toBeChecked();
+    await page.goto('/consent?buyer=self');
+    await expect(page.locator('#report-field')).toBeHidden();
+    await page.goto('/consent');
+    await expect(page.locator('#report-field')).toBeHidden();
+  });
+
+  test('empty required fields are blocked and nothing is sent', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await page.goto('/consent');
+    await submit(page);
+    await page.waitForTimeout(500);
+    expect(sent.length).toBe(0);
+    await expect(page.locator('#form-error')).toBeVisible();
+    await expect(page.locator('#setup')).toBeVisible();
+  });
+
+  test('a successful submit sends the right fields once and shows the done state', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await page.goto(INVITE);
+    await submit(page);
+    await expect(page.locator('h1')).toHaveText("You're enrolled");
+    await expect(page.locator('#done')).toContainText('Your first practice will arrive sometime in the next couple of weeks');
+    await expect(page.locator('#setup')).toBeHidden();
+    await expect(page).toHaveURL(/\/consent/);
+    expect(sent.length).toBe(1);
+    const f = fieldsOf(sent[0]);
+    expect(f).toMatchObject({
+      _subject: 'ScamPrep consent confirmed', form: 'consent', consent_version: 'v1',
+      eid: 'SP-001', buyer: 'Sarah', name: 'Carol', email: 'carol@example.com', phone: '2085551234',
+      channel_email: 'Yes', channel_text: 'Yes', channel_call: 'Yes', share_report: 'Yes',
+    });
+    expect(f._gotcha, 'the empty honeypot must be left out').toBeUndefined();
+  });
+
+  test('an unchecked channel is left out, and no buyer means no report answer', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await page.goto('/consent');
+    await page.fill('#name', 'Carol');
+    await page.fill('#email', 'carol@example.com');
+    await page.fill('#phone', '2085551234');
+    await page.locator('label[for="channel_call"]').click();
+    await submit(page);
+    await expect(page.locator('h1')).toHaveText("You're enrolled");
+    const f = fieldsOf(sent[0]);
+    expect(f).toMatchObject({ channel_email: 'Yes', channel_text: 'Yes' });
+    expect(f.channel_call, 'unchecked phone-call channel must not be sent').toBeUndefined();
+    expect(f.share_report, 'self signup has nobody to share the report with').toBeUndefined();
+    expect(f.buyer, 'no buyer was given, so none is sent').toBeUndefined();
+  });
+
+  for (const [label, reply] of [
+    ['Formspree rejects it (422)', (r) => r.fulfill({ status: 422, contentType: 'application/json', body: '{"errors":[{"message":"should be an email"}]}' })],
+    ['Formspree is down (500)', (r) => r.fulfill({ status: 500, body: 'error' })],
+  ]) {
+    test(`when ${label}, the visitor stays on the page and sees what to do`, async ({ page }) => {
+      await capture(page, reply);
+      await page.goto(INVITE);
+      await submit(page);
+      await page.waitForTimeout(2500); // a 5xx is retried once after 1.5s before the error shows
+      expect(new URL(page.url()).hostname, 'visitor was sent off-site to Formspree (or a browser error page)').toBe('localhost');
+      await expect(page.locator('#consent-form [role="alert"]'), 'no error message shown').toBeVisible();
+      await expect(page.locator('#email'), 'typed email was lost').toHaveValue('carol@example.com');
+      await expect(page.locator('#consent-form button[type=submit]')).toBeEnabled();
+      await expect(page.locator('#setup')).toBeVisible();
+    });
+  }
+
+  test('inputs are 16px+ so iPhones do not zoom in on tap', async ({ page }) => {
+    await page.goto('/consent');
+    const sizes = await page.$$eval('#consent-form input:not([type=hidden]):not(#_gotcha)', (els) => els.map((e) => parseFloat(getComputedStyle(e).fontSize)));
+    for (const s of sizes) expect(s).toBeGreaterThanOrEqual(16);
+  });
+
+  test('without JavaScript the form still posts to Formspree', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    let posted = false;
+    await page.route('https://formspree.io/**', (r) => { posted = r.request().method() === 'POST'; return r.fulfill({ status: 200, contentType: 'text/html', body: '<h1>ok</h1>' }); });
+    await page.goto('/consent');
+    await page.fill('#name', 'Carol');
+    await page.fill('#email', 'carol@example.com');
+    await page.fill('#phone', '2085551234');
+    await page.locator('#consent-form button[type=submit]').click();
+    await page.waitForTimeout(800);
+    expect(posted).toBe(true);
+    await ctx.close();
+  });
+});
+
+// ---------------------------------------------------------------------------
 // FAQ accordions
 // ---------------------------------------------------------------------------
 for (const path of ['/', '/faq', '/pricing', '/solutions']) {
