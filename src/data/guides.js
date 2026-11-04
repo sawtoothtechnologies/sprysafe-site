@@ -23,6 +23,8 @@ export const HUBS = [
 export const ARRIVES = [
   { id: 'calls', name: 'Phone calls' },
   { id: 'texts', name: 'Text messages' },
+  // Added November 2, 2026 with hub B: where the FTC's 2025 data shows older adults lose the most in total.
+  { id: 'social', name: 'Social media and online' },
   { id: 'emails', name: 'Emails and pop-ups' },
   { id: 'in-person', name: 'In person' },
 ];

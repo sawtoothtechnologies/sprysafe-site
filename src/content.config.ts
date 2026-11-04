@@ -23,7 +23,7 @@ const guides = defineCollection({
     // Which part of the guides index it sits in (see src/data/guides.js).
     hub: z.enum(['before', 'scams', 'after']),
     // For scam guides: how the scam reaches people (groups the "scams" hub).
-    arrives: z.enum(['calls', 'texts', 'emails', 'in-person']).optional(),
+    arrives: z.enum(['calls', 'texts', 'social', 'emails', 'in-person']).optional(),
     // True for the three hub guides, which lead their section of the index.
     isHub: z.boolean().default(false),
     // Drafts are built only with SHOW_DRAFTS=1 (release checks), never in production.

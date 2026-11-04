@@ -92,7 +92,7 @@ sources:
   - publisher: Reddit, r/antivirus
     title: Is McAfee a scam?
     url: https://www.reddit.com/r/antivirus/comments/1g8ks8p/is_mcafee_a_scam/
-related: [geek-squad-scam-email, what-to-do-if-you-have-been-scammed, protect-your-parent-from-scams]
+related: [geek-squad-scam-email, scams-targeting-older-adults, what-to-do-if-you-have-been-scammed, protect-your-parent-from-scams]
 ---
 
 A McAfee warning on your screen *can* be the real thing, but is very often scammers posing as McAfee to gain trust and access. One immediate check: McAfee says it will [never require you to call a phone number](https://www.mcafee.com/en-us/cyber-scam/customer-scam-awareness.html) in an email, text, or [on-screen notification](https://www.mcafee.com/learn/how-to-stop-the-popups/). Check instead by opening the McAfee app or signing in at mcafee.com, with your address typed in yourself.

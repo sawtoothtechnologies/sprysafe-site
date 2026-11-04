@@ -65,6 +65,7 @@ covers no single scam:
 | `arrives: texts` | `bubble` |
 | `hub: before` (Protecting a parent) | `shield` |
 | `hub: after` (If it already happened) | `checklist` |
+| `hub: scams` lead guide (the data hub) | `chart` |
 
 The image title is the guide's title, trimmed to its main promise (drop a trailing "and
 what to do..." clause; the `seoTitle` is often the right length). Titles wrap in balanced

@@ -59,7 +59,7 @@ sources:
     title: How to keep a loved one with cognitive decline safe from scams
     url: https://www.aarp.org/money/scams-fraud/protect-older-parents-from-scams/
     date: updated July 2026
-related: [parent-being-scammed, ai-voice-scams, geek-squad-scam-email, mcafee-scam, what-to-do-if-you-have-been-scammed]
+related: [scams-targeting-older-adults, parent-being-scammed, ai-voice-scams, what-to-do-if-you-have-been-scammed]
 ---
 
 To protect a parent from scams, do three things together. Agree on one rule: nobody sends money or buys anything because of a call, a text or an ad without first ending that contact and checking with the other person. Spend a sitting or two on the six account and phone changes below, in order. Then practice, so that pausing is a habit before the real call comes.

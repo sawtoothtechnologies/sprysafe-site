@@ -77,7 +77,7 @@ sources:
     title: Scam stories
     url: https://www.scamwatch.gov.au/research-and-resources/scams-awareness-week/scam-stories
     date: January 2026
-related: [parent-being-scammed, protect-your-parent-from-scams, geek-squad-scam-email, medicare-scam-calls]
+related: [parent-being-scammed, protect-your-parent-from-scams, scams-targeting-older-adults, medicare-scam-calls]
 ---
 Hang up, or stop replying. Then call your bank, card company, or payment app on a number you look up yourself, and ask them to stop or reverse the payment. After that, lock down whatever you gave the scammer, starting with your email password. Then, report it to all relevant entities. And expect a second call: anyone who contacts you out of the blue offering to get your money back for a fee is running a second scam.
 

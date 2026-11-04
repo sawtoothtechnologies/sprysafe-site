@@ -259,6 +259,69 @@ const breadcrumbSchema = {
   }
   .guide__body :global(.simulated p:last-child) { margin-bottom: 0; }
 
+  /* A one-sentence callout in large type (hub B's "6% of reports, 70% of the money").
+     Lit like a .say box, per TOKENS.md: glow fill, amber line, no left-edge rule. */
+  .guide__body :global(.callout) {
+    background: var(--glow);
+    border: 1px solid var(--amber);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin: 28px 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .guide__body :global(.callout p) { margin: 0; }
+
+  /* Bar charts, built in HTML so the labels stay real text at phone sizes and the
+     numbers are the same ones the paragraphs cite. One chart = a figure with a title,
+     a subtitle, the rows, and a source line. */
+  .guide__body :global(.chart) {
+    margin: 28px 0;
+    padding: 20px 22px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .guide__body :global(.chart__title) {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  /* A title of two sentences gets one sentence per line on wide screens; on phones the lines wrap on their own. */
+  @media (min-width: 680px) { .guide__body :global(.chart__line) { display: block; } }
+  .guide__body :global(.chart__sub) { margin: 0 0 14px; font-size: 0.95rem; line-height: 1.4; color: var(--gray-500); }
+  /* Two charts side by side on wider screens. The subtitles are kept to one line each so
+     the first bars of both charts sit on the same line. */
+  .guide__body :global(.chart__pair) { display: grid; gap: 20px 28px; align-items: start; margin-top: 14px; }
+  .guide__body :global(.chart__pair .chart__sub) { margin-bottom: 10px; }
+  @media (min-width: 680px) {
+    .guide__body :global(.chart__pair) { grid-template-columns: 1fr 1fr; }
+  }
+  .guide__body :global(.bars) { display: grid; gap: 7px; }
+  .guide__body :global(.bar) {
+    display: grid;
+    grid-template-columns: minmax(84px, 9.5em) 1fr 4.2em;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+  @media (max-width: 479px) {
+    .guide__body :global(.bar) { grid-template-columns: minmax(84px, 8em) 1fr 3.9em; gap: 8px; }
+  }
+  .guide__body :global(.bar__label) { color: var(--ink-2); text-align: right; font-weight: 600; }
+  .guide__body :global(a.bar__label) { color: var(--amber-text); }
+  .guide__body :global(.bar__track) { display: block; height: 18px; background: var(--sand); border-radius: 4px; overflow: hidden; }
+  .guide__body :global(.bar__fill) { display: block; height: 100%; background: var(--amber); border-radius: 4px; }
+  .guide__body :global(.bar--hi .bar__fill) { background: var(--amber-deep); }
+  .guide__body :global(.bar--hi .bar__label), .guide__body :global(.bar--hi .bar__value) { font-weight: 800; }
+  .guide__body :global(.bar__value) { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .guide__body :global(.chart figcaption) { margin: 14px 0 0; font-size: 0.85rem; color: var(--gray-500); line-height: 1.5; }
+  .guide__body :global(.chart figcaption a) { color: var(--gray-500); }
+
   .guide__ask {
     margin: 56px 0 0;
     padding: 28px;
