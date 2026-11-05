@@ -67,11 +67,6 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
           </p>
           <hr class="section-rule" />
 
-          <label class="checkbox heads-up" id="heads-up" for="wait_a_day">
-            <input type="checkbox" name="wait_a_day" value="Yes" id="wait_a_day" />
-            <span class="heads-up__text">Wait a day before sending their invitations so I can give them a&nbsp;heads&#8209;up.</span>
-          </label>
-
           <details class="tailor" id="tailor">
             <summary class="tailor__summary">
               <span class="tailor__title">Help us tailor the practice</span>
@@ -91,12 +86,14 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
           </details>
 
           <p class="self-consent__terms" id="self-terms" hidden>
-            By selecting "Finish setup," you agree to receive practice emails, texts
-            and calls from ScamPrep yourself, on the channels you checked above. You
-            can stop any channel, or unenroll entirely, at any time by emailing
+            By selecting "<span id="self-terms-button">Enroll me</span>," you agree to
+            receive practice scam emails, texts, and calls on the channels you chose.
+            They come from made-up companies and won't say they're from ScamPrep. You'll
+            also get scam briefings and reports by email. You can stop any channel, or
+            all of it, anytime by emailing
             <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>.
           </p>
-          <button class="btn btn--primary welcome__submit" type="submit" id="submit">Finish setup</button>
+          <button class="btn btn--primary welcome__submit" type="submit" id="submit">Send invitations</button>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
         <p class="footnote welcome__privacy">
@@ -107,8 +104,8 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
 
       <div id="done" hidden>
         <div class="card talking-points" id="talking-points">
-          <h2 class="welcome__h2">Optional: give them a heads-up</h2>
-          <p>ScamPrep lands best when you introduce it first. Here's a starting point:</p>
+          <h2 class="welcome__h2">Send them a heads-up first</h2>
+          <p>Our invite lands best when you introduce it first. Here's a starting point:</p>
           <label class="sr-only" for="message">Message to send</label>
           <textarea id="message" rows="6"></textarea>
           <p class="field-note field-note--quiet">You can edit the message before you copy or send it.</p>
@@ -124,7 +121,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
           <ol class="next-list">
             <li id="next-invite"><strong>Each person gets an invite</strong> from hello@getscamprep.com. Nothing starts until they say yes, and we'll email you when they do.</li>
             <li id="next-noyes"><strong>If someone hasn't said yes within a week,</strong> we'll let you know. After 21 days, we'll refund you for anyone who hasn't accepted.</li>
-            <li id="next-practice"><strong>Practice begins</strong> with a short scam briefing a few days after they say yes, followed by 4 to 6 drills a month through their chosen channels: email, text, or phone. Drills arrive on no set schedule.</li>
+            <li id="next-practice"><strong>Practice begins</strong> with a short scam briefing a few days after they say yes, followed by about 4 drills a month through their chosen channels (email, text, or phone) and scam briefings twice a month. Drills arrive on no set schedule.</li>
             <li id="next-report"><strong>Every three months,</strong> each person gets a Resilience Report showing what they've caught, and you get a copy if they choose to share it.</li>
           </ol>
           <p class="field-note field-note--quiet next-billing">
@@ -165,7 +162,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
             <label data-for="email">Email</label>
             <span class="info">
               <button type="button" class="info__btn" aria-expanded="false" aria-label="Why we ask for an email"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" /><path d="M10 9v5" /><circle class="dot" cx="10" cy="6" r="1.1" /></svg></button>
-              <span class="info__tip" role="tooltip" data-tip="email">We'll send the invite here, so use an address they check.</span>
+              <span class="info__tip" role="tooltip" data-tip="email">We'll send the invite here, so use an address that's checked regularly.</span>
             </span>
           </div>
           <input type="email" data-name="email" autocomplete="off" required />
@@ -175,7 +172,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
             <label data-for="cell">Cell phone <span class="hint">(recommended)</span></label>
             <span class="info">
               <button type="button" class="info__btn" aria-expanded="false" aria-label="Why we recommend a cell phone"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" /><path d="M10 9v5" /><circle class="dot" cx="10" cy="6" r="1.1" /></svg></button>
-              <span class="info__tip" role="tooltip" data-tip="cell">Half of each month's practice comes by text and phone call. Without a cell number, practice is email only.</span>
+              <span class="info__tip" role="tooltip" data-tip="cell">More than half of each month's practice comes by text and phone call. Without a cell number, practice is email only.</span>
             </span>
           </div>
           <input type="tel" data-name="cell" autocomplete="off" />
@@ -250,9 +247,8 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   const addBtn = $<HTMLButtonElement>('add-person');
   const addRow = $('add-row');
   const laterNote = $('later-note');
-  const headsUp = $('heads-up');
-  const waitBox = $<HTMLInputElement>('wait_a_day');
   const errorEl = $('form-error');
+  let sending = false;
 
   $<HTMLInputElement>('plan').value = plan ? planKey : (query.get('plan') || '');
   $<HTMLInputElement>('session_id').value = sessionId;
@@ -275,7 +271,6 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
 
   const cards = () => Array.from(people.querySelectorAll<HTMLFieldSetElement>('fieldset.person'));
   const relationships = () => cards().map((c) => (c.querySelector('select') as HTMLSelectElement).value);
-  const allMyself = () => relationships().every((r) => r === 'Myself');
   const valueOf = (card: HTMLElement, name: string) =>
     ((card.querySelector(`[data-name="${name}"]`) as HTMLInputElement | HTMLSelectElement).value || '').trim();
 
@@ -324,7 +319,15 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     update();
   };
 
-  // The heads-up box only makes sense when someone other than the buyer is enrolling.
+  // The button names what pressing it does. For a buyer enrolling themself it is
+  // the moment of consent, so the agreement line quotes the same label.
+  const submitLabel = () => {
+    const hasSelf = relationships().includes('Myself');
+    const others = cards().length - relationships().filter((r) => r === 'Myself').length;
+    if (hasSelf && others === 0) return 'Enroll me';
+    if (hasSelf) return 'Enroll me and send invitations';
+    return 'Send invitations';
+  };
   // A "Myself" card consents in place: its channel controls and the agreement
   // line above the button appear, and no invite email goes to the buyer.
   const update = () => {
@@ -333,9 +336,9 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
       if (block) block.hidden = (c.querySelector('select') as HTMLSelectElement).value !== 'Myself';
     });
     $('self-terms').hidden = !relationships().includes('Myself');
-    const self = allMyself() && relationships().every((r) => r !== '');
-    headsUp.hidden = self;
-    if (self) waitBox.checked = false;
+    const label = submitLabel();
+    $('self-terms-button').textContent = label;
+    if (!sending) $<HTMLButtonElement>('submit').textContent = label;
   };
   const channelBoxesOf = (card: HTMLElement) =>
     ['channel_email', 'channel_text', 'channel_call'].map((n) => card.querySelector(`[data-name="${n}"]`) as HTMLInputElement);
@@ -444,7 +447,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   };
 
   const showError = (message: string, contact = true) => {
-    errorEl.innerHTML = message + (contact ? ' If it keeps happening, email <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a> and we\'ll set things up for you.' : '');
+    errorEl.innerHTML = message + (contact ? ' If it keeps happening, email <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a> and we\'ll help you finish.' : '');
     errorEl.hidden = false;
     errorEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
@@ -474,12 +477,8 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     let text: string;
     if (!others.length) {
       text = `You're enrolled. Your first practice will arrive sometime in the next couple of weeks, and you won't know it's us until afterward.`;
-    } else if (hasSelf && waitBox.checked) {
-      text = `You're enrolled. We'll wait a day, then email ${joinNames(others)} ${invites} ${from}.`;
     } else if (hasSelf) {
       text = `You're enrolled. We'll email ${joinNames(others)} ${invites} shortly ${from}.`;
-    } else if (waitBox.checked) {
-      text = `We'll wait a day, then email ${joinNames(others)} ${invites} ${from}.`;
     } else {
       text = `We'll email ${joinNames(others)} ${invites} shortly ${from}.`;
     }
@@ -493,14 +492,14 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     if (!others.length) {
       $('next-invite').hidden = true;
       $('next-noyes').hidden = true;
-      $('next-practice').innerHTML = '<strong>Practice begins</strong> with a short scam briefing in the next few days, followed by 4 to 6 drills a month through the channels you chose. Drills arrive on no set schedule.';
+      $('next-practice').innerHTML = '<strong>Practice begins</strong> with a short scam briefing in the next few days, followed by about 4 drills a month through the channels you chose and scam briefings twice a month. Drills arrive on no set schedule.';
       $('next-report').innerHTML = '<strong>Every three months,</strong> you get a Resilience Report showing what you\'ve caught.';
     }
     // One other person: singular wording, so the steps don't read as if there were a crowd.
     if (others.length === 1 && !hasSelf) {
       $('next-invite').innerHTML = '<strong>They get an invite</strong> from hello@getscamprep.com. Nothing starts until they say yes, and we\'ll email you when they do.';
       $('next-noyes').innerHTML = '<strong>If they haven\'t said yes within a week,</strong> we\'ll let you know. If they haven\'t accepted after 21 days, we\'ll refund you in full.';
-      $('next-practice').innerHTML = '<strong>Practice begins</strong> with a short scam briefing a few days after they say yes, followed by 4 to 6 drills a month through their chosen channels: email, text, or phone. Drills arrive on no set schedule.';
+      $('next-practice').innerHTML = '<strong>Practice begins</strong> with a short scam briefing a few days after they say yes, followed by about 4 drills a month through their chosen channels (email, text, or phone) and scam briefings twice a month. Drills arrive on no set schedule.';
       $('next-report').innerHTML = '<strong>Every three months,</strong> they get a Resilience Report showing what they\'ve caught, and you get a copy if they choose to share it.';
     }
     // The buyer plus others: the buyer is already enrolled, the invites are for the rest.
@@ -527,9 +526,9 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   // filled in. When the buyer enrolled themself too, the message says so: joining
   // them is a warmer ask than signing them up.
   const headsUpMessage = (names: string, together: string) =>
-    `Hi ${names}, I thought you might like ScamPrep. It sends practice scam messages and short alerts to help you stay immune to scams, even as they get more cunning. ` +
+    `Hi ${names}, I'd like you to try ScamPrep. It sends practice scam messages and short alerts to strengthen your reflexes against scams, even as they get more cunning. ` +
     (together ? `I've signed up too, so ${together}. ` : '') +
-    `You'll get an invitation from hello@getscamprep.com. It's your choice to accept your invite, and nothing starts unless you say yes. ` +
+    `In the next day you'll get an invite from hello@getscamprep.com. It's real, it's from me, and nothing starts unless you say yes. ` +
     `Here's how it works: getscamprep.com/what-to-expect`;
   const messageBox = $<HTMLTextAreaElement>('message');
   const syncText = () => {
@@ -547,7 +546,6 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     }
   });
 
-  let sending = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sending) return;
@@ -562,7 +560,6 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     for (const [k, v] of Array.from(data.entries())) {
       if (typeof v === 'string' && !v.trim()) data.delete(k);
     }
-    data.set('wait_a_day', waitBox.checked && !headsUp.hidden ? 'Yes' : 'No');
     data.set('people_count', String(cards().length));
     // Channel fields are a consent record, so they belong to "Myself" cards only;
     // for everyone else the channels are chosen on /consent, from their invite.
@@ -573,7 +570,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
       }
     });
     for (const k of Array.from(data.keys())) if (/_channel_all$/.test(k)) data.delete(k);
-    if (relationships().includes('Myself')) data.set('consent_version', 'v1');
+    if (relationships().includes('Myself')) data.set('consent_version', 'v2');
     let res: Response | null = null;
     try {
       res = await send(data);
@@ -585,7 +582,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     if (res && res.ok) { showDone(); return; }
     sending = false;
     btn.disabled = false;
-    btn.textContent = 'Finish setup';
+    btn.textContent = submitLabel();
     if (res && res.status >= 400 && res.status < 500) {
       showError('That didn\'t go through. Please check the email addresses and try again.');
     } else {
@@ -691,27 +688,13 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   .add-row[hidden] { display: none; }
   #later-note { margin: 10px 0 0; }
 
-  .heads-up {
-    margin: 28px 0 24px;
-    padding: 16px 18px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-ctrl);
-    background: var(--white);
-    cursor: pointer;
-    min-height: 44px;
-    align-items: flex-start;
-  }
-  .heads-up[hidden] { display: none; }
-  .heads-up__text { text-wrap: pretty; }
-  .heads-up__text strong { color: var(--ink); }
-  .heads-up input { width: 22px; height: 22px; flex: none; accent-color: var(--ink); margin: 1px 0 0; }
-  #heads-up[hidden] + .tailor { margin-top: 28px; }
+  .section-rule + .tailor { margin-top: 28px; }
 
   /* Enrolling yourself: consent controls inside the recipient card, mirroring /consent.
      One box covers all channels; the three sit behind the caret. */
   .self-consent { margin: 2px 0 20px; }
   .self-consent[hidden] { display: none; }
-  .self-consent__label { font-weight: 700; margin: 0 0 8px; }
+  .self-consent__label { font-weight: 700; margin: 0 0 8px; color: var(--ink); line-height: 1.3; }
   .choice {
     display: flex;
     align-items: center;

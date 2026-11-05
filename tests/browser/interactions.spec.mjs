@@ -499,7 +499,7 @@ test.describe('consent form', () => {
     await expect(page.locator('#phone')).toHaveValue('2085551234');
     await expect(page.locator('#buyer')).toHaveValue('Sarah');
     await expect(page.locator('#eid')).toHaveValue('SP-001');
-    await expect(page.locator('#intro')).toContainText('Sarah signed you up for ScamPrep');
+    await expect(page.locator('#intro')).toContainText('Sarah invited you and has covered the cost');
     await page.fill('#name', 'Carol Jones');
     await expect(page.locator('#name')).toHaveValue('Carol Jones');
   });
@@ -516,7 +516,7 @@ test.describe('consent form', () => {
   test('a bare visit leaves the fields blank and the page still works', async ({ page }) => {
     await page.goto('/consent');
     for (const id of ['#name', '#email', '#phone']) await expect(page.locator(id)).toHaveValue('');
-    await expect(page.locator('#intro')).toContainText('You signed up for ScamPrep');
+    await expect(page.locator('#intro')).toContainText("You've been invited to try ScamPrep");
   });
 
   test('the all-channels box starts checked, with the three behind the caret also checked', async ({ page }) => {
@@ -607,13 +607,13 @@ test.describe('consent form', () => {
     await page.goto(INVITE);
     await submit(page);
     await expect(page.locator('h1')).toHaveText("You're enrolled");
-    await expect(page.locator('#done')).toContainText('Your first practice will arrive sometime in the next couple of weeks');
+    await expect(page.locator('#done')).toContainText('Your first scam briefing will arrive shortly from hello@getscamprep.com');
     await expect(page.locator('#setup')).toBeHidden();
     await expect(page).toHaveURL(/\/consent/);
     expect(sent.length).toBe(1);
     const f = fieldsOf(sent[0]);
     expect(f).toMatchObject({
-      _subject: 'ScamPrep consent confirmed', form: 'consent', consent_version: 'v1',
+      _subject: 'ScamPrep consent confirmed', form: 'consent', consent_version: 'v2',
       eid: 'SP-001', buyer: 'Sarah', name: 'Carol', email: 'carol@example.com', phone: '2085551234',
       channel_email: 'Yes', channel_text: 'Yes', channel_call: 'Yes', share_report: 'Yes',
     });
@@ -638,6 +638,25 @@ test.describe('consent form', () => {
     expect(f.channel_all, 'the all-channels convenience box is not part of the record').toBeUndefined();
     expect(f.share_report, 'self signup has nobody to share the report with').toBeUndefined();
     expect(f.buyer, 'no buyer was given, so none is sent').toBeUndefined();
+  });
+
+  test('a mobile number is needed only for text or call practice', async ({ page }) => {
+    const sent = await capture(page, ok);
+    await page.goto('/consent');
+    await page.fill('#name', 'Carol');
+    await page.fill('#email', 'carol@example.com');
+    await submit(page);
+    await page.waitForTimeout(400);
+    expect(sent.length, 'text and call practice were still checked, so the submit must wait for a number').toBe(0);
+    await expect(page.locator('#form-error')).toContainText('Add your mobile number, or choose email practice only.');
+    await page.locator('#channels summary').click();
+    await page.locator('label[for="channel_text"]').click();
+    await page.locator('label[for="channel_call"]').click();
+    await submit(page);
+    await expect(page.locator('h1')).toHaveText("You're enrolled");
+    const f = fieldsOf(sent[0]);
+    expect(f.channel_email).toBe('Yes');
+    expect(f.phone, 'no number was given, so none is sent').toBeUndefined();
   });
 
   for (const [label, reply] of [
@@ -720,7 +739,7 @@ test.describe('welcome form self-enrollment', () => {
     await expect(page.locator('[data-role="self-consent"]')).toBeVisible();
     await expect(page.locator('#person_1_channel_all')).toBeChecked();
     await expect(page.locator('#self-terms')).toBeVisible();
-    await expect(page.locator('#self-terms')).toContainText('you agree to receive practice emails');
+    await expect(page.locator('#self-terms')).toContainText('you agree to receive practice scam emails');
     await page.selectOption('#person_1_relationship', 'Parent');
     await expect(page.locator('[data-role="self-consent"]')).toBeHidden();
     await expect(page.locator('#self-terms')).toBeHidden();
@@ -739,7 +758,7 @@ test.describe('welcome form self-enrollment', () => {
     const f = fieldsOf(sent[0]);
     expect(f).toMatchObject({
       person_1_channel_email: 'Yes', person_1_channel_text: 'Yes', person_1_channel_call: 'Yes',
-      consent_version: 'v1',
+      consent_version: 'v2',
     });
     expect(f.person_1_channel_all, 'the all-channels convenience box is not part of the record').toBeUndefined();
   });
@@ -790,7 +809,7 @@ test.describe('welcome form self-enrollment', () => {
     await expect(page.locator('#next-invite')).toContainText("You're already enrolled");
     expect(await page.locator('#message').inputValue()).toContain("I've signed up too, so we'll both be practicing");
     const f = fieldsOf(sent[0]);
-    expect(f).toMatchObject({ person_1_channel_email: 'Yes', consent_version: 'v1' });
+    expect(f).toMatchObject({ person_1_channel_email: 'Yes', consent_version: 'v2' });
     expect(f.person_2_channel_email, 'the parent consents on /consent, not here').toBeUndefined();
   });
 });

@@ -408,7 +408,7 @@ if (/\baggregate\b[^.]{0,90}\bwho\b|\baggregate\.[^.]{0,90}\bwho\b/i.test(adviso
   warn('facts /solutions', 'aggregate reporting copy implies identifying individual participants; check against the aggregate-only decision');
 if (!/Pamphlets fade\. Practice sticks\./.test(all)) warn('facts', 'tagline "Pamphlets fade. Practice sticks." not found');
 if (!/You invite, they opt in/i.test(textOf('/'))) warn('facts', 'homepage does not say "You invite, they opt in."');
-if (!/4(–|-| to )6/.test(textOf('/'))) warn('facts', 'homepage does not say how often drills arrive (4 to 6 a month)');
+if (!/about four times per month/i.test(textOf('/'))) warn('facts', 'homepage does not say how often drills arrive (about four a month)');
 if (!/quarterly|every three months/i.test(textOf('/'))) warn('facts', 'homepage does not say the Resilience Report is quarterly');
 for (const pg of pages) {
   const body = pg.$('body');

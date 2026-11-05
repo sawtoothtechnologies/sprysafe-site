@@ -17,15 +17,15 @@ const pricingFaqs = [
   },
   {
     q: 'Why does this cost more than a call blocker?',
-    a: `<p>A blocker passively filters unwanted calls. ScamPrep actively changes behavior when a scam gets through (and one always gets through). You’re paying for a skill, plus quarterly proof of that skill strengthening.</p>`,
+    a: `<p>A blocker passively filters unwanted calls. ScamPrep actively changes behavior when a scam gets through, and one always does. You're paying for a skill, plus quarterly proof of that skill strengthening.</p>`,
   },
   {
     q: "What if my loved one doesn't want it?",
-    a: `<p>If they don't confirm enrollment within 21 days, you get a full refund. Nobody gets drilled without their own yes. If they're unsure, share our <a href="/what-to-expect">What to expect</a> guide.</p>`,
+    a: `<p>If they don't confirm enrollment within 21 days, you get a full refund. Nothing starts without their own yes. If they're unsure, share our <a href="/what-to-expect">What to expect</a> guide.</p>`,
   },
   {
     q: 'Is there a contract?',
-    a: `<p>None. You can cancel any plan at any time, and we always extend access through the end of your billing period.</p>`,
+    a: `<p>None. Plans renew automatically. Cancel anytime to stop the next renewal. Cancel within 60 days of your first payment for a full refund. After that, your plan continues until the end of the paid period.</p>`,
   },
 ];
 ---
@@ -62,16 +62,16 @@ const pricingFaqs = [
           </p>
           <p class="price-card__billing" data-annual="$108 / year, billed annually" data-monthly="billed monthly, cancel anytime">$108 / year, billed annually</p>
           <ul>
-            <li>4–6 safe, realistic drills a month, modeled on current scams</li>
+            <li>About 4 safe, realistic drills a month, modeled on current scams</li>
             <li>Gentle 30-second coaching if someone clicks, replies, or answers</li>
-            <li>Short scam briefings and a Resilience Report every three months</li>
+            <li>Twice-monthly scam briefings and a Resilience Report every three months</li>
           </ul>
           <a class="btn btn--ghost" data-checkout href={co('individual', 'annual')} data-annual-href={co('individual', 'annual')} data-monthly-href={co('individual', 'monthly')}>Choose Individual</a>
         </div>
 
         <!-- Tier 2 — up to two (RECOMMENDED) -->
         <div class="price-card price-card--featured">
-          <span class="price-badge">Recommended for couples</span>
+          <span class="price-badge">Best for both parents</span>
           <p class="price-card__label">Up to two people</p>
           <h2>Pairs</h2>
           <p class="price-card__price">
@@ -105,6 +105,7 @@ const pricingFaqs = [
           <a class="btn btn--ghost" data-checkout href={co('family', 'annual')} data-annual-href={co('family', 'annual')} data-monthly-href={co('family', 'monthly')}>Choose Family</a>
         </div>
       </div>
+      <p class="after-checkout center">After checkout, you'll add each recipient's name and contact details. Everyone receives an invite to enroll via email.</p>
       <p class="guarantee center">
         Every plan comes with a <strong>60-day money-back guarantee</strong>, and you can cancel any time.
         <span class="guarantee__line">If ScamPrep isn't a fit, we refund in full. No questions, no forms.</span>
@@ -345,10 +346,16 @@ const pricingFaqs = [
   /* Full-width button; the label is centered, since the card itself is left-aligned. */
   .price-card .btn { width: 100%; text-align: center; }
 
+  /* The after-checkout line and the guarantee read as one block under the plans. */
+  .after-checkout {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    margin: 32px 0 0;
+  }
   .guarantee {
     font-size: 1rem;
     color: var(--ink-soft);
-    margin-top: 32px;
+    margin-top: 12px;
   }
   .guarantee strong { color: var(--pine-deep); }
   /* Desktop: the refund sentence starts its own line, so the paragraph never ends on

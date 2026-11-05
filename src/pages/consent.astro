@@ -18,7 +18,7 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
 
 <Base
   title="Consent | ScamPrep"
-  description="Confirm that you'd like to receive ScamPrep practice scams and scam alerts by email, text and phone. Nothing is sent until you say yes."
+  description="Confirm that you'd like to receive ScamPrep practice scams and scam briefings by email, text, and phone. Nothing is sent until you say yes."
   noindex
   noHeaderNav
 >
@@ -26,22 +26,25 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
     <div class="wrap consent__wrap">
       <h1 id="heading" tabindex="-1">You're almost enrolled in ScamPrep</h1>
       <p class="lede" id="intro">
-        <span id="intro-who">You signed up for ScamPrep.</span>
-        ScamPrep sends realistic practice scams (by email, text and phone) and
-        real-time scam alerts. Practice arrives 4 to 6 times a month, on no set
-        schedule.
+        <span id="intro-who">You've been invited to try ScamPrep, and the cost is covered.</span>
+        Practice starts only if you choose to join. Here's what it looks like:
       </p>
 
       <div id="setup">
+        <ul class="consent__what">
+          <li>About four practice scams a month, on no set schedule, from made-up companies and unfamiliar senders. They won't say they're from ScamPrep.</li>
+          <li>If you click, reply, or answer, we tell you right away that it was practice and give you a short tip. Practice never asks for real money, passwords, or account details.</li>
+          <li>Twice a month, a short scam briefing by email from hello@getscamprep.com. Every three months, your own Resilience Report.</li>
+        </ul>
         <p class="consent__expect">
-          Want the full picture first? <a href="/what-to-expect">See what to expect</a>.
+          For more details, see <a href="/what-to-expect">what to expect</a>.
         </p>
         <form class="form-card consent__form" id="consent-form" method="POST" action={FORM_ACTION} novalidate>
           <input type="hidden" name="_subject" value="ScamPrep consent confirmed" />
           <input type="hidden" name="form" value="consent" />
           <input type="hidden" name="eid" id="eid" value="" />
           <input type="hidden" name="buyer" id="buyer" value="" />
-          <input type="hidden" name="consent_version" value="v1" />
+          <input type="hidden" name="consent_version" value="v2" />
           <div class="gotcha" aria-hidden="true">
             <label for="_gotcha">Leave this field empty</label>
             <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
@@ -56,8 +59,8 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
             <input type="email" id="email" name="email" autocomplete="email" required />
           </div>
           <div class="field">
-            <label for="phone">Mobile number</label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+            <label for="phone">Mobile number <span class="hint">Needed only for practice texts and calls.</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" />
           </div>
 
           <hr class="section-rule" />
@@ -110,13 +113,13 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
 
           <hr class="section-rule" />
           <p class="consent__terms">
-            By selecting "Yes, enroll me," you agree to receive practice emails, texts
-            and calls from ScamPrep on the channels checked above. You can stop any
-            channel, or unenroll entirely, at any time by emailing
+            By selecting "Yes, enroll me," you agree to receive practice scam emails,
+            texts, and calls on the channels you chose, plus scam briefings and reports
+            by email. You can stop any channel, or all of it, anytime by emailing
             <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>.
           </p>
 
-          <button class="btn btn--primary consent__submit" type="submit" id="submit">Yes, enroll me!</button>
+          <button class="btn btn--primary consent__submit" type="submit" id="submit">Yes, enroll me</button>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
         <p class="footnote consent__privacy">
@@ -127,9 +130,12 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
 
       <div id="done" hidden>
         <p class="lede">
-          Your first practice will arrive sometime in the next couple of weeks.
-          We won't tell you when, and you won't know it's us until afterward.
-          If you ever want to check on something, email
+          Your first scam briefing will arrive shortly from hello@getscamprep.com.
+          Please add that address to your contacts.
+        </p>
+        <p class="lede">
+          Practice starts within two weeks, on no set schedule, from unfamiliar
+          senders and numbers. If you're ever unsure about a message, email us at
           <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>.
         </p>
       </div>
@@ -154,7 +160,7 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
   // The buyer's name personalizes the intro and the report question. Someone who
   // signed themself up (no buyer, or buyer=self) has nobody to share a report with.
   if (buyer && buyer.toLowerCase() !== 'self') {
-    $('intro-who').textContent = `${buyer} signed you up for ScamPrep to reinforce your strength against scams.`;
+    $('intro-who').textContent = `${buyer} invited you and has covered the cost.`;
     $('report-buyer').textContent = buyer;
     $('report-field').hidden = false;
   }
@@ -207,12 +213,20 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
       channelList.open = true;
       message = 'Please choose at least one practice channel.';
     }
+    // A mobile number is only needed for the channels that use one.
+    const phone = $<HTMLInputElement>('phone');
+    const wantsPhone = channelBoxes.slice(1).some((b) => b.checked);
+    if (!first && !message && wantsPhone && !phone.value.trim()) {
+      phone.classList.add('field-error');
+      first = phone;
+      message = 'Add your mobile number, or choose email practice only.';
+    }
     if (first) first.focus();
     return message || null;
   };
 
   const showError = (message: string, contact = true) => {
-    errorEl.innerHTML = message + (contact ? ' If it keeps happening, email <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a> and we\'ll set things up for you.' : '');
+    errorEl.innerHTML = message + (contact ? ' If it keeps happening, email <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a> and we\'ll help you finish.' : '');
     errorEl.hidden = false;
     errorEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
@@ -268,7 +282,7 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
     if (res && res.ok) { showDone(); return; }
     sending = false;
     btn.disabled = false;
-    btn.textContent = 'Yes, enroll me!';
+    btn.textContent = 'Yes, enroll me';
     if (res && res.status >= 400 && res.status < 500) {
       showError('That didn\'t go through. Please check your details and try again.');
     } else {
@@ -282,6 +296,8 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
      themself, so everything sits a step above the site's usual sizes. */
   .consent__wrap { max-width: 640px; }
   .consent .lede { font-size: 1.2rem; line-height: 1.6; }
+  .consent__what { margin: 16px 0 0; padding-left: 22px; font-size: 1.125rem; line-height: 1.55; }
+  .consent__what li { margin: 0 0 10px; }
   .consent__expect { margin: 12px 0 0; font-size: 1.05rem; }
   .consent__form { margin-top: 28px; max-width: none; font-size: 1.125rem; }
   .consent__privacy { margin: 14px 4px 0; line-height: 1.5; }
