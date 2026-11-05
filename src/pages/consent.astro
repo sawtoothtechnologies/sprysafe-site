@@ -403,7 +403,10 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
 
   /* The agreement itself: quieter and smaller than the controls, but never
      below the site's 16px floor. */
-  .consent__terms { font-size: 1rem; line-height: 1.55; color: var(--gray-700); margin: 0 0 18px; }
+  /* Plain greedy wrapping here: Safari's "pretty" wrapping leaves this paragraph
+     ragged with a wide gap on the right. Phones center it, to sit with the button. */
+  .consent__terms { font-size: 1rem; line-height: 1.55; color: var(--gray-700); margin: 0 0 18px; text-wrap: auto; }
+  @media (max-width: 700px) { .consent__terms { text-align: center; } }
   .consent__terms a { color: inherit; }
 
   .consent__submit { width: 100%; min-height: 56px; font-size: 1.125rem; }

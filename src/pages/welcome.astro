@@ -729,7 +729,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   .channels__summary::-webkit-details-marker { display: none; }
   .channels[open] .chev { transform: rotate(180deg); }
   .channels__list { padding: 6px 0 2px; }
-  .self-consent__terms { font-size: 1rem; line-height: 1.55; color: var(--gray-700); margin: 0 0 18px; }
+  .self-consent__terms { font-size: 1rem; line-height: 1.55; color: var(--gray-700); margin: 0 0 18px; text-wrap: auto; } /* Safari's pretty wrap leaves this ragged */
   .self-consent__terms[hidden] { display: none; }
   .self-consent__terms a { color: var(--ink); }
 
