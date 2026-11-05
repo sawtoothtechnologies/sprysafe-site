@@ -45,8 +45,8 @@ const pricingFaqs = [
           <button class="billing-toggle__btn is-active" data-billing="annual" aria-pressed="true">Annual</button>
           <button class="billing-toggle__btn" data-billing="monthly" aria-pressed="false">Monthly</button>
         </div>
+        <p class="billing-note is-on">3 months free, every year</p>
       </div>
-      <p class="billing-note is-on">3 months free, every year</p>
     </div>
 
     <div class="wrap">
@@ -177,7 +177,7 @@ const pricingFaqs = [
 <style>
 
   /* Compact header sits in the same section as the cards, so there's no big gap. */
-  .pricing__head { margin-bottom: 40px; }
+  .pricing__head { margin-bottom: 48px; }
   /* No label above the heading, so less space above it and a little more below. */
   .section.pricing { padding-top: 64px; }
   @media (max-width: 700px) {
@@ -191,7 +191,17 @@ const pricingFaqs = [
   /* Quiet FYI, not a call to action. */
 
   /* ---------- Billing-period toggle ---------- */
-  .billing-toggle-row { display: flex; justify-content: center; }
+  /* The pill and its savings chip sit on one row on wide screens, so the chip
+     reads as part of the toggle and leaves the Pairs badge alone below. Phones
+     stack them. */
+  .billing-toggle-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* the pill stays centered whether or not the chip is showing */
+    align-items: center;
+    gap: 12px;
+  }
+  .billing-toggle-row .billing-toggle { grid-column: 2; }
+  .billing-toggle-row .billing-note { grid-column: 3; justify-self: start; }
   .billing-toggle {
     display: none;
     background: var(--paper);
@@ -221,17 +231,29 @@ const pricingFaqs = [
   /* Selected half uses the brand's lit state (same tint as the featured card), so the
      control doesn't outweigh the headline, the savings note, or the plan buttons. */
   .billing-toggle__btn.is-active { background: var(--glow); color: var(--ink); border-color: var(--line-strong); }
-  /* Savings note under the pill — pops in on Annual, hides on Monthly. */
+  /* Savings note under the pill, pops in on Annual, hides on Monthly. It wears
+     the toggle's own lit tint as a small chip, so it reads as part of the control
+     rather than as a sibling of the saturated amber badge on the Pairs card. */
   .billing-note {
-    margin: 12px 0 0;
+    display: inline-block;
+    margin: 0;
+    padding: 4px 12px;
     min-height: 1.4em;
-    font-size: 0.92rem;
+    font-size: 0.85rem;
     font-weight: 700;
     color: var(--amber-deep);
+    background: var(--glow);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
     opacity: 0;
     visibility: hidden; /* hidden from screen readers on Monthly, not just faded */
-    transform: translateY(-4px) scale(0.95);
+    transform: translateX(-6px) scale(0.95);
     transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), visibility 0.25s;
+  }
+  @media (max-width: 700px) {
+    .billing-toggle-row { grid-template-columns: 1fr; gap: 8px; justify-items: center; }
+    .billing-toggle-row .billing-toggle, .billing-toggle-row .billing-note { grid-column: 1; justify-self: center; }
+    .billing-note { transform: translateY(-4px) scale(0.95); }
   }
   .billing-note.is-on { opacity: 1; visibility: visible; transform: none; }
 

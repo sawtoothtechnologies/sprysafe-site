@@ -244,20 +244,23 @@ import { homeFaqs } from '../data/faqs.js';
           <h2>Built on what actually works for older adults</h2>
           <p class="evidence-link"><a href="/why-it-works">Read why it works</a></p>
         </div>
-        <ol class="evidence-steps">
+        <ul class="evidence-steps">
           <li>
+            <span class="evidence-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6"/><path d="M9 12h4.5" opacity="0.6"/><path d="M9 15.5h3" opacity="0.3"/></svg></span>
             <h3>One-time scam education fades</h3>
             <p>Federal reports and academic research have repeatedly found that a pamphlet or a one-off warning wears off within weeks.</p>
           </li>
           <li>
+            <span class="evidence-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3.5V7M12 17v3.5M3.5 12H7M17 12h3.5"/></svg></span>
             <h3>Safe practice predicts real-world risk</h3>
             <p>Studies show that how someone does on a safe practice test predicts how they do when a real scam arrives.</p>
           </li>
           <li>
+            <span class="evidence-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16"/><path d="M6 20.5V6.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/><path d="M9.5 8.5h1.5M13 8.5h1.5M9.5 12h1.5M13 12h1.5M9.5 15.5h1.5M13 15.5h1.5"/></svg></span>
             <h3>Proven for years at Fortune 500 scale</h3>
             <p>Large companies have used and trusted simulated phishing training for years. ScamPrep provides it to the people who need it most.</p>
           </li>
-        </ol>
+        </ul>
       </div>
     </div>
   </section>
@@ -798,35 +801,26 @@ import { homeFaqs } from '../data/faqs.js';
   .evidence-link { margin: 16px 0 0; }
   .evidence-steps {
     list-style: none;
-    counter-reset: evidence;
     padding: 0;
     margin: 36px 0 0;
     max-width: 46rem;
   }
   .evidence-steps li {
-    counter-increment: evidence;
     position: relative;
     padding: 0 0 28px 64px;
   }
   .evidence-steps li:last-child { padding-bottom: 0; }
-  .evidence-steps li::before {
-    content: counter(evidence);
+  /* Outline glyphs in a soft amber circle, the same icon family as the promise
+     strip below, so this section doesn't repeat the numbered steps above it. */
+  .evidence-icon {
     position: absolute;
     left: 0;
-    top: -2px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--amber-tint);
-    color: var(--amber-deep);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.05rem;
-    line-height: 1;
+    top: -4px;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--amber-row); border: 1px solid var(--line); color: var(--amber-deep);
   }
+  .evidence-icon svg { width: 22px; height: 22px; }
   .evidence-steps h3 { margin: 0 0 6px; font-size: 1.15rem; }
   .evidence-steps p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
   @media (min-width: 1040px) {
