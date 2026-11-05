@@ -102,7 +102,7 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
               <h2 class="consent__h2">Resilience Report recipients</h2>
               <span class="info">
                 <button type="button" class="info__btn" aria-expanded="false" aria-label="What is the Resilience Report?"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" /><path d="M10 9v5" /><circle class="dot" cx="10" cy="6" r="1.1" /></svg></button>
-                <span class="info__tip" role="tooltip" id="report-tip">Every three months, ScamPrep sends you a short report of the practice that arrived and what you caught. This shares a copy with the person who signed you up.</span>
+                <span class="info__tip" role="tooltip" id="report-tip">Every three months, ScamPrep sends you a short report of the practice that arrived and what you caught. This shares a copy with the person who invited you.</span>
               </span>
             </div>
             <label class="choice" for="share_report">
@@ -296,13 +296,15 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
      themself, so everything sits a step above the site's usual sizes. */
   .consent__wrap { max-width: 640px; }
   .consent .lede { font-size: 1.2rem; line-height: 1.6; }
-  .consent__what { margin: 16px 0 0; padding-left: 22px; font-size: 1.125rem; line-height: 1.55; }
+  .consent__what { margin: 16px 0 0; padding-left: 22px; font-size: 1.2rem; line-height: 1.55; }
   .consent__what li { margin: 0 0 10px; }
   .consent__expect { margin: 12px 0 0; font-size: 1.05rem; }
   .consent__form { margin-top: 28px; max-width: none; font-size: 1.125rem; }
   .consent__privacy { margin: 14px 4px 0; line-height: 1.5; }
   .consent__privacy a { color: inherit; }
   .consent__form :global(.field label) { font-size: 1.125rem; }
+  /* The mobile-number note sits on its own line, so the label never wraps mid-phrase. */
+  .consent__form :global(.field .hint) { display: block; margin-top: 4px; font-size: 1rem; }
   .consent__form :global(.field input) { font-size: 1.125rem; min-height: 48px; }
 
   /* The honeypot sits off-screen for people; bots fill it and are dropped. */
@@ -415,6 +417,6 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
   }
   @media (max-width: 600px) {
     .consent__form { padding: 26px 18px; }
-    .consent .lede, .consent__form { font-size: 1.125rem; }
+    .consent .lede, .consent__what, .consent__form { font-size: 1.125rem; }
   }
 </style>
