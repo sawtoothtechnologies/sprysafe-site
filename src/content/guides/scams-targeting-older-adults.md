@@ -90,7 +90,7 @@ Plus one that doesn't make the top six by dollars but hits older adults harder t
 <figure class="chart">
 <p class="chart__title">What costs older adults the most</p>
 <p class="chart__sub">Total reported losses by scam type, people 60 and over, 2025</p>
-<div class="bars" role="img" aria-label="Investment scams, at $1.06 billion, cost more than the next two types combined: government imposters at $448 million and company imposters at $422 million. Romance scams were $384 million, prizes and sweepstakes $143 million, and tech support $126 million.">
+<div class="bars" role="group" aria-label="Investment scams, at $1.06 billion, cost more than the next two types combined: government imposters at $448 million and company imposters at $422 million. Romance scams were $384 million, prizes and sweepstakes $143 million, and tech support $126 million.">
 <div class="bar"><a class="bar__label" href="#investment-scams">Investment</a><span class="bar__track"><span class="bar__fill" style="width:100%"></span></span><span class="bar__value">$1.06B</span></div>
 <div class="bar"><a class="bar__label" href="#someone-pretending-to-be-the-government">Government imposters</a><span class="bar__track"><span class="bar__fill" style="width:42.3%"></span></span><span class="bar__value">$448M</span></div>
 <div class="bar"><a class="bar__label" href="#someone-pretending-to-be-a-company">Company imposters</a><span class="bar__track"><span class="bar__fill" style="width:39.8%"></span></span><span class="bar__value">$422M</span></div>
