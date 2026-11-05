@@ -26,15 +26,16 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
     <div class="wrap consent__wrap">
       <h1 id="heading" tabindex="-1">You're almost enrolled in ScamPrep</h1>
       <p class="lede" id="intro">
-        <span id="intro-who">You've been invited to try ScamPrep, and the cost is covered.</span>
-        Practice starts only if you choose to join. Here's what it looks like:
+        <strong id="intro-who">You've been invited to ScamPrep, and the cost is covered.</strong>
+        ScamPrep combats today's most cunning scams by strengthening your reflexes against them.
       </p>
 
       <div id="setup">
+        <p class="consent__lead">Here's what it looks like once you <a href="#enroll">enroll below</a>:</p>
         <ul class="consent__what">
-          <li>About four practice scams a month, on no set schedule, from made-up companies and unfamiliar senders. They won't say they're from ScamPrep.</li>
-          <li>If you click, reply, or answer, we tell you right away that it was practice and give you a short tip. Practice never asks for real money, passwords, or account details.</li>
-          <li>Twice a month, a short scam briefing by email from hello@getscamprep.com. Every three months, your own Resilience Report.</li>
+          <li><strong>Receive about four practice messages a month,</strong> on no set schedule, meant to mirror the most effective scams circulating.</li>
+          <li><strong>If you click, reply, or answer,</strong> see that it was practice right away and get a short tip. Practice never asks for real money, passwords, or account details.</li>
+          <li><strong>Twice a month, receive a short scam briefing</strong> by email from hello@getscamprep.com, plus your own Resilience Report every three months.</li>
         </ul>
         <p class="consent__expect">
           For more details, see <a href="/what-to-expect">what to expect</a>.
@@ -111,7 +112,7 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
             </label>
           </div>
 
-          <hr class="section-rule" />
+          <hr class="section-rule" id="enroll" />
           <p class="consent__terms">
             By selecting "Yes, enroll me," you agree to receive practice scam emails,
             texts, and calls on the channels you chose, plus scam briefings and reports
@@ -160,7 +161,7 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
   // The buyer's name personalizes the intro and the report question. Someone who
   // signed themself up (no buyer, or buyer=self) has nobody to share a report with.
   if (buyer && buyer.toLowerCase() !== 'self') {
-    $('intro-who').textContent = `${buyer} invited you and has covered the cost.`;
+    $('intro-who').textContent = `${buyer} invited you to ScamPrep, and the cost is covered.`;
     $('report-buyer').textContent = buyer;
     $('report-field').hidden = false;
   }
@@ -295,10 +296,17 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
   /* One column, large type, big targets: this page is read by the older adult
      themself, so everything sits a step above the site's usual sizes. */
   .consent__wrap { max-width: 640px; }
-  .consent .lede { font-size: 1.2rem; line-height: 1.6; }
-  .consent__what { margin: 16px 0 0; padding-left: 22px; font-size: 1.2rem; line-height: 1.55; }
-  .consent__what li { margin: 0 0 10px; }
-  .consent__expect { margin: 12px 0 0; font-size: 1.05rem; }
+  /* The intro reads in three weights: the personal line in bold ink, the plain
+     sentence in soft ink, then the list a step smaller with a bold lead-in per item. */
+  .consent .lede { font-size: 1.1rem; line-height: 1.55; color: var(--ink-soft); }
+  .consent .lede strong { color: var(--ink); }
+  .consent__lead { margin: 20px 0 8px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+  .consent__lead a { color: var(--amber-deep); text-underline-offset: 3px; }
+  .consent__what { margin: 0; padding-left: 20px; font-size: 1rem; line-height: 1.5; color: var(--gray-700); }
+  .consent__what li { margin: 0 0 8px; }
+  .consent__what strong { color: var(--ink); }
+  .consent__expect { margin: 10px 0 0; font-size: 1rem; }
+  :global(html) { scroll-padding-top: 24px; }
   .consent__form { margin-top: 28px; max-width: none; font-size: 1.125rem; }
   .consent__privacy { margin: 14px 4px 0; line-height: 1.5; }
   .consent__privacy a { color: inherit; }
@@ -417,6 +425,6 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
   }
   @media (max-width: 600px) {
     .consent__form { padding: 26px 18px; }
-    .consent .lede, .consent__what, .consent__form { font-size: 1.125rem; }
+    .consent__form { font-size: 1.125rem; }
   }
 </style>

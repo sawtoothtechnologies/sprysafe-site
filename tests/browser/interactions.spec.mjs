@@ -499,7 +499,7 @@ test.describe('consent form', () => {
     await expect(page.locator('#phone')).toHaveValue('2085551234');
     await expect(page.locator('#buyer')).toHaveValue('Sarah');
     await expect(page.locator('#eid')).toHaveValue('SP-001');
-    await expect(page.locator('#intro')).toContainText('Sarah invited you and has covered the cost');
+    await expect(page.locator('#intro')).toContainText('Sarah invited you to ScamPrep, and the cost is covered');
     await page.fill('#name', 'Carol Jones');
     await expect(page.locator('#name')).toHaveValue('Carol Jones');
   });
@@ -516,7 +516,7 @@ test.describe('consent form', () => {
   test('a bare visit leaves the fields blank and the page still works', async ({ page }) => {
     await page.goto('/consent');
     for (const id of ['#name', '#email', '#phone']) await expect(page.locator(id)).toHaveValue('');
-    await expect(page.locator('#intro')).toContainText("You've been invited to try ScamPrep");
+    await expect(page.locator('#intro')).toContainText("You've been invited to ScamPrep");
   });
 
   test('the all-channels box starts checked, with the three behind the caret also checked', async ({ page }) => {
@@ -808,6 +808,7 @@ test.describe('welcome form self-enrollment', () => {
     await expect(page.locator('#intro')).toContainText("You're enrolled. We'll email Mary an invite shortly from hello@getscamprep.com");
     await expect(page.locator('#next-invite')).toContainText("You're already enrolled");
     expect(await page.locator('#message').inputValue()).toContain("I've signed up too, so we'll both be practicing");
+    expect(await page.locator('#message').inputValue(), 'the message breaks into two short paragraphs').toContain("\n\nIn the next day");
     const f = fieldsOf(sent[0]);
     expect(f).toMatchObject({ person_1_channel_email: 'Yes', consent_version: 'v2' });
     expect(f.person_2_channel_email, 'the parent consents on /consent, not here').toBeUndefined();

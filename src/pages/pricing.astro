@@ -47,7 +47,6 @@ const pricingFaqs = [
         </div>
       </div>
       <p class="billing-note is-on">3 months free, every year</p>
-      <p class="org-jump org-jump--top">Financial advisor? <a href="/solutions#pricing">See partner pricing</a>.</p>
     </div>
 
     <div class="wrap">
@@ -110,8 +109,6 @@ const pricingFaqs = [
         Every plan comes with a <strong>60-day money-back guarantee</strong>, and you can cancel any time.
         <span class="guarantee__line">If ScamPrep isn't a fit, we refund in full. No questions, no forms.</span>
       </p>
-      <!-- Phones: the advisor link sits below the family plans instead of above them. -->
-      <p class="org-jump org-jump--bottom center">Financial advisor? <a href="/solutions#pricing">See partner pricing</a>.</p>
     </div>
   </section>
 
@@ -192,21 +189,6 @@ const pricingFaqs = [
     margin: 0 auto 36px;
   }
   /* Quiet FYI, not a call to action. */
-  .org-jump { margin: 18px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
-  .org-jump--bottom { display: none; margin-top: 28px; }
-  @media (max-width: 899px) {
-    .org-jump--top { display: none; }
-    .org-jump--bottom { display: block; }
-  }
-  .org-jump a {
-    font-weight: 500;
-    color: var(--ink-soft);
-    text-decoration: underline;
-    text-decoration-style: dotted;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-  .org-jump a:hover { color: var(--pine-deep); text-decoration-style: solid; }
 
   /* ---------- Billing-period toggle ---------- */
   .billing-toggle-row { display: flex; justify-content: center; }

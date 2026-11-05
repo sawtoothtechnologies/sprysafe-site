@@ -107,7 +107,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
           <h2 class="welcome__h2">Send them a heads-up first</h2>
           <p>Our invite lands best when you introduce it first. Here's a starting point:</p>
           <label class="sr-only" for="message">Message to send</label>
-          <textarea id="message" rows="6"></textarea>
+          <textarea id="message" rows="7"></textarea>
           <p class="field-note field-note--quiet">You can edit the message before you copy or send it.</p>
           <div class="btn-row">
             <button type="button" class="btn btn--primary" id="copy-message">Copy message</button>
@@ -526,9 +526,9 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   // filled in. When the buyer enrolled themself too, the message says so: joining
   // them is a warmer ask than signing them up.
   const headsUpMessage = (names: string, together: string) =>
-    `Hi ${names}, I'd like you to try ScamPrep. It sends practice scam messages and short alerts to strengthen your reflexes against scams, even as they get more cunning. ` +
-    (together ? `I've signed up too, so ${together}. ` : '') +
-    `In the next day you'll get an invite from hello@getscamprep.com. It's real, it's from me, and nothing starts unless you say yes. ` +
+    `Hi ${names}, I'd like you to try ScamPrep. It sends practice scam messages and short alerts to strengthen your reflexes against scams, even as they get more cunning.` +
+    (together ? ` I've signed up too, so ${together}.` : '') +
+    `\n\nIn the next day you'll get an invite from hello@getscamprep.com. It's real, it's from me, and nothing starts unless you say yes. ` +
     `Here's how it works: getscamprep.com/what-to-expect`;
   const messageBox = $<HTMLTextAreaElement>('message');
   const syncText = () => {
