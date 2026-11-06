@@ -77,9 +77,9 @@ const pricingFaqs = [
             <span class="price-card__num" data-annual="$15" data-monthly="$20">$15</span>/month
           </p>
           <p class="price-card__billing" data-annual="$180 / year, billed annually" data-monthly="billed monthly, cancel anytime">$180 / year, billed annually</p>
-          <!-- No "Everything in Individual, plus" here: on phones Pairs is the first card,
-               so it spells out the base plan itself. It should read a little longer than
-               Individual and shorter than Family. -->
+          <!-- Every card spells out the base plan itself (no "Everything in X, plus"):
+               on phones Pairs is the first card, so each one has to stand alone. Keep the
+               cards growing in length: Individual, then Pairs, then Family. -->
           <ul>
             <li>Covers up to <strong>two</strong> people, each with about 4 realistic drills a month</li>
             <li>Gentle 30-second coaching if someone clicks, replies, or answers</li>
@@ -97,11 +97,11 @@ const pricingFaqs = [
             <span class="price-card__num" data-annual="$19" data-monthly="$25">$19</span>/month
           </p>
           <p class="price-card__billing" data-annual="$228 / year, billed annually" data-monthly="billed monthly, cancel anytime">$228 / year, billed annually</p>
-          <p class="price-card__inherit">Everything in <strong>Pairs</strong>, plus:</p>
           <ul>
-            <li>Covers up to <strong>four</strong> people, each with their own drills, coaching, briefings, and Resilience Report</li>
+            <li>Covers up to <strong>four</strong> people, each with about 4 realistic drills a month</li>
+            <li>Gentle 30-second coaching if someone clicks, replies, or answers</li>
+            <li>Twice-monthly scam briefings and a Resilience Report every three months</li>
             <li>Room for both parents plus an aunt, uncle, or in-law</li>
-            <li>Add or swap enrolled people anytime</li>
             <li>The best per-person value, about the cost of a cup of coffee per person</li>
           </ul>
           <a class="btn btn--ghost" data-checkout href={co('family', 'annual')} data-annual-href={co('family', 'annual')} data-monthly-href={co('family', 'monthly')}>Choose Family</a>
@@ -324,17 +324,6 @@ const pricingFaqs = [
     color: var(--ink-soft);
     font-size: 0.9rem;
     margin: 0 0 4px;
-  }
-  /* "Everything in X, plus:" — makes tier inheritance visually explicit. */
-  .price-card__inherit {
-    display: inline-block;
-    background: var(--amber-tint);
-    color: var(--amber-deep);
-    font-size: 0.88rem;
-    font-weight: 700;
-    border-radius: var(--radius-chip);
-    padding: 6px 14px;
-    margin: 10px 0 14px;
   }
   .price-card__alt { color: var(--ink-soft); font-size: 1rem; }
   .price-card ul { padding-left: 1.2em; margin: 14px 0 20px; }
