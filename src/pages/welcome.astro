@@ -36,7 +36,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
       <h1 id="heading" tabindex="-1">One last step: add your recipients</h1>
       <p class="lede" id="intro">
         Tell us who's enrolling, and we'll email each person an invite. Nothing
-        starts until they say yes.
+        starts until they consent.
       </p>
 
       <div id="setup">
@@ -58,7 +58,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
           <div class="add-row" id="add-row">
             <button type="button" class="btn btn--ghost add-btn" id="add-person">
               <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
-              Add another recipient
+              <span id="add-label">Add second recipient</span>
             </button>
           </div>
           <p class="field-note field-note--quiet" id="later-note" hidden>
@@ -119,7 +119,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
         <div class="card next-steps">
           <h2 class="welcome__h2">What happens next</h2>
           <ol class="next-list">
-            <li id="next-invite"><strong>Each person gets an invite</strong> from hello@getscamprep.com. Nothing starts until they say yes, and we'll email you when they do.</li>
+            <li id="next-invite"><strong>Each person gets an invite</strong> from hello@getscamprep.com. Nothing starts until they enroll, and we'll email you when they do.</li>
             <li id="next-noyes"><strong>If someone hasn't said yes within a week,</strong> we'll let you know. After 21 days, we'll refund you for anyone who hasn't accepted.</li>
             <li id="next-practice"><strong>Practice begins</strong> with a short scam briefing a few days after they say yes, followed by about 4 drills a month through their chosen channels (email, text, or phone) and scam briefings twice a month. Drills arrive on no set schedule.</li>
             <li id="next-report"><strong>Every three months,</strong> each person gets a Resilience Report showing what they've caught, and you get a copy if they choose to share it.</li>
@@ -256,8 +256,8 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
 
   if (plan) {
     $('intro').textContent = plan.max > 1
-      ? `Your ${plan.name} plan covers ${plan.covers}. Tell us who's enrolling, and we'll email each person an invite. Nothing starts until they say yes.`
-      : `Your ${plan.name} plan covers ${plan.covers}. Tell us who's enrolling, and we'll email them an invite. Nothing starts until they say yes.`;
+      ? `Your ${plan.name} plan covers ${plan.covers}. Tell us who's enrolling, and we'll email each person an invite. Nothing starts until they consent.`
+      : `Your ${plan.name} plan covers ${plan.covers}. Tell us who's enrolling, and we'll email them an invite. Nothing starts until they consent.`;
   }
   // Stripe only sends buyers here after a successful payment, so a session ID
   // means the payment went through. Without one, there's nothing to confirm.
@@ -314,6 +314,10 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     });
     if (list.length === 1) setOpen(list[0], true);
     addRow.hidden = list.length >= max;
+    // Name the slot the button fills ("Add third recipient"), so it reads as part of the
+    // plan already paid for, not as adding a paid seat.
+    const ordinals = ['first', 'second', 'third', 'fourth'];
+    $('add-label').textContent = `Add ${ordinals[list.length] ?? 'another'} recipient`;
     // Once every slot on the plan is filled, the "add someone later" note has nothing to offer.
     laterNote.hidden = max === 1 || list.length >= max;
     update();
@@ -497,7 +501,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     }
     // One other person: singular wording, so the steps don't read as if there were a crowd.
     if (others.length === 1 && !hasSelf) {
-      $('next-invite').innerHTML = '<strong>They get an invite</strong> from hello@getscamprep.com. Nothing starts until they say yes, and we\'ll email you when they do.';
+      $('next-invite').innerHTML = '<strong>They get an invite</strong> from hello@getscamprep.com. Nothing starts until they enroll, and we\'ll email you when they do.';
       $('next-noyes').innerHTML = '<strong>If they haven\'t said yes within a week,</strong> we\'ll let you know. If they haven\'t accepted after 21 days, we\'ll refund you in full.';
       $('next-practice').innerHTML = '<strong>Practice begins</strong> with a short scam briefing a few days after they say yes, followed by about 4 drills a month through their chosen channels (email, text, or phone) and scam briefings twice a month. Drills arrive on no set schedule.';
       $('next-report').innerHTML = '<strong>Every three months,</strong> they get a Resilience Report showing what they\'ve caught, and you get a copy if they choose to share it.';
@@ -505,8 +509,8 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     // The buyer plus others: the buyer is already enrolled, the invites are for the rest.
     if (hasSelf && others.length) {
       $('next-invite').innerHTML = others.length === 1
-        ? '<strong>They get an invite</strong> from hello@getscamprep.com. Nothing starts for them until they say yes, and we\'ll email you when they do. You\'re already enrolled, so no invite for you.'
-        : '<strong>Each of them gets an invite</strong> from hello@getscamprep.com. Nothing starts for them until they say yes, and we\'ll email you when they do. You\'re already enrolled, so no invite for you.';
+        ? '<strong>They get an invite</strong> from hello@getscamprep.com. Nothing starts for them until they confirm, and we\'ll email you when they do. You\'re already enrolled, so no invite for you.'
+        : '<strong>Each of them gets an invite</strong> from hello@getscamprep.com. Nothing starts for them until they confirm, and we\'ll email you when they do. You\'re already enrolled, so no invite for you.';
       if (others.length === 1) {
         $('next-noyes').innerHTML = '<strong>If they haven\'t said yes within a week,</strong> we\'ll let you know. If they haven\'t accepted after 21 days, we\'ll refund you for their spot.';
       }
@@ -528,7 +532,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   const headsUpMessage = (names: string, together: string) =>
     `Hi ${names}, I'd like you to try ScamPrep. It sends practice scam messages and short alerts to strengthen your reflexes against scams, even as they get more cunning.` +
     (together ? ` I've signed up too, so ${together}.` : '') +
-    `\n\nIn the next day you'll get an invite from hello@getscamprep.com. It's real, it's from me, and nothing starts unless you say yes. ` +
+    `\n\nIn the next day you'll get an invite from hello@getscamprep.com. It's from me, and nothing starts until you agree. ` +
     `Here's how it works: getscamprep.com/what-to-expect`;
   const messageBox = $<HTMLTextAreaElement>('message');
   const syncText = () => {

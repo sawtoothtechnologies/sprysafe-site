@@ -23,6 +23,7 @@ import Base from '../layouts/Base.astro';
       <p class="lede">
         Scams reach everyone, and AI makes them more convincing than ever.
       </p>
+      <p class="expect__install">There's nothing to install, no app, and no password to remember.</p>
 
       <ol class="steps">
         <li class="step">
@@ -86,10 +87,8 @@ import Base from '../layouts/Base.astro';
           <li>Ask for real money, passwords, or account details</li>
           <li>Use the name of a real bank, company, or government agency</li>
           <li>Fake a caller ID or pretend to be someone you know</li>
-          <li>Judge how you're doing</li>
           <li>Sell your information or share your results without your consent</li>
         </ul>
-        <p class="never__note">There's nothing to install, no app, and no password to remember.</p>
       </div>
 
       <h2 class="expect__h2">Pausing ScamPrep</h2>
@@ -128,6 +127,7 @@ import Base from '../layouts/Base.astro';
     margin-right: calc(-1 * clamp(0px, (100vw - 720px) / 2, 190px));
     text-wrap: balance;
   }
+  .expect__install { margin: 0; font-weight: 600; }
   .steps { list-style: none; padding: 0; margin: 40px 0 0; }
   .step { display: flex; gap: 18px; align-items: flex-start; margin: 0 0 28px; }
   .step__num {
@@ -147,9 +147,9 @@ import Base from '../layouts/Base.astro';
   .step p { margin: 0; color: var(--gray-700); line-height: 1.6; }
   .never { margin: 16px 0 44px; }
   .never h2 { font-size: 1.25rem; margin: 0 0 14px; }
-  .never__list { margin: 0 0 14px; padding-left: 1.2em; }
+  .never__list { margin: 0; padding-left: 1.2em; }
+  .never__list li:last-child { margin-bottom: 0; }
   .never__list li { margin-bottom: 0.5em; line-height: 1.5; }
-  .never__note { margin: 0; color: var(--gray-700); }
   .expect__h2 { font-size: 1.35rem; margin: 36px 0 10px; }
   .expect p { line-height: 1.6; }
   .expect__contact { margin-top: 36px; color: var(--gray-700); }
