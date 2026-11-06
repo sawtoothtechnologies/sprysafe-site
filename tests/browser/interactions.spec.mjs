@@ -794,7 +794,7 @@ test.describe('welcome form self-enrollment', () => {
     for (const k of ['person_1_channel_email', 'person_1_channel_text', 'person_1_channel_call', 'consent_version']) {
       expect(f[k], `${k} must not be sent for someone who consents by invite`).toBeUndefined();
     }
-    expect(await page.locator('#message').inputValue()).not.toContain('signed up too');
+    expect(await page.locator('#message').inputValue()).not.toContain("I'm doing it too");
   });
 
   test('buyer plus parent: enrolled plus invite language, and the heads-up says so', async ({ page }) => {
@@ -807,8 +807,8 @@ test.describe('welcome form self-enrollment', () => {
     await expect(page.locator('#done')).toBeVisible();
     await expect(page.locator('#intro')).toContainText("You're enrolled. We'll email Mary an invite shortly from hello@getscamprep.com");
     await expect(page.locator('#next-invite')).toContainText("You're already enrolled");
-    expect(await page.locator('#message').inputValue()).toContain("I've signed up too, so we'll both be practicing");
-    expect(await page.locator('#message').inputValue(), 'the message breaks into two short paragraphs').toContain("\n\nIn the next day");
+    expect(await page.locator('#message').inputValue()).toContain("I'm doing it too.");
+    expect(await page.locator('#message').inputValue()).toContain('email soon from hello@getscamprep.com to confirm your enrollment');
     const f = fieldsOf(sent[0]);
     expect(f).toMatchObject({ person_1_channel_email: 'Yes', consent_version: 'v2' });
     expect(f.person_2_channel_email, 'the parent consents on /consent, not here').toBeUndefined();

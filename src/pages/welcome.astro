@@ -488,8 +488,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     }
     // Heads-up message, addressed to everyone else on the form by first name.
     if (others.length) {
-      const together = hasSelf ? (others.length > 1 ? "we'll all be practicing" : "we'll both be practicing") : '';
-      $<HTMLTextAreaElement>('message').value = headsUpMessage(joinNames(others), together);
+      $<HTMLTextAreaElement>('message').value = headsUpMessage(joinNames(others), hasSelf);
       syncText();
     }
     // Someone enrolling only themselves is done: no invites, just what comes next.
@@ -529,11 +528,12 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
   // Heads-up message: editable, then copy it or open the phone's messages app with it
   // filled in. When the buyer enrolled themself too, the message says so: joining
   // them is a warmer ask than signing them up.
-  const headsUpMessage = (names: string, together: string) =>
-    `Hi ${names}, I'd like you to try ScamPrep. It sends practice scam messages and short alerts to strengthen your reflexes against scams, even as they get more cunning.` +
-    (together ? ` I've signed up too, so ${together}.` : '') +
-    `\n\nIn the next day you'll get an invite from hello@getscamprep.com. It's from me, and nothing starts until you agree. ` +
-    `Here's how it works: getscamprep.com/what-to-expect`;
+  // Written in the buyer's own casual voice (Bryce's wording, November 6, 2026).
+  const headsUpMessage = (names: string, together: boolean) =>
+    `Hi ${names}, scams are getting really convincing, so I signed you up for ScamPrep. It sends you practice scams with quick tips to help you spot them.` +
+    (together ? ` I'm doing it too.` : '') +
+    ` You'll get an email soon from hello@getscamprep.com to confirm your enrollment. ` +
+    `More details here: getscamprep.com/what-to-expect`;
   const messageBox = $<HTMLTextAreaElement>('message');
   const syncText = () => {
     $<HTMLAnchorElement>('text-message').href = 'sms:?&body=' + encodeURIComponent(messageBox.value.trim());
