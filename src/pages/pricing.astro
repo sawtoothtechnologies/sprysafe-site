@@ -78,10 +78,12 @@ const pricingFaqs = [
           </p>
           <p class="price-card__billing" data-annual="$180 / year, billed annually" data-monthly="billed monthly, cancel anytime">$180 / year, billed annually</p>
           <!-- No "Everything in Individual, plus" here: on phones Pairs is the first card,
-               so it has to stand on its own. The first bullet carries the base plan. -->
+               so it spells out the base plan itself. It should read a little longer than
+               Individual and shorter than Family. -->
           <ul>
-            <li>Covers up to <strong>two</strong> people, each with their own drills, coaching, briefings, and Resilience Report</li>
-            <li>Ideal for both parents, or you and someone you love</li>
+            <li>Covers up to <strong>two</strong> people, each with about 4 realistic drills a month</li>
+            <li>Gentle 30-second coaching if someone clicks, replies, or answers</li>
+            <li>Twice-monthly scam briefings and a Resilience Report every three months</li>
             <li>One subscription, one bill, about the cost of two coffees per person</li>
           </ul>
           <a class="btn btn--primary" data-checkout href={co('couples', 'annual')} data-annual-href={co('couples', 'annual')} data-monthly-href={co('couples', 'monthly')}>Choose Pairs</a>
@@ -195,14 +197,14 @@ const pricingFaqs = [
   /* The pill and its savings chip sit on one row on wide screens, so the chip
      reads as part of the toggle and leaves the Pairs badge alone below. Phones
      stack them. */
+  /* The chip sits centered under the pill at every width. It keeps its space on
+     Monthly (hidden, not removed), so the cards below never jump. */
   .billing-toggle-row {
     display: grid;
-    grid-template-columns: 1fr auto 1fr; /* the pill stays centered whether or not the chip is showing */
-    align-items: center;
-    gap: 12px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 8px;
   }
-  .billing-toggle-row .billing-toggle { grid-column: 2; }
-  .billing-toggle-row .billing-note { grid-column: 3; justify-self: start; }
   .billing-toggle {
     display: none;
     background: var(--paper);
@@ -248,13 +250,8 @@ const pricingFaqs = [
     border-radius: 999px;
     opacity: 0;
     visibility: hidden; /* hidden from screen readers on Monthly, not just faded */
-    transform: translateX(-6px) scale(0.95);
+    transform: translateY(-4px) scale(0.95);
     transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), visibility 0.25s;
-  }
-  @media (max-width: 700px) {
-    .billing-toggle-row { grid-template-columns: 1fr; gap: 8px; justify-items: center; }
-    .billing-toggle-row .billing-toggle, .billing-toggle-row .billing-note { grid-column: 1; justify-self: center; }
-    .billing-note { transform: translateY(-4px) scale(0.95); }
   }
   .billing-note.is-on { opacity: 1; visibility: visible; transform: none; }
 
