@@ -17,8 +17,8 @@ const hub = HUBS.find((h) => h.id === d.hub);
 const site = Astro.site ?? new URL('https://getscamprep.com');
 const url = new URL(`/guides/${guide.id}`, site).href;
 // The guide's own share image, falling back to the site default for older guides.
-const image = d.image ?? '/og-v3.png';
-const imageAlt = d.imageAlt ?? 'ScamPrep. Pamphlets fade. Practice sticks.';
+const image = d.image ?? '/og-v4.png';
+const imageAlt = d.imageAlt ?? 'ScamPrep. Scams keep changing. Practice keeps up.';
 
 const author = {
   '@type': 'Person',

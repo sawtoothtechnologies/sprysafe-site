@@ -1,10 +1,10 @@
 import pathlib, sys
 from playwright.sync_api import sync_playwright
 
-# Usage (from the repo root): python3 brand/share-image/render.py public og-v3.png
+# Usage (from the repo root): python3 brand/share-image/render.py public og-v4.png
 here = pathlib.Path(__file__).parent
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here
-name = sys.argv[2] if len(sys.argv) > 2 else "og-v3.png"
+name = sys.argv[2] if len(sys.argv) > 2 else "og-v4.png"
 
 with sync_playwright() as p:
     b = p.chromium.launch()

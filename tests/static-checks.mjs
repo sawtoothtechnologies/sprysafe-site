@@ -316,7 +316,7 @@ const factRules = [
   { re: /(our|ScamPrep['’]?s?|Bryce[^.]{0,30}),?\s+CEO|CEO,?\s+Bryce|Founder\s*(and|&)\s*CEO|\bCEO\s*(and|&)\s*Founder/i, msg: 'Bryce is "Founder", never "CEO"' },
   { re: /monthly (resilience )?report|report card/i, msg: 'the Resilience Report is quarterly and never a "report card"' },
   { re: /free trial|\btrial\b|14-day/i, msg: 'there is no free trial (removed Oct 5, 2026)' },
-  { re: /Practice over pamphlets/i, msg: 'retired tagline (now "Pamphlets fade. Practice sticks.")' },
+  { re: /Practice over pamphlets|Pamphlets fade/i, msg: 'retired tagline (now "Scams keep changing. Practice keeps up.")' },
   { re: /^\s*fall\b|\bfall\s+(resilience|report|quarter|season)|(resilience|report)[^.]{0,20}\bfall\b/i, msg: 'voice.md: name reports for the season and say "autumn", never "fall"' },
   { re: /act now|limited time|don't wait|hurry/i, msg: 'fake urgency', skipGuides: true }, // guides quote scammers' pressure lines
   { re: /trusted by|the leading|thousands of (families|customers|users)/i, msg: 'unsupported social proof (pre-launch)' },
@@ -406,7 +406,7 @@ if (/\bReport\b[^.]{0,65}\bquarter['’]s end\b/i.test(advisorText))
   warn('facts /solutions', 'report timing is tied to a calendar quarter instead of every three months from signup');
 if (/\baggregate\b[^.]{0,90}\bwho\b|\baggregate\.[^.]{0,90}\bwho\b/i.test(advisorText))
   warn('facts /solutions', 'aggregate reporting copy implies identifying individual participants; check against the aggregate-only decision');
-if (!/Pamphlets fade\. Practice sticks\./.test(all)) warn('facts', 'tagline "Pamphlets fade. Practice sticks." not found');
+if (!/Scams keep changing\. Practice keeps up\./.test(all)) warn('facts', 'tagline "Scams keep changing. Practice keeps up." not found');
 if (!/You invite, they opt in/i.test(textOf('/'))) warn('facts', 'homepage does not say "You invite, they opt in."');
 if (!/about four times per month/i.test(textOf('/'))) warn('facts', 'homepage does not say how often drills arrive (about four a month)');
 if (!/quarterly|every three months/i.test(textOf('/'))) warn('facts', 'homepage does not say the Resilience Report is quarterly');

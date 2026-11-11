@@ -39,8 +39,8 @@ const pricingFaqs = [
   <!-- ============ FOR FAMILIES ============ -->
   <section class="section pricing" id="family-plans">
     <div class="wrap center pricing__head">
-      <h1 class="pricing__title">Choose a plan for one to four people</h1>
-      <p class="pricing__sub">After checkout, add who you're enrolling and we'll email them an invite.</p>
+      <h1 class="pricing__title">Plans for one to four people</h1>
+      <p class="pricing__sub">After checkout, add who you're enrolling: a loved one, yourself, or both.</p>
       <div class="billing-toggle-row">
         <div class="billing-toggle" role="group" aria-label="Billing period">
           <button class="billing-toggle__btn is-active" data-billing="annual" aria-pressed="true">Annual</button>
@@ -187,8 +187,12 @@ const pricingFaqs = [
   @media (max-width: 700px) {
     .section.pricing { padding-top: 48px; }
   }
+  /* The headline stays on one line at every width: on narrow phones the size
+     shrinks with the screen (the text is about 12.5 times its font size wide,
+     and the page keeps 24px of padding on each side; px, not rem, so a larger
+     text setting never makes the headline smaller). */
   .pricing__title {
-    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+    font-size: min(clamp(1.7rem, 3.2vw, 2.3rem), calc((100vw - 48px) / 12.8));
     max-width: 34rem;
     margin: 0 auto 12px;
   }
@@ -198,6 +202,7 @@ const pricingFaqs = [
     color: var(--ink-soft);
     max-width: 40rem;
     margin: 0 auto 32px;
+    line-height: 1.45;
     text-wrap: balance;
   }
   /* Quiet FYI, not a call to action. */

@@ -121,7 +121,8 @@ No uppercase micro-labels anywhere (section labels, table headers, footer headin
   - Inside a scene the messages arrive one after another, once, when the scene
     is on screen: the simulated text gives a small buzz and the simulated call
     rings twice. Reduced motion shows the whole scene at once.
-- The header tagline and the footer use "Pamphlets fade. Practice sticks." The
+- The header tagline and the footer use "Scams keep changing. Practice keeps up."
+  (since 2026-11-11; it replaced "Pamphlets fade. Practice sticks."). The
   closing band headline is "Help them practice before the real thing arrives."
 - Restrained glow tokens (also defined in `global.css`):
   - `--glow-button`: `0 0 0 2px rgba(240,161,28,.10), 0 6px 20px -8px rgba(240,161,28,.38)`
@@ -162,12 +163,12 @@ No uppercase micro-labels anywhere (section labels, table headers, footer headin
 - `brand/lockup-ink.svg`, `brand/lockup-on-dark.svg`: mark + wordmark (Manrope 800, -0.03em,
   outlined) for use off the site: decks, documents, email signature
 - `public/favicon.svg`, `public/apple-touch-icon.png`: paper ring, amber center, on ink
-- `public/og-v3.png`: the share image, one for every page (1200 x 630), redrawn
-  2026-10-05: ink, the Open Ring lockup large and centered, the tagline "Pamphlets fade.
-  Practice sticks." in amber, and the hero's warm light coming in softly from the right
+- `public/og-v4.png`: the share image, one for every page (1200 x 630), re-rendered
+  2026-11-11 with the new tagline: ink, the Open Ring lockup large and centered, the tagline
+  "Scams keep changing. Practice keeps up." in amber, and the hero's warm light coming in softly from the right
   edge (its center sits just off the image, so there is no focal spot). No rings, no
-  headline. `public/og.png` and `public/og-v2.png` are the same picture, kept for links
-  shared before the rename.
+  headline. `public/og-v3.png`, `og-v2.png` and `og.png` carry the old tagline and stay
+  published for links shared before the change.
   Made from `brand/share-image/share-image.html`; how to change it, and how each page's
   share title pairs with it, is in `brand/share-image/README.md`. A new version gets a
   new file name, because link previews are cached under the old one.

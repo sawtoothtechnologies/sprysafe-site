@@ -7,8 +7,8 @@ const {
   title, // browser tab and Google: Title Case, keeps "| ScamPrep"
   shareTitle = title, // link previews: no brand (the share image shows it), never the tagline
   description,
-  image = '/og-v3.png', // share image; see brand/share-image/README.md
-  imageAlt = 'ScamPrep. Pamphlets fade. Practice sticks.',
+  image = '/og-v4.png', // share image; see brand/share-image/README.md
+  imageAlt = 'ScamPrep. Scams keep changing. Practice keeps up.',
   noindex = false, // keep the page out of search results (it still returns 200)
   noCanonical = false, // omit canonical and og:url, for pages with no address of their own (404)
   ogType = 'website', // 'article' for guides
@@ -31,7 +31,7 @@ const orgSchema = {
   logo: new URL('/apple-touch-icon.png', site).href,
   email: 'hello@getscamprep.com',
   description:
-    'Simulated scam drills, online threat training, and a quarterly scam resilience report. Pamphlets fade. Practice sticks.',
+    'Simulated scam drills, online threat training, and a quarterly scam resilience report. Scams keep changing. Practice keeps up.',
   parentOrganization: { '@type': 'Organization', name: 'Sawtooth Technologies LLC' },
   sameAs: [
     'https://www.linkedin.com/company/scamprep',
@@ -124,7 +124,7 @@ const orgSchema = {
               </svg>
               <span>ScamPrep</span>
             </p>
-            <p class="footer-tag">Pamphlets fade. Practice sticks.</p>
+            <p class="footer-tag">Scams keep changing. Practice keeps up.</p>
             <p><a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a></p>
             <div class="footer-social">
               <!-- Active channels only. Add a platform's icon here the week it starts
@@ -332,6 +332,13 @@ const orgSchema = {
       @media (min-width: 760px) {
         .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
       }
+      /* Desktop: the first column grows to the tagline's width, so it stays on one line.
+         It can still shrink (and the tagline wrap) when text is enlarged, so nothing
+         sticks out. Narrower screens keep the even columns (the link columns need the
+         room) and the tagline takes two even lines there. */
+      @media (min-width: 1000px) {
+        .footer-grid { grid-template-columns: minmax(min-content, max-content) 1fr 1fr 1fr; }
+      }
       .footer-logo {
         display: flex;
         align-items: center;
@@ -343,7 +350,7 @@ const orgSchema = {
         color: var(--paper-bg);
         margin-bottom: 4px;
       }
-      .footer-tag { color: var(--gray-400); margin-bottom: 14px; }
+      .footer-tag { color: var(--gray-400); margin-bottom: 14px; text-wrap: balance; } /* two even lines when the column is narrow */
       .footer-head {
         font-size: 0.9375rem;
         font-weight: 700;

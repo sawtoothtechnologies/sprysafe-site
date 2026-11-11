@@ -1,15 +1,15 @@
 # Share image
 
 The picture that shows up when someone pastes a ScamPrep link into a text, email,
-LinkedIn, Slack or X. One image for every page: `public/og-v3.png` (also copied to
-`public/og.png` and `public/og-v2.png` for links shared before the rename). It is made from
+LinkedIn, Slack or X. One image for every page: `public/og-v4.png` (new tagline, November 11, 2026). The
+older `public/og-v3.png`, `og-v2.png` and `og.png` stay published for links shared before then. It is made from
 `share-image.html`, so the font and colors match the site.
 
 ## Design (Signal Amber v1.1)
 
 - Ink background.
 - The Open Ring lockup, large and centered (paper ring and wordmark, amber center).
-- The tagline under it in amber: "Pamphlets fade. Practice sticks."
+- The tagline under it in amber: "Scams keep changing. Practice keeps up."
 - The hero's warm light, softened: its center sits just past the right edge, so it
   comes in gently from the side instead of making a spot on the page. No rings.
 - Nothing else. The page's share title and description sit under the picture in a
@@ -32,7 +32,7 @@ the domain. So:
 
 1. Edit `share-image.html`.
 2. Render at exactly 1200 x 630 under a **new file name**:
-   `python3 brand/share-image/render.py public og-v4.png` (needs Python Playwright),
+   `python3 brand/share-image/render.py public og-v5.png` (needs Python Playwright),
    or ask Claude to render it.
 3. Point `image` in `src/layouts/Base.astro` at the new file. LinkedIn, iMessage and
    Slack cache the old picture for days or weeks under the old name.

@@ -34,7 +34,7 @@ with financial advisors as the parallel channel. There are no stage or kill gate
 
 Use the original voice guidance, including these corrections to the old runbook:
 
-- Tagline: "Pamphlets fade. Practice sticks."
+- Tagline: "Scams keep changing. Practice keeps up."
 - Describe realistic practice with personal consent: "You invite, they opt in."
   Drills arrive 4 to 6 times a month on no set schedule, with friendly coaching and
   current scam briefings.

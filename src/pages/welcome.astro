@@ -111,7 +111,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
           <p class="field-note field-note--quiet">You can edit the message before you copy or send it.</p>
           <div class="btn-row">
             <button type="button" class="btn btn--primary" id="copy-message">Copy message</button>
-            <a class="btn btn--ghost text-message" id="text-message" href="sms:">Send as a text</a>
+            <a class="btn btn--ghost text-message" id="text-message" href="sms:">Open in messaging app</a>
           </div>
           <p class="field-note" id="copy-status" role="status"></p>
         </div>
@@ -514,8 +514,13 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
         $('next-noyes').innerHTML = '<strong>If they haven\'t said yes within a week,</strong> we\'ll let you know. If they haven\'t accepted after 21 days, we\'ll refund you for their spot.';
       }
     }
-    $('kicker').textContent = "You're all set";
-    $('heading').textContent = "Thanks, that's everything we need";
+    // With other people enrolled, the heads-up message is still ahead of the buyer, so the
+    // heading must not read as "finished": people closed the tab before seeing the message.
+    // ("One quick step left," not "one last step": the form's own heading already said that.)
+    $('kicker').textContent = others.length ? 'Almost done' : "You're all set";
+    $('heading').textContent = others.length
+      ? 'Thanks for your recipient details. One quick step left.'
+      : "Thanks, that's everything we need";
     $('intro').textContent = text;
     $('talking-points').hidden = !others.length;
     $('paid').hidden = true;
@@ -525,7 +530,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     $('heading').focus({ preventScroll: true });
   };
 
-  // Heads-up message: editable, then copy it or open the phone's messages app with it
+  // Heads-up message: editable, then copy it or open the device's messaging app with it
   // filled in. When the buyer enrolled themself too, the message says so: joining
   // them is a warmer ask than signing them up.
   // Written in the buyer's own casual voice (Bryce's wording, November 6, 2026).
@@ -787,6 +792,9 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     resize: vertical;
   }
   .talking-points .field-note--quiet { margin: 6px 0 18px; }
+  /* The two actions sit side by side on wide screens. One is a <button> and one is a link,
+     which differ in default line height; give both the same so they are the same height. */
+  .talking-points .btn { line-height: 1.6; }
   .next-steps { margin-top: 24px; }
   .next-list { padding-left: 1.3em; margin: 0 0 16px; }
   .next-list li { margin-bottom: 0.8em; line-height: 1.55; }
@@ -846,9 +854,7 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     .person__body, .tailor__body { padding-left: 16px; padding-right: 16px; }
     .talking-points .btn { width: 100%; text-align: center; } /* the link button needs this; a <button> centers on its own */
   }
-  /* "Send as a text" opens the phone's messages app, so it shows only on touch
-     devices. Computers have no reliable texting app to hand off to: copy only. */
-  @media (hover: hover), (pointer: fine) {
-    .text-message { display: none; }
-  }
+  /* "Open in messaging app" shows on every device (Bryce, November 11, 2026): the label
+     says the buyer sends it themselves. On a computer with no texting app the link may do
+     nothing, and "Copy message" still works. */
 </style>

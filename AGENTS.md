@@ -46,7 +46,7 @@ These reminders do not replace reading `voice.md` and `00_CONTEXT.md`.
   language, rather than keeping a second list here.
 - The **Resilience Report** is quarterly, every three months from each person's
   signup date. Never call it a monthly report or a report card in customer copy.
-- The tagline is **"Pamphlets fade. Practice sticks."** Use "Founder," not "CEO,"
+- The tagline is **"Scams keep changing. Practice keeps up."** Use "Founder," not "CEO,"
   for Bryce. Label simulated artifacts "Illustrative report" or "Simulated."
 - Personal consent is required; no secret testing or enrollment through power of
   attorney. Partners receive aggregate, anonymized stats only. Drills never touch

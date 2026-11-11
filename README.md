@@ -91,7 +91,7 @@ facts. These originals take precedence over older examples in this repo.
 - The product is **ScamPrep**. The legacy repo and infrastructure names stay as they are.
 - The **Resilience Report** comes every three months from each person's signup date.
   The internal component filename remains `ReportCard.astro`.
-- The tagline is **"Pamphlets fade. Practice sticks."**
+- The tagline is **"Scams keep changing. Practice keeps up."**
 - As of October 5, the consumer CTA is **"Get early access."** The product and checkout
   are not built. Do not imply a working trial signup or paying customers.
 - Explain personal consent: "You invite, they opt in." Label simulated artifacts

@@ -18,9 +18,9 @@ import { homeFaqs } from '../data/faqs.js';
       <div class="hero__copy">
         <h1>Help your loved&nbsp;ones spot scams.</h1>
         <p class="lede">
-          ScamPrep delivers research-backed simulations and coaching to keep older adults ahead of the latest, most cunning scams.
+          ScamPrep delivers research-backed simulations and coaching to keep older adults ahead of the latest <span class="keep">AI-powered</span> scams.
         </p>
-        <p class="hero__metaphor">Pamphlets fade. Practice sticks.</p>
+        <p class="hero__metaphor">Scams keep changing. Practice keeps up.</p>
         <div class="btn-row" style="margin-top: 30px;">
           <a class="btn btn--primary" href="/pricing">See plans</a>
         </div>
@@ -70,7 +70,7 @@ import { homeFaqs } from '../data/faqs.js';
   <section class="section section--paper section--stats">
     <div class="wrap">
       <p class="kicker">Why now</p>
-      <h2 style="max-width: 34rem;">AI strengthens scammers and multiplies losses</h2>
+      <h2 style="max-width: 34rem;">Scammers <span class="keep">weaponize AI</span> <span class="keep">to wipe out savings</span></h2>
       
 
       <div class="stat-row" id="stats-band">
@@ -106,7 +106,7 @@ import { homeFaqs } from '../data/faqs.js';
       </div>
 
       <p class="lede" style="margin-top: 32px; max-width: 44rem;">
-        From voice clones to deepfakes, it's easier than ever for fraudsters to create convincing ploys. But detecting scams, even the trickiest ones surfacing today, is a skill that can be practiced.
+        From AI voice clones to deepfakes, it's easier than ever for fraudsters to create convincing ploys. But detecting scams, even the trickiest ones surfacing today, is a skill that can be practiced.
       </p>
     </div>
   </section>
@@ -196,7 +196,7 @@ import { homeFaqs } from '../data/faqs.js';
   <section class="section">
     <div class="wrap">
       <h2 style="max-width: 36rem;">How ScamPrep compares.</h2>
-      <p class="lede">Blockers and monitors can never catch all scams. Practice helps with those that get through.</p>
+      <p class="lede" style="text-wrap: balance;">Blockers and monitors can never catch all scams. Practice helps with those that get through.</p>
       <div class="table-scroll" style="margin-top: 36px;">
         <table class="compare">
           <thead>
@@ -602,7 +602,14 @@ import { homeFaqs } from '../data/faqs.js';
     .hero .drill-card__then { margin-left: 44px; }
     .hero .drill-card__coach { margin-left: 20px; }
   }
+  /* Keep a phrase together ("AI-powered", the two halves of the Why now heading) so lines
+     break between phrases, not inside them. inline-block, not nowrap: if a phrase is ever
+     wider than the screen (very large text settings), it wraps instead of sticking out. */
+  .keep { display: inline-block; }
+  /* When the tagline needs two lines (phones), balance them so each sentence
+     gets its own line instead of leaving "keeps up." alone. */
   .hero__metaphor {
+    text-wrap: balance;
     font-size: 1.3rem;
     font-weight: 700;
     color: var(--amber);

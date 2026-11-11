@@ -24,7 +24,7 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
 >
   <section class="section consent">
     <div class="wrap consent__wrap">
-      <h1 id="heading" tabindex="-1">You're almost enrolled in ScamPrep</h1>
+      <h1 id="heading" tabindex="-1">You're <span class="lit">almost enrolled</span> in ScamPrep</h1>
       <p class="lede" id="intro">
         <strong id="intro-who">You've been invited to ScamPrep, and the cost is covered.</strong>
         ScamPrep combats today's most cunning scams by strengthening your reflexes against them.
@@ -422,6 +422,18 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
   }
   .form-error a { color: var(--ink); font-weight: 700; }
   #heading:focus { outline: none; }
+  /* "almost enrolled" is lit like a highlighter stroke, so a reader landing here sees
+     at a glance that one step remains. Same honey as other lit states; ink text. */
+  #heading .lit {
+    background: var(--honey);
+    border-radius: 0.2em;
+    padding: 0 0.18em;
+    margin: 0 -0.06em;
+    /* inline-block keeps the two words together as one stroke whenever they fit, and
+       lets them wrap inside the highlight (never stick out) on very narrow screens or
+       with very large text settings. */
+    display: inline-block;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .chev { transition: none; }
