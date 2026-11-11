@@ -104,14 +104,14 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
 
       <div id="done" hidden>
         <div class="card talking-points" id="talking-points">
-          <h2 class="welcome__h2">Send them a heads-up first</h2>
+          <h2 class="welcome__h2">Give them a heads-up</h2>
           <p>Our invite lands best when you introduce it first. Here's a starting point:</p>
           <label class="sr-only" for="message">Message to send</label>
           <textarea id="message" rows="7"></textarea>
           <p class="field-note field-note--quiet">You can edit the message before you copy or send it.</p>
           <div class="btn-row">
             <button type="button" class="btn btn--primary" id="copy-message">Copy message</button>
-            <a class="btn btn--ghost" id="text-message" href="sms:">Send as a text</a>
+            <a class="btn btn--ghost text-message" id="text-message" href="sms:">Send as a text</a>
           </div>
           <p class="field-note" id="copy-status" role="status"></p>
         </div>
@@ -845,5 +845,10 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
     .person__toggle, .tailor__summary { padding: 12px 16px; }
     .person__body, .tailor__body { padding-left: 16px; padding-right: 16px; }
     .talking-points .btn { width: 100%; text-align: center; } /* the link button needs this; a <button> centers on its own */
+  }
+  /* "Send as a text" opens the phone's messages app, so it shows only on touch
+     devices. Computers have no reliable texting app to hand off to: copy only. */
+  @media (hover: hover), (pointer: fine) {
+    .text-message { display: none; }
   }
 </style>

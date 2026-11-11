@@ -39,7 +39,8 @@ const pricingFaqs = [
   <!-- ============ FOR FAMILIES ============ -->
   <section class="section pricing" id="family-plans">
     <div class="wrap center pricing__head">
-      <h1 class="pricing__title">Simple, transparent pricing</h1>
+      <h1 class="pricing__title">Choose a plan for one to four people</h1>
+      <p class="pricing__sub">After checkout, add who you're enrolling and we'll email them an invite.</p>
       <div class="billing-toggle-row">
         <div class="billing-toggle" role="group" aria-label="Billing period">
           <button class="billing-toggle__btn is-active" data-billing="annual" aria-pressed="true">Annual</button>
@@ -61,6 +62,7 @@ const pricingFaqs = [
           </p>
           <p class="price-card__billing" data-annual="$108 / year, billed annually" data-monthly="billed monthly, cancel anytime">$108 / year, billed annually</p>
           <ul>
+            <li>Covers <strong>one</strong> person, like a parent or yourself</li>
             <li>About 4 safe, realistic drills a month, modeled on current scams</li>
             <li>Gentle 30-second coaching if someone clicks, replies, or answers</li>
             <li>Twice-monthly scam briefings and a Resilience Report every three months</li>
@@ -84,7 +86,7 @@ const pricingFaqs = [
             <li>Covers up to <strong>two</strong> people, each with about 4 realistic drills a month</li>
             <li>Gentle 30-second coaching if someone clicks, replies, or answers</li>
             <li>Twice-monthly scam briefings and a Resilience Report every three months</li>
-            <li>One subscription, one bill, about the cost of two coffees per person</li>
+            <li>One subscription, one bill, about the cost of two cups of coffee per person</li>
           </ul>
           <a class="btn btn--primary" data-checkout href={co('couples', 'annual')} data-annual-href={co('couples', 'annual')} data-monthly-href={co('couples', 'monthly')}>Choose Pairs</a>
         </div>
@@ -107,7 +109,6 @@ const pricingFaqs = [
           <a class="btn btn--ghost" data-checkout href={co('family', 'annual')} data-annual-href={co('family', 'annual')} data-monthly-href={co('family', 'monthly')}>Choose Family</a>
         </div>
       </div>
-      <p class="after-checkout center">After checkout, you'll add each recipient's name and contact details. Everyone receives an invite to enroll via email.</p>
       <p class="guarantee center">
         Every plan comes with a <strong>60-day money-back guarantee</strong>, and you can cancel any time.
         <span class="guarantee__line">If ScamPrep isn't a fit, we refund in full. No questions, no forms.</span>
@@ -189,7 +190,15 @@ const pricingFaqs = [
   .pricing__title {
     font-size: clamp(1.7rem, 3.2vw, 2.3rem);
     max-width: 34rem;
-    margin: 0 auto 36px;
+    margin: 0 auto 12px;
+  }
+  /* One quiet line on what happens after paying, so the cards stay high on the page. */
+  .pricing__sub {
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+    max-width: 40rem;
+    margin: 0 auto 32px;
+    text-wrap: balance;
   }
   /* Quiet FYI, not a call to action. */
 
@@ -337,16 +346,10 @@ const pricingFaqs = [
   /* Full-width button; the label is centered, since the card itself is left-aligned. */
   .price-card .btn { width: 100%; text-align: center; }
 
-  /* The after-checkout line and the guarantee read as one block under the plans. */
-  .after-checkout {
-    font-size: 1rem;
-    color: var(--ink-soft);
-    margin: 32px 0 0;
-  }
   .guarantee {
     font-size: 1rem;
     color: var(--ink-soft);
-    margin-top: 12px;
+    margin-top: 32px;
   }
   .guarantee strong { color: var(--pine-deep); }
   /* Desktop: the refund sentence starts its own line, so the paragraph never ends on
