@@ -102,32 +102,35 @@ const insights = [
     tag: 'Improved',
     tone: 'up',
     title: 'Tech support scams no longer get through',
-    body: 'Mary spotted all three this quarter: two “your computer has a virus” calls and a fake antivirus invoice. Last quarter she responded to two of three.',
-    rows: [
-      { label: 'Summer', lights: [true, false, false] },
-      { label: 'Autumn', lights: [true, true, true] },
-    ],
+    body: 'Mary spotted all three this quarter: two “your computer has a virus” calls and a fake antivirus invoice. Last quarter, two of three got through.',
+    icon: 'shield',
+    stat: '3 of 3',
+    statLabel: 'spotted, up from 1 of 3',
   },
   {
     tag: 'Keep practicing',
     tone: 'watch',
-    title: 'Phone calls are her one to watch',
-    body: `Mary responded to ${phone.filter((d) => d.coached).length} of ${phone.length} practice calls, both bank voicemails asking her to call back. Next quarter brings more phone practice.`,
-    rows: [{ label: 'Calls', lights: phone.map((d) => !d.coached) }],
+    title: 'Phone calls are the one to watch',
+    body: `Mary responded to ${phone.filter((d) => d.coached).length} of ${phone.length} practice calls, both bank voicemails asking for a call back. Next quarter brings more phone practice.`,
+    icon: 'phone',
+    stat: `${phone.filter((d) => !d.coached).length} of ${phone.length}`,
+    statLabel: 'calls spotted',
   },
   {
     tag: 'Strong',
     tone: 'up',
-    title: 'Texts are her strongest channel',
-    body: `She left all ${texts.length} practice texts alone, including a friendly “wrong number” hello, the opener behind many romance and investment scams.`,
-    rows: [{ label: 'Texts', lights: texts.map((d) => !d.coached) }],
+    title: 'Texts are the strongest channel',
+    body: `Mary left all ${texts.length} practice texts alone, including a friendly “wrong number” hello, the opener behind many romance and investment scams.`,
+    icon: 'text',
+    stat: `${texts.length} of ${texts.length}`,
+    statLabel: 'texts spotted',
   },
 ];
 
 const nextUp = [
   {
     seeing: 'Fake bank fraud teams are leaving voicemails with a number to call back.',
-    practice: 'More practice calls and voicemails, so calling the number on her card becomes a habit.',
+    practice: 'More practice calls and voicemails, so calling the number on the back of the card becomes a habit.',
   },
   {
     seeing: 'Delivery texts and charity appeals pick up between Thanksgiving and the new year.',
@@ -175,8 +178,8 @@ const briefings = [
       <article class="sr" aria-label="Illustrative Resilience Report for Mary, autumn">
         <header class="sr__head">
           <div>
-            <h2 class="sr__title">Mary’s Resilience Report</h2>
-            <p class="sr__season">Autumn, her second quarter of practice</p>
+            <h2 class="sr__title">Mary’s Autumn Resilience Report</h2>
+            <p class="sr__season">Second quarter of practice</p>
           </div>
           <div class="sr__status">
             <span class="sr__status-label">Status</span>
@@ -186,7 +189,7 @@ const briefings = [
 
         <div class="sr__summary">
           <p class="sr__headline">Spotted <strong>{spotted} of {total}</strong> practice scams this quarter</p>
-          <p class="sr__up"><span aria-hidden="true">↑</span> Up {upPct}% from summer, when she spotted {lastQuarter} of {total}</p>
+          <p class="sr__up"><span aria-hidden="true">↑</span> Up {upPct}% from summer’s {lastQuarter} of {total}</p>
           <div class="lights sr__lights" aria-hidden="true">
             {drills.map((d, i) => <i class={d.coached ? 'c' : undefined} style={`--i: ${i}`}></i>)}
           </div>
@@ -203,15 +206,19 @@ const briefings = [
               <div class:list={['sr__insight', `sr__insight--${ins.tone}`]}>
                 <p class="sr__insight-tag">{ins.tag}</p>
                 <p class="sr__insight-title">{ins.title}</p>
-                <div class="sr__insight-viz" aria-hidden="true">
-                  {ins.rows.map((r) => (
-                    <div class="sr__viz-row">
-                      <span class="sr__viz-label">{r.label}</span>
-                      <span class="lights lights--sm">
-                        {r.lights.map((ok) => <i class={ok ? undefined : 'c'}></i>)}
-                      </span>
-                    </div>
-                  ))}
+                <div class="sr__insight-stat">
+                  <span class="sr__icon" aria-hidden="true">
+                    {ins.icon === 'shield' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
+                    )}
+                    {ins.icon === 'phone' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+                    )}
+                    {ins.icon === 'text' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M8 9h8M8 13h5" /></svg>
+                    )}
+                  </span>
+                  <span class="sr__stat-text"><strong>{ins.stat}</strong> {ins.statLabel}</span>
                 </div>
                 <p class="sr__insight-body">{ins.body}</p>
               </div>
@@ -221,7 +228,6 @@ const briefings = [
 
         <section class="sr__block" aria-labelledby="sr-all">
           <h3 id="sr-all">Every practice scam this quarter</h3>
-          <p class="sr__hint">Open any one to see what it looked like, the clue, and what happened.</p>
 
           <div class="sr__filters" role="group" aria-label="Show practice by channel" hidden>
             <button type="button" class="sr__filter" data-filter="all" aria-pressed="true">All {total}</button>
@@ -257,7 +263,7 @@ const briefings = [
         </section>
 
         <section class="sr__block" aria-labelledby="sr-briefings">
-          <h3 id="sr-briefings">Scam briefings Mary received</h3>
+          <h3 id="sr-briefings">Scam briefings received</h3>
           <p class="sr__hint">Twice a month, a short email on one scam going around now and the one thing to do about it.</p>
           <ul class="sr__briefings">
             {briefings.map((b) => <li><a href={b.href}>{b.title}</a></li>)}
@@ -266,7 +272,7 @@ const briefings = [
 
         <section class="sr__next" aria-labelledby="sr-next">
           <h3 id="sr-next">What’s next this winter</h3>
-          <p class="sr__next-lede">What we’re seeing in real scams right now, and how Mary’s practice follows.</p>
+          <p class="sr__next-lede">What we’re seeing in real scams right now, and how practice follows.</p>
           <ol class="sr__next-list">
             {nextUp.map((n) => (
               <li class="sr__next-card">
@@ -275,7 +281,7 @@ const briefings = [
                   <p>{n.seeing}</p>
                 </div>
                 <div class="sr__next-half sr__next-half--do">
-                  <p class="sr__next-label">Mary’s practice</p>
+                  <p class="sr__next-label">How practice follows</p>
                   <p>{n.practice}</p>
                 </div>
               </li>
@@ -423,9 +429,22 @@ const briefings = [
   }
   .sr__insight--watch .sr__insight-tag { color: var(--coach); }
   .sr__insight-title { margin: 0 0 12px; font-weight: 800; font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.01em; }
-  .sr__insight-viz { display: grid; gap: 6px; margin: 0 0 12px; padding: 10px 12px; background: var(--white); border-radius: var(--radius-ctrl); }
-  .sr__viz-row { display: flex; align-items: center; gap: 10px; }
-  .sr__viz-label { width: 52px; flex: none; font-size: 0.8rem; font-weight: 700; color: var(--gray-500); }
+  .sr__insight-stat { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+  .sr__icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    color: var(--amber-deep);
+    box-shadow: 0 0 0 4px rgba(240, 161, 28, 0.18);
+  }
+  .sr__icon svg { width: 22px; height: 22px; }
+  .sr__insight--watch .sr__icon { color: var(--coach); box-shadow: 0 0 0 4px rgba(47, 74, 115, 0.14); }
+  .sr__stat-text { font-size: 0.9rem; line-height: 1.3; color: var(--gray-700); }
+  .sr__stat-text strong { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
   .sr__insight-body { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--gray-700); }
 
   .sr__next { margin: 28px -20px 0; padding: 26px 24px 24px; background: var(--glow); border: 1px solid var(--honey); border-radius: var(--radius); }
@@ -435,7 +454,25 @@ const briefings = [
   .sr__next-card { display: grid; grid-template-columns: 1fr 1fr; background: var(--white); border: 1px solid var(--honey); border-radius: var(--radius-ctrl); overflow: hidden; }
   .sr__next-half { padding: 14px 16px; }
   .sr__next-half p { margin: 0; line-height: 1.5; font-size: 0.98rem; }
-  .sr__next-half--do { background: var(--amber-row); }
+  .sr__next-half { position: relative; }
+  .sr__next-half:first-child { background: var(--sand); }
+  .sr__next-card .sr__next-half--do { background: var(--white); padding-left: 30px; }
+  .sr__next-half--do::before {
+    content: '→';
+    position: absolute;
+    left: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--ink);
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+  }
   .sr__next-half .sr__next-label { margin-bottom: 4px; font-size: 0.8rem; font-weight: 700; color: var(--gray-500); }
   .sr__next-half--do .sr__next-label { color: var(--amber-deep); }
 
@@ -517,6 +554,9 @@ const briefings = [
     .sr__insights { grid-template-columns: 1fr; }
     .sr__next { margin: 24px -8px 0; padding: 22px 16px 18px; }
     .sr__next-card { grid-template-columns: 1fr; }
+    .sr__next-card .sr__next-half--do { padding-left: 16px; padding-top: 22px; }
+    .sr__next-card .sr__next-half:first-child { padding-bottom: 22px; }
+    .sr__next-half--do::before { content: '↓'; left: 16px; top: -14px; transform: none; }
     .sr__briefings { columns: 1; }
     .sr__detail { padding-left: 14px; }
     .sr__ch { display: none; }
