@@ -1,0 +1,264 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// The reveal and coaching page for the Northgate Parcel email drill (month 1,
+// easier level). Real drills link to a copy of this page on the drill domain
+// (orrinway.com/redelivery, kept in ~/ScamPrep/product/drills/northgate-parcel/),
+// never to getscamprep.com, because the link sits inside a scam-shaped message.
+// This copy lives here for demos (AARP AgeTech video) until the drill domain's
+// page is live. No form fields: nothing on this page collects anything.
+// Kept out of search: noindex here, and filtered from the sitemap in astro.config.mjs.
+const clues = [
+  { title: 'The address didn’t match the name.', body: 'It said Northgate Parcel, but came from an address that wasn’t Northgate’s. A real carrier writes from its own address.' },
+  { title: 'It didn’t know your name.', body: '“Dear Customer” is a sign the sender doesn’t know who you are.' },
+  { title: 'It asked for a small fee by link.', body: 'A dollar or two feels harmless. The real goal is your card number, and a fake page can charge far more later.' },
+  { title: 'It set a deadline.', body: '“Within 48 hours” is there to rush you past the other clues.' },
+];
+---
+
+<Base
+  title="This Was a ScamPrep Practice Message | ScamPrep"
+  shareTitle="This was a ScamPrep practice message"
+  description="The Northgate Parcel email was a ScamPrep practice scam. Nothing was collected or charged. Here are the clues that gave it away."
+  noindex
+  noHeaderNav
+>
+  <section class="section practice">
+    <div class="wrap practice__wrap">
+      <p class="practice__safe"><span class="practice__dot" aria-hidden="true"></span>You’re safe. Nothing was collected or charged.</p>
+      <h1>This was a ScamPrep practice message</h1>
+      <p class="lede">
+        You clicked on a simulation, but that’s okay! See the clues that gave it away below so
+        you’re ready for the real one.
+      </p>
+
+      <h2 class="practice__h2">The email you just opened</h2>
+      <figure class="inbox" aria-label="The practice email you opened. Hover over or tap a number to see its clue.">
+        <div class="inbox__bar" aria-hidden="true">
+          <span class="inbox__back">←</span>
+          <span class="inbox__bar-label">Inbox</span>
+        </div>
+        <div class="mail">
+          <p class="mail__subject">Delivery attempt unsuccessful: parcel NG-4482-1173</p>
+          <div class="mail__from">
+            <span class="mail__avatar" aria-hidden="true">N</span>
+            <div class="mail__who">
+              <p>
+                <strong>Northgate Parcel Support</strong>
+                <span class="hl" data-clue="1">&lt;notices@orrinway.com&gt;</span><button type="button" class="pin" data-clue="1" aria-label="Clue 1: the sender’s address">1</button>
+              </p>
+              <p class="mail__to">to me · 2:16 PM</p>
+            </div>
+          </div>
+          <div class="ng">
+            <div class="ng__head"><span class="ng__name">NORTHGATE</span> <span class="ng__parcel">Parcel</span></div>
+            <div class="ng__body">
+              <p><span class="hl" data-clue="2">Dear Customer,</span><button type="button" class="pin" data-clue="2" aria-label="Clue 2: no name">2</button></p>
+              <p>We attempted to deliver your parcel today, but no one was available to receive it.</p>
+              <p>
+                To arrange a new delivery, a <span class="hl" data-clue="3">redelivery fee of <b>$1.99</b> is</span> <span class="nw"><span class="hl" data-clue="3">required</span>.<button type="button" class="pin" data-clue="3" aria-label="Clue 3: a small fee by link">3</button></span>
+                Please schedule your redelivery <span class="nw"><span class="hl" data-clue="4">within <b>48 hours</b></span>,<button type="button" class="pin" data-clue="4" aria-label="Clue 4: a deadline">4</button></span>
+                or the parcel will be returned to the sender.
+              </p>
+              <p class="ng__btn-row"><span class="ng__btn">Schedule redelivery</span></p>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <p class="practice__tag">Simulated. Hover over or tap a number to see each clue.</p>
+
+      <h2 class="practice__h2">Four clues gave it away</h2>
+      <ol class="clues">
+        {clues.map((c, i) => (
+          <li data-clue={i + 1} tabindex="0">
+            <span class="clues__num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <p class="clues__title">{c.title}</p>
+              <p class="clues__body">{c.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="habit">
+        <p>
+          <strong>Next time a delivery message asks for money:</strong> don’t tap the link. Go to the
+          carrier’s website or app yourself, or check with someone you trust, using a number you
+          already know.
+        </p>
+        <p class="habit__note">
+          The U.S. Postal Service, for one,
+          <a href="https://faq.usps.com/articles/Knowledge/Scams-Scheme-Alerts" rel="noopener">doesn’t charge a fee for redelivery</a>.
+        </p>
+      </div>
+
+      <h2 class="practice__h2">What happens now</h2>
+      <p>
+        Nothing else. This practice counts toward your next Resilience Report as one you learned
+        from, and more practice will arrive on no set schedule.
+      </p>
+      <p>
+        If a message like this ever cost you real money, report it at
+        <a href="https://reportfraud.ftc.gov" rel="noopener">ReportFraud.ftc.gov</a>. The AARP Fraud
+        Watch Network Helpline is free at <a href="tel:+18779083360">877-908-3360</a>.
+      </p>
+
+      <p class="practice__contact">
+        Questions, or want to pause practice? Write to
+        <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Hovering, focusing, or tapping a number lights its part of the email and its
+  // clue card; hovering a clue card lights the email the same way.
+  const parts = Array.from(document.querySelectorAll<HTMLElement>('[data-clue]'));
+  let pinned: string | null = null;
+  const light = (n: string | null) =>
+    parts.forEach((el) => el.classList.toggle('is-lit', n !== null && el.dataset.clue === n));
+  parts.forEach((el) => {
+    const n = el.dataset.clue ?? null;
+    el.addEventListener('mouseenter', () => light(n));
+    el.addEventListener('mouseleave', () => light(pinned));
+    el.addEventListener('focus', () => light(n));
+    el.addEventListener('blur', () => light(pinned));
+    if (el.classList.contains('pin')) {
+      el.addEventListener('click', () => {
+        pinned = pinned === n ? null : n;
+        light(pinned);
+      });
+    }
+  });
+</script>
+
+<style>
+  .practice__wrap { max-width: 680px; }
+  .practice { padding-top: 56px; }
+  .practice__safe {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 8px 14px;
+    border-radius: var(--radius-ctrl);
+    background: var(--amber-tint);
+    color: var(--amber-deep);
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .practice__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 4px rgba(240, 161, 28, 0.22);
+    flex: none;
+  }
+  .practice h1 { margin-bottom: 16px; }
+  .practice .lede { margin-bottom: 36px; }
+  .practice__h2 { font-size: 1.35rem; margin: 0 0 14px; }
+  .practice p { line-height: 1.6; }
+
+  .inbox {
+    margin: 0;
+    padding: 0 14px 14px;
+    background: #e4e2dd;
+    border-radius: var(--radius);
+  }
+  .inbox__bar { display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: var(--gray-700); font-size: 0.9rem; font-weight: 700; }
+  .inbox__back { font-size: 1.1rem; }
+  .mail {
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(18, 17, 16, 0.08), 0 8px 24px -12px rgba(18, 17, 16, 0.25);
+    padding: 20px 20px 22px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+  }
+  .mail__subject { margin: 0 0 16px; font-size: 1.2rem; line-height: 1.35; color: #1f1f1f; }
+  .mail__from { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 18px; }
+  .mail__avatar {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #1f3b5c;
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .mail__who p { margin: 0; font-size: 0.92rem; line-height: 1.45; }
+  .mail__who strong { color: #1f1f1f; }
+  .mail__who .hl { color: #5f6368; }
+  .mail__to { color: #5f6368; font-size: 0.82rem !important; }
+  .ng { border: 1px solid #ddd; border-radius: 4px; overflow: hidden; }
+  .ng__head { background: #1f3b5c; padding: 14px 18px; font-size: 1.05rem; }
+  .ng__name { color: #fff; font-weight: 700; letter-spacing: 0.5px; }
+  .ng__parcel { color: #f2b632; }
+  .ng__body { padding: 16px 18px 18px; font-size: 0.95rem; }
+  .ng__body p { margin: 0 0 12px; line-height: 1.55; }
+  .ng__btn-row { text-align: center; margin: 16px 0 0 !important; }
+  .ng__btn { display: inline-block; padding: 10px 24px; border-radius: 4px; background: #f2b632; color: #1f3b5c; font-weight: 700; }
+
+  /* Clue highlights stay off until their number (or the matching clue below)
+     is hovered, focused, or tapped. */
+  .nw { white-space: nowrap; }
+  .hl { border-radius: 4px; padding: 1px 2px; transition: background 150ms, box-shadow 150ms; }
+  .hl.is-lit { background: var(--coach-tint); box-shadow: 0 0 0 2px var(--coach); color: var(--ink) !important; }
+  .pin, .clues__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--coach);
+    color: var(--white);
+    font-weight: 800;
+    font-family: var(--font-body);
+  }
+  .pin {
+    width: 26px;
+    height: 26px;
+    margin-left: 6px;
+    padding: 0;
+    border: 0;
+    font-size: 0.8rem;
+    vertical-align: middle;
+    cursor: pointer;
+    position: relative;
+  }
+  /* A 44px tap target around the small number. */
+  .pin::before { content: ''; position: absolute; inset: -9px; }
+  .pin.is-lit { box-shadow: 0 0 0 3px var(--coach-tint), 0 0 0 5px var(--coach); }
+  .practice__tag { margin: 10px 0 36px; font-size: 0.8rem; font-weight: 700; color: var(--gray-500); }
+
+  .clues { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 12px; }
+  .clues li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-ctrl);
+  }
+  .clues li { cursor: default; transition: border-color 150ms, background 150ms; }
+  .clues li.is-lit { border-color: var(--coach); background: var(--coach-tint); }
+  .clues__num { flex: none; width: 28px; height: 28px; font-size: 0.85rem; margin-top: 1px; }
+  .clues__title { margin: 0 0 2px; font-weight: 800; }
+  .clues__body { margin: 0; color: var(--gray-700); }
+
+  .habit {
+    margin: 0 0 36px;
+    padding: 20px 22px;
+    background: var(--glow);
+    border: 1px solid var(--honey);
+    border-radius: var(--radius);
+  }
+  .habit p { margin: 0; }
+  .habit .habit__note { margin-top: 10px; color: var(--gray-700); font-size: 1rem; }
+
+  .practice__contact { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--gray-700); }
+</style>

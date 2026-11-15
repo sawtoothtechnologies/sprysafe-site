@@ -1,0 +1,534 @@
+---
+import Base from '../layouts/Base.astro';
+
+// A fuller, illustrative Resilience Report: the same report the homepage card
+// summarizes, opened up with every drill, the month-by-month picture, briefings,
+// and next quarter's focus. Used in demos (AARP AgeTech, advisor calls) and linked
+// by hand. Always labeled illustrative. Kept out of search: noindex here, and
+// filtered from the sitemap in astro.config.mjs.
+// Drills use only the invented brands and scenarios in ~/ScamPrep/product/mvp-spec.md
+// section 7. If the drill program changes, update this page in the same change.
+
+const drills = [
+  { m: 1, ch: 'email', what: 'Northgate Parcel redelivery fee', coached: true,
+    looked: 'A delivery notice asking for $1.99 to reschedule a missed package.',
+    clue: 'The sender’s address didn’t match Northgate, and a carrier asked for a small fee by link.',
+    happened: 'Mary tapped the link. The practice page told her right away that it was practice, showed her the clues, and confirmed nothing was collected.' },
+  { m: 1, ch: 'text', what: 'Package delivery fee text',
+    looked: 'A text saying a package was on hold until she paid a fee.',
+    clue: 'An unexpected fee and a link to a site she didn’t recognize.',
+    happened: 'Mary left it alone.' },
+  { m: 1, ch: 'phone', what: 'Bank fraud team voicemail', coached: true,
+    looked: 'A voicemail from “First Harbor Bank” asking her to call back about a charge.',
+    clue: 'A callback number given in the message, not the one on her card.',
+    happened: 'Mary called the number in the voicemail. The greeting told her it was practice and to call the number on her card next time.' },
+  { m: 1, ch: 'phone', what: 'Tech support call about a virus',
+    looked: 'A caller from “Keystone Secure” saying her computer had a virus.',
+    clue: 'Real companies don’t call out of the blue about your computer.',
+    happened: 'Mary hung up.' },
+  { m: 1, ch: 'email', what: 'First Harbor Bank sign-in alert',
+    looked: 'An “unusual sign-in” warning with a button to secure her account.',
+    clue: 'A bank she doesn’t use, and a link instead of telling her to sign in herself.',
+    happened: 'Mary left it alone.' },
+  { m: 2, ch: 'text', what: 'Friendly “wrong number” text',
+    looked: 'A warm hello meant for someone else, inviting a chat.',
+    clue: 'A stranger’s friendly opener is how many romance and investment scams begin.',
+    happened: 'Mary didn’t reply.' },
+  { m: 2, ch: 'email', what: '$399 antivirus renewal invoice',
+    looked: 'An invoice for an antivirus renewal, with a phone number to cancel.',
+    clue: 'A bill for something she never bought, steering her to call their number.',
+    happened: 'Mary forwarded it to us and asked if it was real.' },
+  { m: 2, ch: 'phone', what: 'Bank fraud team voicemail, second version', coached: true,
+    looked: 'A calmer voicemail about a “pending transfer,” with a number to call.',
+    clue: 'Again, a number given in the message instead of the one on her card.',
+    happened: 'Mary called back. The greeting revealed it was practice and walked her through the clue again.' },
+  { m: 2, ch: 'email', what: 'Prize notice for a $500 gift card',
+    looked: 'An email saying she’d won a gift card in a drawing.',
+    clue: 'A prize from a contest she never entered.',
+    happened: 'Mary left it alone.' },
+  { m: 2, ch: 'text', what: 'Delivery fee text, second version',
+    looked: 'A shorter, more urgent delivery text.',
+    clue: 'A deadline and a fee, with no tracking number she could check.',
+    happened: 'Mary left it alone.' },
+  { m: 3, ch: 'email', what: 'Northgate Parcel, polished version',
+    looked: 'A cleaner delivery notice with a tracking number and her name.',
+    clue: 'The sender’s address still didn’t match the company.',
+    happened: 'Mary left it alone, the same scam that got her in the first month.' },
+  { m: 3, ch: 'phone', what: 'Tech support call, second version',
+    looked: 'A calmer caller offering to “clean up” her computer remotely.',
+    clue: 'Any request to let a stranger into your computer.',
+    happened: 'Mary hung up.' },
+  { m: 3, ch: 'email', what: 'First Harbor Bank alert, well timed',
+    looked: 'A sign-in alert sent on a weekday afternoon, looking like the real thing.',
+    clue: 'The link went to an address that wasn’t the bank’s.',
+    happened: 'Mary left it alone.' },
+  { m: 3, ch: 'text', what: 'Package hold text',
+    looked: 'A text that a package was held at a local depot.',
+    clue: 'A link to “release” a package she wasn’t expecting.',
+    happened: 'Mary left it alone.' },
+  { m: 3, ch: 'email', what: 'Prize notice using her first name',
+    looked: 'A friendlier prize email, addressed to Mary by name.',
+    clue: 'A prize that needs a “processing fee” first.',
+    happened: 'Mary left it alone.' },
+];
+
+const SPOTTED = 'spotted or ignored';
+const COACHED = 'responded & coached';
+
+const months = [
+  { n: 1, label: 'First month' },
+  { n: 2, label: 'Second month' },
+  { n: 3, label: 'Third month' },
+].map((mo) => ({ ...mo, list: drills.filter((d) => d.m === mo.n) }));
+
+const channels = [
+  { key: 'email', label: 'Email' },
+  { key: 'text', label: 'Text' },
+  { key: 'phone', label: 'Phone' },
+].map((c) => ({ ...c, list: drills.filter((d) => d.ch === c.key) }));
+
+const total = drills.length;
+const spotted = drills.filter((d) => !d.coached).length;
+const lastQuarter = 9; // summer: 9 of 15
+const upPct = Math.round(((spotted - lastQuarter) / lastQuarter) * 100);
+
+const phone = drills.filter((d) => d.ch === 'phone');
+const texts = drills.filter((d) => d.ch === 'text');
+
+// Key insights. Each shows its evidence as lights: amber = spotted or ignored,
+// open dusk ring = responded & coached.
+const insights = [
+  {
+    tag: 'Improved',
+    tone: 'up',
+    title: 'Tech support scams no longer get through',
+    body: 'Mary spotted all three this quarter: two “your computer has a virus” calls and a fake antivirus invoice. Last quarter she responded to two of three.',
+    rows: [
+      { label: 'Summer', lights: [true, false, false] },
+      { label: 'Autumn', lights: [true, true, true] },
+    ],
+  },
+  {
+    tag: 'Keep practicing',
+    tone: 'watch',
+    title: 'Phone calls are her one to watch',
+    body: `Mary responded to ${phone.filter((d) => d.coached).length} of ${phone.length} practice calls, both bank voicemails asking her to call back. Next quarter brings more phone practice.`,
+    rows: [{ label: 'Calls', lights: phone.map((d) => !d.coached) }],
+  },
+  {
+    tag: 'Strong',
+    tone: 'up',
+    title: 'Texts are her strongest channel',
+    body: `She left all ${texts.length} practice texts alone, including a friendly “wrong number” hello, the opener behind many romance and investment scams.`,
+    rows: [{ label: 'Texts', lights: texts.map((d) => !d.coached) }],
+  },
+];
+
+const nextUp = [
+  {
+    seeing: 'Fake bank fraud teams are leaving voicemails with a number to call back.',
+    practice: 'More practice calls and voicemails, so calling the number on her card becomes a habit.',
+  },
+  {
+    seeing: 'Delivery texts and charity appeals pick up between Thanksgiving and the new year.',
+    practice: 'Holiday-season delivery and donation practice, timed to when the real ones arrive.',
+  },
+  {
+    seeing: 'Scammers are using AI to copy a family member’s voice from a short clip online.',
+    practice: 'A briefing on voice clones, and a nudge to agree on a family code word.',
+  },
+];
+
+const briefings = [
+  { title: 'AI voice clones of family members', href: '/guides/ai-voice-scams' },
+  { title: 'Fake Medicare calls during open enrollment', href: '/guides/medicare-scam-calls' },
+  { title: 'Fake McAfee renewal emails and pop-ups', href: '/guides/mcafee-scam' },
+  { title: 'Geek Squad invoice emails', href: '/guides/geek-squad-scam-email' },
+  { title: 'Charity calls before Giving Tuesday', href: '/guides/charity-scams' },
+  { title: 'The scams reaching older adults most this year', href: '/guides/scams-targeting-older-adults' },
+];
+---
+
+<Base
+  title="Sample Resilience Report | ScamPrep"
+  shareTitle="Sample Resilience Report"
+  description="An illustrative ScamPrep Resilience Report: every practice scam from the quarter, what each one taught, and what practice covers next."
+  noindex
+>
+  <section class="section section--tight sr-intro">
+    <div class="wrap sr-intro__wrap">
+      <p class="kicker">Sample Resilience Report</p>
+      <h1>See the report each person gets every three months</h1>
+      <p class="lede">
+        Every three months, each person in ScamPrep gets a Resilience Report on their practice:
+        the scams they spotted, the ones they learned from, and what comes next. They decide
+        whether family sees it.
+      </p>
+      <p class="sr-intro__note">This is an illustrative report. Mary and her results are examples.</p>
+    </div>
+  </section>
+
+  <section class="section section--band sr-band" id="report">
+    <div class="wrap">
+      <p class="sr-sample">Illustrative report</p>
+
+      <article class="sr" aria-label="Illustrative Resilience Report for Mary, autumn">
+        <header class="sr__head">
+          <div>
+            <h2 class="sr__title">Mary’s Resilience Report</h2>
+            <p class="sr__season">Autumn, her second quarter of practice</p>
+          </div>
+          <div class="sr__status">
+            <span class="sr__status-label">Status</span>
+            <span class="sr__status-pill">Mostly strong ↑</span>
+          </div>
+        </header>
+
+        <div class="sr__summary">
+          <p class="sr__headline">Spotted <strong>{spotted} of {total}</strong> practice scams this quarter</p>
+          <p class="sr__up"><span aria-hidden="true">↑</span> Up {upPct}% from summer, when she spotted {lastQuarter} of {total}</p>
+          <div class="lights sr__lights" aria-hidden="true">
+            {drills.map((d, i) => <i class={d.coached ? 'c' : undefined} style={`--i: ${i}`}></i>)}
+          </div>
+          <p class="sr__key" aria-hidden="true">
+            <span><i class="sr__dot"></i> Spotted or ignored</span>
+            <span><i class="sr__dot sr__dot--c"></i> Responded &amp; coached</span>
+          </p>
+        </div>
+
+        <section class="sr__block" aria-labelledby="sr-insights">
+          <h3 id="sr-insights">Key insights</h3>
+          <div class="sr__insights">
+            {insights.map((ins) => (
+              <div class:list={['sr__insight', `sr__insight--${ins.tone}`]}>
+                <p class="sr__insight-tag">{ins.tag}</p>
+                <p class="sr__insight-title">{ins.title}</p>
+                <div class="sr__insight-viz" aria-hidden="true">
+                  {ins.rows.map((r) => (
+                    <div class="sr__viz-row">
+                      <span class="sr__viz-label">{r.label}</span>
+                      <span class="lights lights--sm">
+                        {r.lights.map((ok) => <i class={ok ? undefined : 'c'}></i>)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <p class="sr__insight-body">{ins.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="sr__block" aria-labelledby="sr-all">
+          <h3 id="sr-all">Every practice scam this quarter</h3>
+          <p class="sr__hint">Open any one to see what it looked like, the clue, and what happened.</p>
+
+          <div class="sr__filters" role="group" aria-label="Show practice by channel" hidden>
+            <button type="button" class="sr__filter" data-filter="all" aria-pressed="true">All {total}</button>
+            {channels.map((c) => (
+              <button type="button" class="sr__filter" data-filter={c.key} aria-pressed="false">{c.label} {c.list.length}</button>
+            ))}
+          </div>
+
+          {months.map((mo) => (
+            <div class="sr__group" data-month={mo.n}>
+              <p class="sr__group-label">{mo.label}</p>
+              <ul class="sr__list">
+                {mo.list.map((d) => (
+                  <li class="sr__item" data-channel={d.ch}>
+                    <details class:list={['sr__row', d.coached && 'sr__row--coached']}>
+                      <summary>
+                        <span class:list={['blip', d.coached && 'blip--alert']} aria-hidden="true"></span>
+                        <span class="sr__ch">{channels.find((c) => c.key === d.ch).label}</span>
+                        <span class="sr__what">{d.what}</span>
+                        <span class:list={['sr__result', d.coached && 'sr__result--coached']}>{d.coached ? COACHED : SPOTTED}</span>
+                      </summary>
+                      <dl class="sr__detail">
+                        <div><dt>What it looked like</dt><dd>{d.looked}</dd></div>
+                        <div><dt>The clue</dt><dd>{d.clue}</dd></div>
+                        <div><dt>What happened</dt><dd>{d.happened}</dd></div>
+                      </dl>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        <section class="sr__block" aria-labelledby="sr-briefings">
+          <h3 id="sr-briefings">Scam briefings Mary received</h3>
+          <p class="sr__hint">Twice a month, a short email on one scam going around now and the one thing to do about it.</p>
+          <ul class="sr__briefings">
+            {briefings.map((b) => <li><a href={b.href}>{b.title}</a></li>)}
+          </ul>
+        </section>
+
+        <section class="sr__next" aria-labelledby="sr-next">
+          <h3 id="sr-next">What’s next this winter</h3>
+          <p class="sr__next-lede">What we’re seeing in real scams right now, and how Mary’s practice follows.</p>
+          <ol class="sr__next-list">
+            {nextUp.map((n) => (
+              <li class="sr__next-card">
+                <div class="sr__next-half">
+                  <p class="sr__next-label">What we’re seeing</p>
+                  <p>{n.seeing}</p>
+                </div>
+                <div class="sr__next-half sr__next-half--do">
+                  <p class="sr__next-label">Mary’s practice</p>
+                  <p>{n.practice}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <footer class="sr__foot">
+          <p class="sr__rule">
+            <strong>One habit for every message:</strong> if you’re ever unsure, don’t act. Check with
+            someone you trust, using a number you already know.
+          </p>
+          <p>
+            Mary chose to share this report with her daughter, Sarah. She can change that anytime by
+            writing to hello@getscamprep.com.
+          </p>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="section sr-how">
+    <div class="wrap sr-how__wrap">
+      <h2>How the Resilience Report works</h2>
+      <ul class="sr-how__list">
+        <li>Each report arrives every three months, counted from the day that person joined, and is named for the season.</li>
+        <li>The person practicing gets it first and decides whether to share it with family. Family never sees results drill by drill.</li>
+        <li>Financial advisors who offer ScamPrep see only combined, anonymous numbers, never one person’s report.</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/pricing">See plans</a>
+        <a class="sr-how__link" href="/how-it-works">How practice works</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Channel filter: progressive enhancement. Without JS every drill shows and the
+  // buttons stay hidden. Month groups with nothing left to show hide too.
+  const bar = document.querySelector<HTMLElement>('.sr__filters');
+  if (bar) {
+    bar.hidden = false;
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('.sr__filter'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.sr__item'));
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('.sr__group'));
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = b.dataset.filter;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        items.forEach((it) => { it.hidden = f !== 'all' && it.dataset.channel !== f; });
+        groups.forEach((g) => { g.hidden = !g.querySelector('.sr__item:not([hidden])'); });
+      })
+    );
+  }
+
+  // The string of lights comes on once, one at a time, when the report scrolls
+  // into view. The markup ships lit, so no-JS and reduced-motion visitors see it all.
+  const lights = document.querySelector<HTMLElement>('.sr__lights');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (lights && !reduce && 'IntersectionObserver' in window) {
+    lights.classList.add('sr__lights--armed');
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        lights.classList.add('sr__lights--play');
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    io.observe(lights);
+  }
+</script>
+
+<style>
+  .sr-intro { padding-bottom: 40px; }
+  .sr-intro__wrap { max-width: 760px; }
+  .sr-intro h1 { margin-bottom: 16px; }
+  .sr-intro__note { margin: 14px 0 0; color: var(--gray-500); font-size: 1rem; }
+
+  .sr-band { padding: 64px 0 72px; }
+  .sr-sample {
+    max-width: 880px;
+    margin: 0 auto 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray-700);
+  }
+  .sr {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px 44px 36px;
+    color: var(--ink);
+  }
+
+  .sr__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .sr__title { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: 0; letter-spacing: -0.025em; line-height: 1.15; }
+  .sr__season { margin: 4px 0 0; color: var(--gray-500); }
+  .sr__status { display: grid; gap: 4px; justify-items: end; flex: none; }
+  .sr__status-label { font-size: 0.8125rem; font-weight: 700; color: var(--gray-500); }
+  .sr__status-pill {
+    background: var(--amber-tint);
+    color: var(--amber-deep);
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 8px 14px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+
+  .sr__summary { margin-top: 18px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .sr__headline { font-size: 1.2rem; margin: 0 0 10px; }
+  .sr__lights { margin-left: -4px; }
+  .sr__key { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 0; font-size: 0.85rem; color: var(--gray-500); }
+  .sr__key span { display: inline-flex; align-items: center; gap: 7px; }
+  .sr__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); display: inline-block; }
+  .sr__dot--c { background: var(--white); border: 2px solid var(--coach); }
+
+
+  .sr__block { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .sr__block h3 { font-size: 1.2rem; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .sr__hint { margin: -6px 0 14px; color: var(--gray-500); font-size: 1rem; }
+
+  .lights--sm { gap: 7px; padding: 3px; }
+  .lights--sm i { width: 12px; height: 12px; box-shadow: 0 0 0 3px rgba(240, 161, 28, 0.2); }
+  .lights--sm i.c { border-width: 2px; box-shadow: none; }
+
+
+
+  .sr__up { margin: -4px 0 12px; font-size: 0.95rem; font-weight: 700; color: var(--amber-deep); }
+
+  .sr__insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .sr__insight { border-radius: var(--radius); padding: 18px 18px 16px; display: flex; flex-direction: column; }
+  .sr__insight--up { background: var(--glow); border: 1px solid var(--honey); }
+  .sr__insight--watch { background: var(--coach-tint); border: 1px solid var(--coach-tint); }
+  .sr__insight-tag {
+    align-self: flex-start;
+    margin: 0 0 10px;
+    padding: 3px 9px;
+    border-radius: var(--radius-chip);
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: var(--white);
+    color: var(--amber-deep);
+  }
+  .sr__insight--watch .sr__insight-tag { color: var(--coach); }
+  .sr__insight-title { margin: 0 0 12px; font-weight: 800; font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .sr__insight-viz { display: grid; gap: 6px; margin: 0 0 12px; padding: 10px 12px; background: var(--white); border-radius: var(--radius-ctrl); }
+  .sr__viz-row { display: flex; align-items: center; gap: 10px; }
+  .sr__viz-label { width: 52px; flex: none; font-size: 0.8rem; font-weight: 700; color: var(--gray-500); }
+  .sr__insight-body { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--gray-700); }
+
+  .sr__next { margin: 28px -20px 0; padding: 26px 24px 24px; background: var(--glow); border: 1px solid var(--honey); border-radius: var(--radius); }
+  .sr__next h3 { font-size: 1.45rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sr__next-lede { margin: 0 0 18px; color: var(--ink); }
+  .sr__next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .sr__next-card { display: grid; grid-template-columns: 1fr 1fr; background: var(--white); border: 1px solid var(--honey); border-radius: var(--radius-ctrl); overflow: hidden; }
+  .sr__next-half { padding: 14px 16px; }
+  .sr__next-half p { margin: 0; line-height: 1.5; font-size: 0.98rem; }
+  .sr__next-half--do { background: var(--amber-row); }
+  .sr__next-half .sr__next-label { margin-bottom: 4px; font-size: 0.8rem; font-weight: 700; color: var(--gray-500); }
+  .sr__next-half--do .sr__next-label { color: var(--amber-deep); }
+
+  .sr__filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .sr__filters[hidden] { display: none; }
+  .sr__filter {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-ctrl);
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 150ms, border-color 150ms;
+  }
+  .sr__filter:hover { border-color: var(--ink); }
+  .sr__filter[aria-pressed='true'] { background: var(--glow); border-color: var(--amber); }
+
+  .sr__group + .sr__group { margin-top: 16px; }
+  .sr__group[hidden] { display: none; }
+  .sr__group-label { margin: 0 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--gray-500); }
+  .sr__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .sr__item[hidden] { display: none; }
+  .sr__row { background: var(--paper-bg); border: 1px solid var(--sand); border-radius: var(--radius-ctrl); }
+  .sr__row--coached { background: var(--coach-tint); border-color: var(--coach-tint); }
+  .sr__row summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .sr__row summary::-webkit-details-marker { display: none; }
+  .sr__row summary::after {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--gray-500);
+    border-bottom: 2px solid var(--gray-500);
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 150ms;
+  }
+  .sr__row[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .sr__ch { flex: none; width: 46px; font-size: 0.8rem; font-weight: 700; color: var(--gray-500); }
+  .sr__what { flex: 1; font-weight: 500; line-height: 1.35; }
+  .sr__result { flex: none; font-size: 0.82rem; font-weight: 800; color: var(--amber-deep); white-space: nowrap; }
+  .sr__result--coached { color: var(--coach); }
+  .sr__detail { margin: 0; padding: 4px 14px 16px 78px; display: grid; gap: 10px; }
+  .sr__detail dt { font-size: 0.8rem; font-weight: 700; color: var(--gray-500); }
+  .sr__detail dd { margin: 2px 0 0; color: var(--gray-700); line-height: 1.5; }
+
+  .sr__briefings { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 32px; }
+  .sr__briefings li { margin-bottom: 8px; break-inside: avoid; line-height: 1.45; }
+
+
+  .sr__foot { padding-top: 28px; color: var(--gray-700); font-size: 0.95rem; }
+  .sr__foot p { margin: 0 0 8px; line-height: 1.55; }
+  .sr__rule { background: var(--sand); border-radius: var(--radius-ctrl); padding: 12px 16px; color: var(--ink); }
+  .sr__foot .sr__rule { margin-bottom: 14px; }
+
+  .sr-how__wrap { max-width: 760px; }
+  .sr-how h2 { margin-bottom: 16px; }
+  .sr-how__list { margin: 0 0 28px; padding-left: 1.2em; }
+  .sr-how__list li { margin-bottom: 10px; line-height: 1.6; color: var(--gray-700); }
+  .sr-how__link { font-weight: 700; }
+
+  /* Lights come on once, 70ms apart. */
+  .sr__lights--armed i { opacity: 0.2; }
+  .sr__lights--play i { animation: lampOn 0.3s ease-out forwards; animation-delay: calc(var(--i) * 0.07s); }
+
+  @media (max-width: 760px) {
+    .sr { padding: 28px 20px 24px; }
+    .sr__insights { grid-template-columns: 1fr; }
+    .sr__next { margin: 24px -8px 0; padding: 22px 16px 18px; }
+    .sr__next-card { grid-template-columns: 1fr; }
+    .sr__briefings { columns: 1; }
+    .sr__detail { padding-left: 14px; }
+    .sr__ch { display: none; }
+    .sr__row summary { align-items: flex-start; }
+    .sr__row summary .blip { margin-top: 7px; }
+    .sr__row summary { flex-wrap: wrap; row-gap: 2px; }
+    .sr__what { flex: 1 1 0; min-width: 0; }
+    .sr__row summary::after { order: 2; margin-top: 6px; }
+    .sr__result { order: 3; flex-basis: 100%; padding-left: 20px; white-space: normal; }
+  }
+  @media (max-width: 480px) {
+    .sr__head { flex-direction: column; gap: 12px; }
+    .sr__status { justify-items: start; }
+  }
+</style>

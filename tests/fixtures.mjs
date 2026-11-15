@@ -27,7 +27,7 @@ const GUIDE_PAGES = fs.existsSync(guidesDir)
 export const PAGES = [
   '/', '/how-it-works', '/why-it-works', '/pricing', '/solutions', '/about',
   '/promise', '/faq', '/stay-in-touch', '/thanks', '/privacy', '/terms',
-  '/guides', '/editorial-standards', ...GUIDE_PAGES,
+  '/guides', '/editorial-standards', '/sample-report', '/practice/redelivery', ...GUIDE_PAGES,
 ];
 
 export const test = base.extend({
