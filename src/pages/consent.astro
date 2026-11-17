@@ -24,7 +24,40 @@ const FORM_ACTION = 'https://formspree.io/f/xrpprbee';
 >
   <section class="section consent">
     <div class="wrap consent__wrap">
-      <h1 id="heading" tabindex="-1">You're <span class="lit">almost enrolled</span> in ScamPrep</h1>
+      <h1 id="heading" tabindex="-1"><span id="heading-lead">You're</span> <span class="lit">almost enrolled</span> in ScamPrep</h1>
+      <!-- The recipient's first name leads the headline ("Carol, you're almost
+           enrolled in ScamPrep"), so the page reads as the next line of their invite.
+           Inline and right after the heading so it is in place before the page first
+           paints; the main script below runs later and would make the line jump.
+           The name is typed by the buyer, so anything that isn't plainly a first name
+           keeps the generic headline: blank, one letter, longer than 20 characters,
+           digits or symbols, or a relationship or title word ("Mom," "Dr"). The text
+           goes in through textContent, never markup. It is a greeting set once on
+           arrival; editing the name field below does not change it. -->
+      <script is:inline>
+        (function () {
+          try {
+            var raw = (new URLSearchParams(location.search).get('name') || '').trim();
+            var word = raw.split(/\s+/)[0] || '';
+            // Letters, with single hyphens or apostrophes between them (Mary-Jo, D'Arcy).
+            if (word.length < 2 || word.length > 20 || !/^\p{L}+(?:['\u2019-]\p{L}+)*$/u.test(word)) return;
+            var lower = word.toLowerCase();
+            var notAName = ['mom', 'mother', 'mum', 'mama', 'momma', 'mommy', 'ma', 'dad', 'father',
+              'daddy', 'papa', 'pa', 'pop', 'pops', 'grandma', 'grandmother', 'grandpa', 'grandfather',
+              'granny', 'gran', 'grammy', 'gramma', 'grampa', 'gramps', 'grandad', 'granddad', 'nana',
+              'nanna', 'nan', 'aunt', 'auntie', 'aunty', 'uncle', 'sister', 'brother', 'sis', 'bro',
+              'son', 'daughter', 'husband', 'wife', 'partner', 'friend', 'neighbor', 'parent', 'parents',
+              'my', 'me', 'myself', 'self', 'test', 'dr', 'mr', 'mrs', 'ms', 'miss', 'mx', 'sir'];
+            if (notAName.indexOf(lower) !== -1 || /-in-law$/.test(lower)) return;
+            // Tidy an all-lowercase or all-caps entry (joanne, JOANNE, mary-jo); leave
+            // mixed case as typed (McKenzie, DeAnn).
+            var name = (word === lower || word === word.toUpperCase())
+              ? lower.replace(/(^|-)(\p{L})/gu, function (_, dash, letter) { return dash + letter.toUpperCase(); })
+              : word;
+            document.getElementById('heading-lead').textContent = name + ", you're";
+          } catch (e) { /* Any surprise keeps the generic headline. */ }
+        })();
+      </script>
       <p class="lede" id="intro">
         <strong id="intro-who">You've been invited to ScamPrep, and the cost is covered.</strong>
         ScamPrep combats today's most cunning scams by strengthening your reflexes against them.

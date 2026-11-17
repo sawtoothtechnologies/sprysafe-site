@@ -519,6 +519,39 @@ test.describe('consent form', () => {
     await expect(page.locator('#intro')).toContainText("You've been invited to ScamPrep");
   });
 
+  test('the headline greets the recipient by first name, and keeps the generic line otherwise', async ({ page }) => {
+    const heading = page.locator('#heading');
+    await page.goto(INVITE);
+    await expect(heading).toHaveText("Carol, you're almost enrolled in ScamPrep");
+    // The highlight still covers just "almost enrolled".
+    await expect(heading.locator('.lit')).toHaveText('almost enrolled');
+    // A greeting set on arrival: editing the name field leaves it alone.
+    await page.fill('#name', 'Caroline Jones');
+    await expect(heading).toHaveText("Carol, you're almost enrolled in ScamPrep");
+    const cases = [
+      ['joanne%20smith', 'Joanne, you\'re'],
+      ['JOANNE', 'Joanne, you\'re'],
+      ['mary-jo', 'Mary-Jo, you\'re'],
+      ['McKenzie', 'McKenzie, you\'re'],
+      ['Jos%C3%A9', 'Jos\u00e9, you\'re'],
+      ['', "You're"],
+      ['Mom', "You're"],
+      ['grandma%20Joanne', "You're"],
+      ['Dr.%20Smith', "You're"],
+      ['J', "You're"],
+      ['Carol123', "You're"],
+      ['%3Cb%3Ehi%3C%2Fb%3E', "You're"],
+      ['Abcdefghijklmnopqrstuvwxyz', "You're"],
+    ];
+    for (const [name, lead] of cases) {
+      await page.goto(`/consent?name=${name}&buyer=Sarah`);
+      await expect(page.locator('#heading-lead')).toHaveText(lead);
+      await expect(heading.locator('b')).toHaveCount(0);
+    }
+    await page.goto('/consent');
+    await expect(heading).toHaveText("You're almost enrolled in ScamPrep");
+  });
+
   test('the all-channels box starts checked, with the three behind the caret also checked', async ({ page }) => {
     await page.goto(INVITE);
     await expect(page.locator('#channel_all')).toBeChecked();
