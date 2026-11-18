@@ -3,7 +3,7 @@ title: "What to do if your parent is being scammed"
 seoTitle: "What to do if your parent is being scammed"
 description: Hang up, call the bank, then report it. The first hour in order, and how to talk to a parent who won't believe it's a scam.
 published: 2026-10-15
-reviewed: 2026-10-22
+reviewed: 2026-11-18
 hub: after
 draft: false
 image: /share/parent-being-scammed-v2.png
@@ -57,6 +57,10 @@ sources:
     title: How to help repeat victims of fraud
     url: https://www.aarp.org/states/virginia/aarp-virginia-fraud-alert-how-to-help-repeat-victims-of-fraud/
     date: March 2025
+  - publisher: AARP Fraud Watch Network and FINRA Investor Education Foundation
+    title: Blame and shame in the context of financial fraud
+    url: https://www.aarp.org/content/dam/aarp/money/scams_fraud/2022/07/aarp-fraud-victim-blaming-report-06-07-22.pdf
+    date: June 2022
   - publisher: Scamwatch (Australian government)
     title: Help someone who's being scammed
     url: https://www.scamwatch.gov.au/stop-check-protect/help-someone-whos-being-scammed
@@ -68,7 +72,7 @@ related: [medicare-scam-calls, what-to-do-if-you-have-been-scammed, parent-roman
 
 If the scammer is still in touch, end that first: hang up, don't call back. Next, call your parent's bank or card company and ask them to stop or reverse the payment. After that, change whatever the scammer was given (a password, security questions, access to a device), report it, and talk to your parent without a trace of blame. That last part decides whether you hear about the next scam that comes, and there will be a next one.
 
-If it's happening right now, go straight to [the first hour](#the-first-hour-of-a-scam). If your parent has been scammed before and won't hear it from you, go to [the parent who won't believe it](#if-your-parent-wont-believe-its-a-scam). Remember: don't assume your parent did anything foolish; they were worked by a professional who knows how to target their vulnerabilities.
+If it's happening right now, go straight to [the first hour](#the-first-hour-of-a-scam). If your parent has been scammed before and won't hear it from you, go to [the parent who won't believe it](#if-your-parent-wont-believe-its-a-scam). Remember: don't assume your parent did anything foolish; they were worked by a professional who does this for a living.
 
 ## The sign to look for: they've been told not to tell anyone
 
@@ -110,15 +114,26 @@ When your parent is actively being scammed, take swift and deliberate action in 
 
 ## What to say to your parent first
 
-Thank them for telling you, and leave out the blame. What you say to your parent matters more than the immediate actions you take to recover from the scam. It took courage to come forward, and many people never do, which is part of why these scams keep working.
-
-Say that these are professionals who do this all day, that very smart people get caught, and that the two of you will fix what can be fixed. There's no version of "how could you" that helps.
+Thank them for telling you, and leave out the blame. What you say in this first conversation matters more than any recovery step, because it decides whether they come to you next time. It took courage to come forward, and many people never do.
 
 <div class="say">
 
 "I'm really glad you told me. These scammers do this for a living and they're good at it. Let's go through it together and fix what we can."
 
 </div>
+
+Blame is common, and it keeps people quiet. In a survey by AARP's Fraud Watch Network and the FINRA Investor Education Foundation, [53% of respondents saw fraud victims as blameworthy](https://www.aarp.org/content/dam/aarp/money/scams_fraud/2022/07/aarp-fraud-victim-blaming-report-06-07-22.pdf), and 47% thought reporting a scam was a lost cause. Most of what we blurt out in the moment comes from fear for our parent, but they hear it as judgment.
+
+| Instead of | Try saying |
+| --- | --- |
+| How could you fall for that? | Anyone can get caught by a team that does this all day. |
+| I told you not to answer unknown numbers. | That call was built to sound real. This is on them, not you. |
+| How much did you give them? | How much did they take? Let's see what we can get back. |
+| Why didn't you call me first? | Next time something feels off, call me. I'll never be annoyed. |
+| I'm taking over your accounts. | Do you want me to sit with you while you call the bank? |
+| Let's keep this between us. | Reporting it helps catch them. Want to do it together? |
+
+Resist taking over their accounts, even when it feels like the safe move. Your parent is still in charge, and a parent who feels demoted after one scam has every reason to keep the next one quiet. And never ask them to keep it private: "tell no one" is [the scammer's instruction](#the-sign-to-look-for-theyve-been-told-not-to-tell-anyone), and family shouldn't repeat it.
 
 In 2025 the FBI's Internet Crime Complaint Center took [201,266 complaints from people 60 and over](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), with losses of $7.75 billion, the most of any age group. Nobody simply "falls" for a scam. People get targeted by teams, with a script that has been refined through countless interactions.
 

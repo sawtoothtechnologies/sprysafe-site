@@ -129,7 +129,7 @@ After investment scams, this is the one I think about most, because the two loss
 
 ### Prizes and sweepstakes
 
-[$143 million](https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission). You've won, and there's a fee, a tax, or a shipping charge to collect. Older adults were more than twice as likely as younger adults to report losing money to one of these, and Publishers Clearing House impersonators appear among the six-figure losses in the FTC's report. A real prize never costs money to collect.
+[$143 million](https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission). You've won, and there's a fee, a tax, or a shipping charge to collect. Older adults were more than twice as likely as younger adults to report losing money to one of these, and Publishers Clearing House impersonators appear among the six-figure losses in the FTC's report. A real prize never costs money to collect. [The PCH scam guide](/guides/pch-scam) shows how the real company tells winners.
 
 ### Tech support
 

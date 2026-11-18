@@ -120,7 +120,7 @@ If the caller keeps pushing after either one, hang up, and consider blocking the
 
 In October 2026 the FTC warned about callers who say you've [won a sweepstakes run by a charity you donated to](https://consumer.ftc.gov/consumer-alerts/2026/10/spot-scammers-impersonating-well-known-charities-and-sweepstakes). They use real charity names and ask for a fee, taxes, or your Social Security number to release the prize.
 
-Some charities do run real sweepstakes, and real prizes are free. The FTC's test: the moment someone tells you to pay to claim a prize, you're dealing with a scam. Hang up. To find out whether the charity runs a sweepstakes at all, call the number or email the address on its own website.
+Some charities do run real sweepstakes, and real prizes are free. The FTC's test: the moment someone tells you to pay to claim a prize, you're dealing with a scam. Hang up. To find out whether the charity runs a sweepstakes at all, call the number or email the address on its own website. For prize calls that use the Publishers Clearing House name, see [PCH scams](/guides/pch-scam).
 
 ## How to tell if a charity is legitimate, and where the money goes
 
