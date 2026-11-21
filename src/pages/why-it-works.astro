@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import DefensesGraphic from '../components/DefensesGraphic.astro';
 ---
 
 <Base
@@ -15,6 +16,20 @@ import CtaBand from '../components/CtaBand.astro';
       <p class="lede">
         ScamPrep applies two decades of behavioral research and a playbook used by the world's most successful companies on their own staff to strengthen defenses against scams.
       </p>
+    </div>
+  </section>
+
+  <!-- Why practice at all when phones and inboxes already filter scams: the
+       defenses graphic. Full wrap width, so it sits outside .prose. -->
+  <section class="section--tight section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Filters stop some scams, and ScamPrep defends against the rest</h2>
+        <p>
+          ScamPrep builds the last layer of protection with simulated scams plus short briefings.
+        </p>
+      </div>
+      <DefensesGraphic />
     </div>
   </section>
 

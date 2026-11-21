@@ -1,0 +1,103 @@
+---
+// Styles and script for the loss clock, a figure written straight into a guide's
+// Markdown (see scams-targeting-older-adults.md for the markup). Included once from
+// src/pages/guides/[slug].astro, so any guide can carry a clock.
+//
+// As built, the figure shows a still figure per minute, which is what visitors
+// without JavaScript or with reduced motion keep. With motion allowed, it becomes a
+// count since the page opened, updating once a second while it is on screen.
+//
+// Motion: this is one of two approved exceptions to "nothing loops"
+// (brand/TOKENS.md, Motion).
+---
+
+<style is:global>
+  .loss-clock {
+    margin: 28px 0;
+    padding: 24px 26px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .loss-clock p { margin: 0; }
+  .loss-clock__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .loss-clock__label { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--amber-text); }
+  .loss-clock__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); flex: none; }
+  .loss-clock__elapsed { font-weight: 600; color: var(--gray-500); font-variant-numeric: tabular-nums; }
+  .loss-clock .loss-clock__amount {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 11vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .loss-clock .loss-clock__line { margin-top: 4px; font-size: 1.3rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+  /* On wider screens the clock sits to the right and the guide's text wraps beside
+     it. On phones it keeps the full width. Headings and charts start below it. */
+  @media (min-width: 720px) {
+    .loss-clock { float: right; width: 300px; margin: 6px 0 16px 32px; padding: 22px 24px; }
+    .loss-clock .loss-clock__amount { font-size: 2.75rem; }
+    .loss-clock .loss-clock__line { font-size: 1.15rem; }
+    .guide__body h2, .guide__body h3, .guide__body .chart, .guide__body .callout, .guide__body table { clear: both; }
+  }
+  .loss-clock figcaption { margin: 12px 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--gray-500); }
+  .loss-clock figcaption a, .guide__body .loss-clock figcaption a { color: var(--gray-500); }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dollars = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+
+  document.querySelectorAll('[data-loss-clock]').forEach((clock) => {
+    const perSecond = Number(clock.dataset.perSecond);
+    const amount = clock.querySelector('[data-loss-clock-amount]');
+    const label = clock.querySelector('[data-loss-clock-label]');
+    const elapsed = clock.querySelector('[data-loss-clock-elapsed]');
+    if (reduce || !perSecond || !amount || !label || !elapsed) return;
+
+    label.textContent = 'Since you opened this page';
+    let timer = 0;
+    let onScreen = false;
+
+    const show = () => {
+      // performance.now() counts from when this page started loading.
+      const s = Math.floor(performance.now() / 1000);
+      const m = Math.floor(s / 60);
+      amount.textContent = `$${dollars.format(Math.round(s * perSecond))}`;
+      elapsed.textContent = m > 0 ? `${m} min ${s % 60} sec` : `${s} sec`;
+    };
+    const update = () => {
+      const run = onScreen && !document.hidden;
+      if (run && !timer) {
+        show();
+        timer = window.setInterval(show, 1000);
+      } else if (!run && timer) {
+        window.clearInterval(timer);
+        timer = 0;
+      }
+    };
+
+    show();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        onScreen = entries.some((e) => e.isIntersecting);
+        update();
+      }).observe(clock);
+    } else {
+      onScreen = true;
+      update();
+    }
+    document.addEventListener('visibilitychange', update);
+  });
+</script>

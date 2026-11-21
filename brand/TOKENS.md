@@ -142,6 +142,16 @@ No uppercase micro-labels anywhere (section labels, table headers, footer headin
   - report rows rise in and the string of lights comes on, once, on scroll
   - UI transitions 150ms
   All behind `prefers-reduced-motion` (those visitors see the finished state at once).
+  Two exceptions, approved by Bryce in the November 20, 2026 mock-up review (built
+  that day, not yet published). No other element loops.
+  - the defenses graphic on `/why-it-works` (`src/components/DefensesGraphic.astro`)
+    repeats while it is on screen and holds still under reduced motion. It has no
+    Pause button or caption (Bryce, November 21). Phones get a pared-down drawing:
+    channel icons, unnamed filter bars, fewer dots.
+  - the loss clock in the scams-targeting-older-adults guide
+    (`src/components/LossClock.astro`) counts up once a second while it is on screen.
+    Under reduced motion it shows a still per-minute figure. From 720px wide it
+    floats right at 300px with the guide's text wrapping beside it.
 
 ## Usage rules: quick reference
 
