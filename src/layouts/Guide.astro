@@ -299,6 +299,15 @@ const breadcrumbSchema = {
     .guide__body :global(th), .guide__body :global(td) { padding: 12px; }
     .guide__body :global(td:first-child) { width: 38%; }
   }
+  /* Three-column tables (PCH guide: real versus scam) fit a 320px phone: tighter
+     cells, and long words may break rather than push the page sideways. */
+  @media (max-width: 479px) {
+    .guide__body :global(table:has(th:nth-child(3))) { table-layout: fixed; }
+    .guide__body :global(table:has(th:nth-child(3)) th),
+    .guide__body :global(table:has(th:nth-child(3)) td) { padding: 10px 8px; overflow-wrap: anywhere; hyphens: auto; }
+    .guide__body :global(table:has(th:nth-child(3)) th:first-child) { width: 34%; }
+    .guide__body :global(table:has(th:nth-child(3)) td:first-child) { overflow-wrap: normal; }
+  }
 
   /* Bar charts, built in HTML so the labels stay real text at phone sizes and the
      numbers are the same ones the paragraphs cite. One chart = a figure with a title,

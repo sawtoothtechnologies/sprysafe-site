@@ -57,7 +57,7 @@ If money or a bank number has already changed hands, go straight to [what to do 
 
 ## How the real PCH tells winners, next to a fake
 
-| | The real PCH | A scam |
+| What to check | The real PCH | A scam |
 | --- | --- | --- |
 | A big prize | The Prize Patrol [contacts you in person](https://info.pch.com/fraud-protection), with no advance notice | A call, text, email, video call, or social media message saying you won millions, a car, or a weekly check for life |
 | A smaller prize (usually under $10,000) | FedEx, UPS, certified mail, or email for an online giveaway | A letter or message with a number to call, sometimes with a check inside |
