@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
+import AskAi from '../components/AskAi.astro';
 import { faqs } from '../data/faqs.js';
 import { faqSchema } from '../lib/faq-schema.js';
 
@@ -28,6 +29,7 @@ const schema = faqSchema(faqs);
   <section class="section--tight section" style="padding-bottom: 96px;">
     <div class="wrap" style="max-width: 800px;">
       <Faq items={faqs} />
+      <AskAi variant="card" />
     </div>
   </section>
 

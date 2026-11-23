@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
+import AskAi from '../components/AskAi.astro';
 import { checkoutLinks } from '../data/checkout.js';
 import { faqSchema } from '../lib/faq-schema.js';
 
@@ -198,6 +199,7 @@ const productSchema = {
       <div style="margin-top: 32px;">
         <Faq items={pricingFaqs} />
       </div>
+      <AskAi variant="line" />
     </div>
   </section>
 
