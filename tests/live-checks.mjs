@@ -22,7 +22,9 @@ const GUIDE_PAGES = fs.existsSync(guidesDir)
   ? fs.readdirSync(guidesDir).filter((f) => f.endsWith('.html')).map((f) => '/guides/' + f.replace(/\.html$/, '')).sort()
   : [];
 const PAGES = ['/', '/how-it-works', '/why-it-works', '/pricing', '/solutions', '/about', '/promise', '/faq', '/stay-in-touch', '/thanks', '/privacy', '/terms',
-  '/guides', '/editorial-standards', ...GUIDE_PAGES];
+  '/guides', '/editorial-standards',
+  // Pages kept out of search but that paying customers and participants depend on.
+  '/welcome', '/consent', '/what-to-expect', '/sample-report', '/practice/redelivery', ...GUIDE_PAGES];
 
 const fails = [], warns = [], passes = [];
 const fail = (m) => fails.push(m), warn = (m) => warns.push(m), pass = (m) => passes.push(m);

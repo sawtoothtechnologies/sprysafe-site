@@ -1,0 +1,129 @@
+{
+  "note": "Static-check warnings Bryce has seen and accepted. The static check counts these instead of printing them, so only new warnings show. Started November 23, 2026 with the warnings left after that day's audit (Bryce: fix the example drills and the briefing wording, leave the rest). Add to it only with `node tests/static-checks.mjs --accept`, and only after Bryce has read the new warnings.",
+  "accepted": [
+    {
+      "warning": "[build] identical files published more than once: og-v2.png, og-v3.png, og.png",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[page /404] meta description is 24 chars (aim for 70 to 160)",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[page /guides/ai-voice-scams] title is 66 chars (Google truncates around 60): \"AI voice scams: 5 ways to tell if a family call is real | ScamPrep\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[page /guides/charity-scams] title is 64 chars (Google truncates around 60): \"Charity scams: how to tell if a charity is legitimate | ScamPrep\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[page /guides/mcafee-scam] title is 64 chars (Google truncates around 60): \"McAfee scam pop-up or email? How to tell if it's real | ScamPrep\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[page /guides/pch-scam] title is 68 chars (Google truncates around 60): \"PCH scam calls and letters: how to tell if you really won | ScamPrep\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[page /guides/scams-targeting-older-adults] title is 64 chars (Google truncates around 60): \"Scams targeting seniors: what the 2025 FTC data shows | ScamPrep\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[page /how-it-works] heading level skips from h1 to h3: \"Enroll with consent.\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[page /thanks] meta description is 54 chars (aim for 70 to 160)",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[links /guides/mcafee-scam] mailto to a non-ScamPrep address: mailto:spam@norton.com",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[links /guides/mcafee-scam] mailto to a non-ScamPrep address: mailto:scam@mcafee.com",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /about] banned word from voice.md \"empower\" (p): \"…confidently handling their own affairs. Empowerment over oversight.…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /faq] 2 exclamation points (voice.md: one per surface maximum)",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/charity-scams] banned word from voice.md \"navigate (metaphorically)\" (a): \"…Charity Navigator…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/charity-scams] banned word from voice.md \"navigate (metaphorically)\" (p): \"…ing Alliance, ; CharityWatch, ; Charity Navigator, ; ProPublica, .…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/mcafee-scam] there is no free trial (removed Oct 5, 2026) (li): \"… new Windows laptops come with a McAfee trial, and its warnings about expiring protection are real, if dramati…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/mcafee-scam] there is no free trial (removed Oct 5, 2026) (p): \"… new Windows laptops come with a McAfee trial installed, and when the trial runs out, the app says so. PCWorld…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/mcafee-scam] there is no free trial (removed Oct 5, 2026) (li): \"…o’s protecting me?” If there’s a McAfee trial, decide together whether to keep it, pay for it, or uninstall it…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/parent-being-scammed] internal advisor pilot terms must never be published (li): \"…erage pause a suspicious withdrawal for up to 15 business days while it checks, and tell the trusted contact w…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/parent-being-scammed] check: consent can never come through power of attorney (li): \"…not to do: have a parent sign a medical power of attorney and quietly add a financial one. Misleading them to …\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/parent-being-scammed] check: consent can never come through power of attorney (strong): \"…Power of attorney and guardianship.…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/parent-being-scammed] check: consent can never come through power of attorney (a): \"…power of attorney…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/parent-being-scammed] check: consent can never come through power of attorney (a): \"…What is a power of attorney?…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/pch-scam] heading looks Title Case, use sentence case: \"Is Publishers Clearing House still in business?\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/protect-your-parent-from-scams] heading looks Title Case, use sentence case: \"5. Open a my Social Security account\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /guides/protect-your-parent-from-scams] check: consent can never come through power of attorney (p): \"…Power of attorney is a legal step planned in calm times with a lawyer, not a scam fix, and it belongs in a dif…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /how-it-works] em dash (voice.md bans them; use a period, comma, or parentheses) (p): \"…Unusual sign-in detected — verify within 24 hours…\"",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[copy /] 2 exclamation points (voice.md: one per surface maximum)",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[facts /sample-report] page shows statistics but links to no source",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[pricing] \"3 months free, every year\" is not true for Family: annual saves $72, which is 2.88 months of the $25 monthly price",
+      "accepted": "2026-11-23"
+    },
+    {
+      "warning": "[pricing] advisor slider: monthly total goes DOWN when people are added (6 places), e.g. 160→170 people: $1120 → $1105; 220→230 people: $1430 → $1380; 280→290 people: $1680 → $1595",
+      "accepted": "2026-11-23"
+    }
+  ]
+}

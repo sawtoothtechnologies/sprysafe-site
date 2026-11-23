@@ -22,7 +22,9 @@ const GUIDE_PAGES = fs.existsSync(guidesDir)
 export const PAGES = [
   '/', '/how-it-works', '/why-it-works', '/pricing', '/solutions', '/about',
   '/promise', '/faq', '/stay-in-touch', '/thanks', '/privacy', '/terms',
-  '/guides', '/editorial-standards', '/sample-report', '/practice/redelivery', ...GUIDE_PAGES,
+  '/guides', '/editorial-standards', '/sample-report', '/practice/redelivery',
+  // The pages a paying customer and a participant depend on (kept out of search).
+  '/welcome', '/consent', '/what-to-expect', ...GUIDE_PAGES,
 ];
 
 export const test = base.extend({

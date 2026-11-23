@@ -136,7 +136,17 @@ npm run preview
 ```
 
 Publish (from `main`, with the change committed). This is the only step that changes
-getscamprep.com; Wrangler prints `Deployment complete!` and a `pages.dev` address:
+getscamprep.com. It runs a clean build and the quick checks first and stops, with
+nothing uploaded, if any of them fails; then it uploads and checks the live site. It
+ends with "Published ... and the live site matches it." (see `TESTING.md`):
+
+```sh
+npm run ship
+```
+
+The upload inside it is this command, which Wrangler answers with `Deployment complete!`
+and a `pages.dev` address. Run it by hand only if `npm run ship` itself is broken, and
+run `npm run test:live` afterward:
 
 ```sh
 npx wrangler pages deploy dist --project-name=sprysafe-site --branch=main

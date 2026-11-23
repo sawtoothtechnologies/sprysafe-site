@@ -42,7 +42,7 @@ export const faqs = [
   {
     id: 'channels',
     q: 'Which channels do drills use?',
-    a: `<p>Recipients choose when they confirm enrollment: email, text, phone calls, or any mix, and they can turn any of them off at any time. Between drills, short alerts on the newest scams arrive by email.</p>`,
+    a: `<p>Recipients choose when they confirm enrollment: email, text, phone calls, or any mix, and they can turn any of them off at any time. Between drills, short briefings on the newest scams arrive by email.</p>`,
   },
   {
     id: 'legal',

@@ -17,6 +17,9 @@ const invisibleText = () => {
   for (const el of document.querySelectorAll('main *')) {
     if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
     if (el.closest('[aria-hidden="true"]')) continue;
+    // /welcome: a recipient card's one-line summary shows only once the card is
+    // collapsed. While the card is open it is hidden on purpose, not stuck.
+    if (el.closest('.person.is-open .person__summary')) continue;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
     let op = 1;

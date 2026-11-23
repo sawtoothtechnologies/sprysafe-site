@@ -13,7 +13,7 @@ const summarize = (violations) => violations.map((v) =>
   `${v.impact} ${v.id}: ${v.help} -> ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}${v.nodes.length > 3 ? ` (+${v.nodes.length - 3} more)` : ''}`);
 
 // Pages whose header is the logo only (see noHeaderNav in src/layouts/Base.astro).
-const NO_MENU_PAGES = new Set(['/practice/redelivery']);
+const NO_MENU_PAGES = new Set(['/practice/redelivery', '/welcome', '/consent']);
 
 for (const path of PAGES) {
   test.describe(`a11y ${path}`, () => {

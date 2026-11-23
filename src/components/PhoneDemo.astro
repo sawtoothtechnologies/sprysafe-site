@@ -39,10 +39,10 @@ const show = (i) => !single || scene === i;
       {show(0) && (
       <div class:list={['scene', single && 'is-static']} data-scene="0">
         <div class="beat bubble bubble--in" style="--d: 0.3s;">
-          Hi Mary, this is ScamPrep. Michael set up scam practice for you: a few short, friendly drills a month, so the real ones are easier to spot. Reply YES to start.
+          Hi Mary, this is ScamPrep. Michael invited you to scam practice: a few short, friendly drills a month.
+          <span class="bubble__link bubble__link--own-line">Confirm your enrollment</span>
         </div>
-        <div class="beat bubble bubble--out" style="--d: 1.5s;">YES</div>
-        <div class="beat chip chip--ok" style="--d: 2.3s;"><span class="blip"></span>Opted in. Always in control</div>
+        <div class="beat chip chip--ok" style="--d: 1.7s;"><span class="blip"></span>Enrollment confirmed</div>
       </div>
       )}
 
@@ -50,8 +50,8 @@ const show = (i) => !single || scene === i;
       {show(1) && (
       <div class="scene is-static" data-scene="1">
         <div class="beat beat--buzz bubble bubble--in bubble--scam" style="--d: 0.3s;">
-          USPS: your package is on hold. Pay a $1.95 redelivery fee at
-          <span class="bubble__link">usps-track-19.co</span>
+          Northgate Parcel: your package is on hold. Pay a $1.99 redelivery fee at
+          <span class="bubble__link">northgate-track-19.co</span>
         </div>
         <div class="beat chip chip--ok" style="--d: 1.7s;"><span class="blip"></span>Didn't tap the link</div>
         <div class="beat beat--buzz callcard" style="--d: 2.7s;">
@@ -63,7 +63,7 @@ const show = (i) => !single || scene === i;
           </span>
           <span class="callcard__who">
             <strong>Incoming call</strong>
-            “Granddaughter in trouble” (spoofed number)
+            “Granddaughter in trouble” (unknown number)
           </span>
         </div>
         <div class="beat chip chip--ok" style="--d: 4.2s;"><span class="blip"></span>Hung up, called the real number</div>
@@ -75,7 +75,7 @@ const show = (i) => !single || scene === i;
       {show(2) && (
       <div class:list={['scene', single && 'is-static']} data-scene="2">
         <div class="beat bubble bubble--in" style="--d: 0.3s;">
-          <strong>ScamPrep heads-up:</strong> a new IRS scam is making the rounds. The tell: they threaten arrest unless you pay right away. The IRS never calls to threaten arrest or demand immediate payment.
+          <strong>ScamPrep briefing:</strong> a new IRS scam is making the rounds. The tell: they threaten arrest unless you pay right away. The IRS never calls to threaten arrest or demand immediate payment.
         </div>
         <div class="beat chip" style="--d: 1.9s;">Quick read, and always current</div>
       </div>
@@ -334,6 +334,8 @@ const show = (i) => !single || scene === i;
   .bubble--scam { border-color: var(--line); background: var(--white); }
   /* The made-up address stays in one piece on its own line. */
   .bubble__link { color: var(--amber-text); text-decoration: underline; white-space: nowrap; }
+  /* The enrollment link sits on its own line under the invitation, like a button. */
+  .bubble__link--own-line { display: block; margin-top: 6px; }
 
   /* ---------- Chips & banner ---------- */
   .chip {

@@ -89,15 +89,19 @@ rollout. Keep those business originals in their own folder.
   A build log alone is not a preview. Documentation-only work can be reviewed as a diff.
 - Run a clean `npm run build` (the package script runs `astro build`) before shipping.
   Follow `SITE-OPS.md` for the clean build steps. Then follow `TESTING.md`: run
-  `npm run test:quick` while working, `npm test` before publishing, and
-  `npm run test:live` after publishing. Do not publish with a FAIL unless Bryce has
-  accepted it in the known-issues list in `TESTING.md`.
+  `npm run test:quick` while working, and run the full `npm test` before publishing a
+  change to layout, a component, a form, pricing, or anything that moves. Publish with
+  `npm run ship`, which reruns the quick check, uploads only if it passes, and then
+  checks the live site. Do not publish with a FAIL unless Bryce has accepted it in the
+  known-issues list in `TESTING.md`. Read every NEW warning the static check prints,
+  and never run `--accept` on warnings Bryce has not seen.
 - Fix failures and repeat the build if source changes afterward. Report what was
   checked, the preview location, and any limits on verification.
 - **Publishing is a Wrangler upload from Bryce's Mac, not a push (since November 2026).**
   GitHub no longer triggers Cloudflare builds, so a push to `main` does not change the
-  site. To publish: commit the change on `main`, run a clean build, then
-  `npx wrangler pages deploy dist --project-name=sprysafe-site --branch=main`, then push
+  site. To publish: commit the change on `main`, then `npm run ship` (a clean build, the
+  quick checks, the upload `npx wrangler pages deploy dist --project-name=sprysafe-site --branch=main`,
+  and the live check, stopping before the upload if anything fails), then push
   to GitHub as the off-site backup. Wrangler uploads whatever `dist/` holds, and `dist/`
   is built from the folder as it is, uncommitted edits included, so build only on `main`
   with the change committed and no stray page edits. Complete preview review and build

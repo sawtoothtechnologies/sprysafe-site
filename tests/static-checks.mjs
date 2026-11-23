@@ -6,7 +6,18 @@
 // pricing math, and page weight. Exits 1 if anything FAILs. WARNs are worth a
 // look but do not block a release. FAIL is for things that break the site for a
 // visitor (missing pages, broken links, bad forms, wrong plan prices). Copy, voice,
-// claims and wording rules are WARNs (Bryce's call, October 6, 2026).
+// claims and wording rules are WARNs (Bryce's call, October 6, 2026), with two
+// exceptions that FAIL because they contradict the Terms and /what-to-expect: an
+// example drill shown with a spoofed caller ID, or sent in a real organization's
+// name (November 23, 2026).
+//
+// Warnings Bryce has already seen and accepted are listed in
+// tests/accepted-warnings.json and are counted, not printed, so a NEW warning is
+// the only thing on screen. A warning's text includes the words around it, so
+// editing that line brings it back for a fresh look.
+//   node tests/static-checks.mjs --all      print every warning, accepted or not
+//   node tests/static-checks.mjs --accept   accept every current warning (do this
+//                                           only after Bryce has read the new ones)
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -379,13 +390,20 @@ const factRules = [
   { re: /^(?!.*\b(no|never|not|can['’]?t|cannot|nobody|no one)\b).*(guarantee[sd]? (protection|you won't|safety)|never be scammed|scam-?proof)/i, msg: 'implied guarantee of fraud prevention' },
   { re: /power of attorney/i, msg: 'check: consent can never come through power of attorney' },
   { re: /up to 15|free,? 90[- ]day|90[- ]day free/i, msg: 'internal advisor pilot terms must never be published' },
-  { re: /spoof(ed|ing)? (number|caller)|caller ?ID spoof/i, msg: 'locked position: drills never falsify caller ID; do not show a ScamPrep drill as spoofed', skipGuides: true },
+  { re: /spoof(ed|ing)? (number|caller)|caller ?ID spoof/i, msg: 'locked position: drills never falsify caller ID; do not show a ScamPrep drill as spoofed', skipGuides: true, fails: true },
+  // An example drill written as if a real organization sent it ("USPS: your parcel...",
+  // "SSA notice: ..."). Drills use invented names only (Northgate Parcel, Cedar Bank).
+  // Sentences ABOUT a real organization ("The IRS never calls...") do not match.
+  { re: /\b(USPS|UPS|FedEx|DHL|SSA|IRS|Social Security|Medicare|Amazon|PayPal|Zelle|Venmo|Netflix|Microsoft|Apple|Google|Geek Squad|Best Buy|McAfee|Norton|Chase|Wells Fargo|Bank of America|Citi|Schwab|Fidelity|Vanguard|AT&T|Verizon|T-Mobile)( (notice|alert|security|support|fraud (desk|team|department)))?:\s/, msg: 'locked position: example drills never use a real organization\'s name as the sender; use an invented one', skipGuides: true, fails: true },
   { re: /not just \w+[^.]{0,40}but/i, msg: 'banned rhythm: "not just X, but Y"' },
   { re: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u2705\u2714]/u, msg: 'emoji or checkmark character' },
 ];
 const ACRONYMS = new Set(['USPS', 'IRS', 'FBI', 'FTC', 'IC3', 'AARP', 'NORC', 'PNAS', 'YES', 'CRM', 'SEC', 'RIA', 'LLC', 'URL', 'FAQ', 'AI', 'SMS', 'PDF', 'USA', 'US', 'OTP', 'PIN', 'ID', 'NYC', 'SSA', 'TCPA', 'AUM', 'AAA', 'CEO', 'COO', 'IRA', 'IT',
   // Agencies and phone mnemonics in guides (1-800-MEDICARE, 1-800-HHS-TIPS, 1-877-7SAFERX, I-MEDIC).
-  'FCC', 'HHS', 'OIG', 'CMS', 'SMP', 'CFPB', 'FINRA', 'DOJ', 'MEDICARE', 'TIPS', 'MEDIC', 'SAFERX']);
+  'FCC', 'HHS', 'OIG', 'CMS', 'SMP', 'CFPB', 'FINRA', 'DOJ', 'MEDICARE', 'TIPS', 'MEDIC', 'SAFERX',
+  // PCH (the guides list), the invented carrier's logo on the practice page, and the
+  // card statement name on /welcome ("Charges show on your statement as SCAMPREP").
+  'PCH', 'NORTHGATE', 'SCAMPREP']);
 
 const visibleText = ($) => {
   const c = $.root().clone();
@@ -432,13 +450,15 @@ for (const pg of pages) {
       if (legal && /em dash/.test(r.msg)) { if (r.re.test(t)) warn(`copy ${pg.path}`, `legacy ${r.msg} (${where}): "${snippet(r.re)}". AGENTS.md: fix when the line is next edited`); continue; }
       // Guides describe what real scammers do (they do spoof caller ID), so drill-only rules skip them.
       if (r.skipGuides && pg.path.startsWith('/guides/')) continue;
-      if (r.re.test(t)) warn(`copy ${pg.path}`, `${r.msg} (${where}): "${snippet(r.re)}"`);
+      if (r.re.test(t)) (r.fails ? fail : warn)(`copy ${pg.path}`, `${r.msg} (${where}): "${snippet(r.re)}"`);
     }
     if (!legal) for (const b of bannedRules) if (b.re.test(t)) warn(`copy ${pg.path}`, `banned word from voice.md "${b.entry}" (${where}): "${snippet(b.re)}"`);
     if (!legal && /\bsharp(er|est)?\b/i.test(t)) warn(`copy ${pg.path}`, `voice.md says avoid "sharp/sharper" (patronizing); check this use (${where}): "${snippet(/sharp/i)}"`);
     if (!legal && /\bfall\b(?!\s+(for|behind|through|victim|prey|into|short|apart))/i.test(t) && !/^\s*fall\b|resilience|report/i.test(t)) warn(`copy ${pg.path}`, `"fall" as a season (voice.md prefers "autumn"); also a date promise to recheck (${where}): "${snippet(/fall/i)}"`);
     bangs += (t.match(/!/g) || []).length;
-    if (!legal) for (const w of t.match(/\b[A-Z]{3,}\b/g) || []) if (!ACRONYMS.has(w)) warn(`copy ${pg.path}`, `ALL CAPS word "${w}" (${where}); voice.md bans caps for emphasis`);
+    // Guides quote scam messages ("BEST BUY", "XXXX") and name agencies, and Bryce edits
+    // each one line by line, so the caps check covers the other pages only.
+    if (!legal && !pg.path.startsWith('/guides/')) for (const w of t.match(/\b[A-Z]{3,}\b/g) || []) if (!ACRONYMS.has(w)) warn(`copy ${pg.path}`, `ALL CAPS word "${w}" (${where}); voice.md bans caps for emphasis`);
     if (/^h[1-3]$/.test(where)) {
       const words = t.replace(/[^\w\s'’-]/g, '').split(/\s+/).slice(1).filter((w) => w.length > 3);
       const caps = words.filter((w) => /^[A-Z][a-z]/.test(w) && !/^(ScamPrep|Resilience|Report|Mary|Michael|USPS|IRS|FBI|Fortune|Bryce|Google|Bain|Sawtooth|Technologies)$/.test(w));
@@ -527,10 +547,16 @@ if (pricing) {
   }
 }
 // Every price mentioned anywhere must be one of the real ones.
-const realPrices = new Set(['$9', '$12', '$15', '$19', '$20', '$25', '$108', '$180', '$228', '$4', '$8', '$7.50', '$450', '$1.95', '$38k']);
+// $1.99 is the example drill's redelivery fee; $38k and $38,000 are the FBI's average loss.
+const realPrices = new Set(['$9', '$12', '$15', '$19', '$20', '$25', '$108', '$180', '$228', '$4', '$8', '$7.50', '$450', '$1.99', '$38k', '$38,000']);
+// Guides and the two illustrative pages quote what scammers ask for and what people
+// lost, so a dollar figure there is not a ScamPrep price.
+const QUOTES_SCAM_AMOUNTS = (p) => p.startsWith('/guides/') || ['/sample-report', '/practice/redelivery'].includes(p);
 for (const pg of PAGES_FOR_COPY) {
-  for (const m of textOf(pg.path).matchAll(/\$\d[\d,]*(\.\d+)?(\s?(k|billion|million|trillion|B|M)\b)?/gi)) {
-    if (m[2]) continue; // a statistic, not a price
+  if (QUOTES_SCAM_AMOUNTS(pg.path)) continue;
+  // A figure ends at its last digit, so "$12, $20, and $25" reads as three prices.
+  for (const m of textOf(pg.path).matchAll(/\$\d+(,\d{3})*(\.\d+)?(\s?(k|billion|million|trillion|B|M|T)\b)?/gi)) {
+    if (m[3]) continue; // a statistic, not a price
     if (!realPrices.has(m[0])) warn(`pricing ${pg.path}`, `price ${m[0]} is not a known plan price; confirm it is correct`);
   }
 }
@@ -602,8 +628,24 @@ for (const f of allFiles.filter((f) => /\.(png|jpe?g|webp)$/.test(f))) {
 // ---------------------------------------------------------------------------
 const uniq = (a) => [...new Set(a)];
 const F = uniq(fails), W = uniq(warns);
+const acceptedFile = path.join(here, 'accepted-warnings.json');
+const acceptedData = fs.existsSync(acceptedFile) ? JSON.parse(fs.readFileSync(acceptedFile, 'utf8')) : { accepted: [] };
+if (process.argv.includes('--accept')) {
+  const today = new Date().toISOString().slice(0, 10);
+  const kept = new Map(acceptedData.accepted.map((a) => [a.warning, a]));
+  acceptedData.accepted = W.map((w) => kept.get(w) || { warning: w, accepted: today });
+  fs.writeFileSync(acceptedFile, JSON.stringify(acceptedData, null, 2) + '\n');
+  console.log(`\nAccepted ${W.length} warning(s) in tests/accepted-warnings.json.`);
+}
+const accepted = new Set(acceptedData.accepted.map((a) => a.warning));
+const showAll = process.argv.includes('--all');
+const newW = showAll ? W : W.filter((w) => !accepted.has(w));
+const hidden = W.length - newW.length;
+const gone = [...accepted].filter((w) => !W.includes(w)).length;
 console.log(`\nStatic checks: ${pages.length} pages, ${allFiles.length} files, ${external.size} external links (saved to tests/.external-links.json)`);
-if (W.length) { console.log(`\nWARN (${W.length})`); W.forEach((w) => console.log('  ! ' + w)); }
+if (newW.length) { console.log(`\n${showAll ? 'WARN' : 'NEW WARN'} (${newW.length})${showAll ? '' : ': read each one, fix it or tell Bryce'}`); newW.forEach((w) => console.log('  ! ' + w)); }
+if (hidden) console.log(`\n${hidden} accepted warning(s) not shown (tests/accepted-warnings.json; add --all to see them).`);
+if (gone) console.log(`${gone} accepted warning(s) no longer occur and can come off that list (run with --accept after the new ones are read).`);
 if (F.length) { console.log(`\nFAIL (${F.length})`); F.forEach((f) => console.log('  x ' + f)); }
 console.log(F.length ? `\n${F.length} failure(s).` : '\nAll static checks passed.');
 process.exit(F.length ? 1 : 0);
