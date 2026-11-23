@@ -16,7 +16,8 @@ If they are unavailable, report that rather than relying on a stale snapshot.
 
 Read `brand/TOKENS.md` for design work and `SITE-OPS.md` for verified repository
 details and the edit workflow. Show Bryce a preview and run a clean build before
-publishing website changes. A push or merge to `main` makes the site live.
+publishing website changes. Publishing is a Wrangler upload from `main` (see `AGENTS.md`);
+a push to GitHub is the backup and does not change the site.
 For documentation-only work, review the diff. Stage only the requested files and
 commit with a plain-English message when asked. Give exact commands for the current
 branch; do not push or publish unless requested.

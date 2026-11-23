@@ -69,9 +69,9 @@ or revive Spry or ScamDrill as product names.
 | --- | --- |
 | Repository | `~/Documents/sprysafe-site` is the Git root. `origin` is `https://github.com/sawtoothtechnologies/sprysafe-site.git`. |
 | Framework | Static Astro site. `package.json` defines `dev`, `build`, `preview`, and the `test` scripts described in `TESTING.md`. Install dependencies with `npm ci` after a fresh checkout or lockfile change. |
-| Production deployment | A push to `main`, including a merged pull request, publishes through Cloudflare Pages to getscamprep.com. Treat it as a release, not a backup operation. |
+| Production deployment | Since November 2026, a Wrangler direct upload from Bryce's Mac publishes to getscamprep.com: `npx wrangler pages deploy dist --project-name=sprysafe-site --branch=main` after a clean build on `main`. GitHub stopped triggering Cloudflare builds in early November 2026 (the account was flagged), so a push to `main` does not publish. GitHub stays the off-site backup of the source: push after every publish. |
 | Build settings | Build from the repository root with `npm run build`; output is `dist/`. Match these when checking Cloudflare settings. The dashboard configuration was not independently verified in this review. |
-| Branch previews | The existing repo workflow uses Cloudflare branch deployments. Get the actual preview URL from the commit/PR checks or Cloudflare Deployments. Do not assume a branch preview is private or access-controlled. |
+| Branch previews | Upload a build with a branch name other than `main` (`npx wrangler pages deploy dist --project-name=sprysafe-site --branch=<branch-name>`); Wrangler prints the preview address. Pushed branches no longer build previews. Do not assume a preview is private or access-controlled. |
 | URLs and sitemap | `astro.config.mjs` sets `https://getscamprep.com`, `trailingSlash: 'never'`, and flat HTML output. `src/lib/public-url.js` normalizes canonical URLs. Sitemap generation excludes `/thanks`; that page also sets `noindex`. `public/robots.txt` points to `/sitemap-index.xml`. |
 | Stay in touch form | `src/pages/stay-in-touch.astro` (was `early-access.astro` until October 28, 2026) sets `FORM_ACTION` to `https://formspree.io/f/moeajjvb`. It submits through fetch, redirects success to `/thanks`, and has a normal POST fallback. Hidden fields record the plan, the page the visitor came from (`previous_page`), and where the visit came from: `landing_page`, `referrer` (site and path only) and the UTM tags for the first arrival in the tab, plus a `latest_` set if the visitor came back through another link. `src/lib/attribution.js` has the rules; `Base.astro` records each arrival. Unknown and empty fields are dropped. `npm run test:real-signup` checks this end to end (see `TESTING.md`). The code documents reCAPTCHA as off for this integration. Inbox delivery and Formspree settings still need an account or end-to-end check before claiming they work. |
 | Payments | The six live Stripe Payment Links are in `src/data/checkout.js` (since October 28, 2026). An empty slot would fall back to `/stay-in-touch?plan=...`, and the browser tests fail if a plan button does not point at its Stripe link. |
@@ -100,12 +100,13 @@ DNS zone as part of a branding update.
    Documentation-only work can be reviewed through its diff.
 4. Run the clean build below. Resolve failures, and rebuild if source changes after
    the check. Report what passed and anything that could not be verified.
-5. Commit only the intended files with a plain-English message. Give the exact push
-   command for the actual branch. Uploading a non-`main` branch can create a hosted
-   preview; do not present it as publishing production.
+5. Commit only the intended files with a plain-English message. A Wrangler upload with
+   a branch name other than `main` creates a hosted preview; do not present it as
+   publishing production.
 6. After preview review and successful build checks, publish only when Bryce has asked
-   to publish. Merging a reviewed PR into `main` or pushing to `main` makes the site live.
-   Verify the production deployment result and affected pages before calling it done.
+   to publish: merge into `main` locally, clean build, Wrangler upload to `main`, then
+   push to GitHub as the backup (commands below). Pushing alone does not publish.
+   Verify the live pages before calling it done.
 
 Run these commands from `~/Documents/sprysafe-site`. Commands are separate so it is
 clear which steps only preview or build, and which can publish.
@@ -134,7 +135,20 @@ Serve the completed build locally and share the printed address with Bryce:
 npm run preview
 ```
 
-These local commands do not publish. Build output and dependencies (`dist/`, `.astro/`,
+Publish (from `main`, with the change committed). This is the only step that changes
+getscamprep.com; Wrangler prints `Deployment complete!` and a `pages.dev` address:
+
+```sh
+npx wrangler pages deploy dist --project-name=sprysafe-site --branch=main
+```
+
+Back up the source to GitHub afterward (this does not publish):
+
+```sh
+git push origin main
+```
+
+The other local commands do not publish. Build output and dependencies (`dist/`, `.astro/`,
 `node_modules/`) are ignored and should not be committed. Testing gates and commands are in `TESTING.md`; the suite
 lives in `tests/` with its own dependencies.
 

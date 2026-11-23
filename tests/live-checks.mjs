@@ -177,7 +177,14 @@ for (const u of externals) {
       else if ([403, 429, 999].includes(r.status)) warn(`${u}: ${r.status} (likely blocks automated checks; open it by hand)`);
       else fail(`outbound link ${u}: HTTP ${r.status}`);
     } else pass(`outbound link ${u}: ${r.status}`);
-  } catch (e) { fail(`outbound link ${u}: ${e.cause?.code || e.message}`); }
+  } catch (e) {
+    const code = e.cause?.code || e.message;
+    // Some sites (oig.hhs.gov, November 2026) send an incomplete certificate chain.
+    // Browsers fill in the missing certificate and open the page fine; Node does not.
+    // That is the other site's setup, not a broken link, so it is a warning.
+    if (/UNABLE_TO_VERIFY_LEAF_SIGNATURE|UNABLE_TO_GET_ISSUER_CERT/.test(code)) warn(`${u}: ${code} (the site's certificate chain is incomplete; browsers open it fine, check by hand)`);
+    else fail(`outbound link ${u}: ${code}`);
+  }
 }
 
 // 8. Email for hello@getscamprep.com (DNS over HTTPS).

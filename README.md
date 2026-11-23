@@ -30,6 +30,10 @@ Built with [Astro](https://astro.build) — a static site, no database, no serve
 
 ## How to update the live site
 
+> **Out of date since November 2026.** GitHub no longer triggers Cloudflare builds, so
+> pushing or merging to `main` does not change the site. Publish with a Wrangler upload;
+> the current steps are in `SITE-OPS.md` ("Edit, preview, build, then publish").
+
 Never edit `main` directly. Make each change on a branch, check its preview, then merge.
 
 1. **Branch and edit.** Ask Claude Code to make the change on a new branch and open a pull

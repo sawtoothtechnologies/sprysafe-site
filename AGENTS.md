@@ -94,10 +94,19 @@ rollout. Keep those business originals in their own folder.
   accepted it in the known-issues list in `TESTING.md`.
 - Fix failures and repeat the build if source changes afterward. Report what was
   checked, the preview location, and any limits on verification.
-- **A push to `main` publishes to getscamprep.com through Cloudflare Pages.** A merge
-  into remote `main` also publishes. Complete preview review and build checks first,
-  and publish only when Bryce has asked to publish. A request to edit or commit alone
-  is not a request to make the site live.
-- When asked to commit, use a plain-English message. End with the exact commands for
-  the actual branch and requested next step, one command per code block with a short
-  explanation. Distinguish uploading a branch for preview from publishing to `main`.
+- **Publishing is a Wrangler upload from Bryce's Mac, not a push (since November 2026).**
+  GitHub no longer triggers Cloudflare builds, so a push to `main` does not change the
+  site. To publish: commit the change on `main`, run a clean build, then
+  `npx wrangler pages deploy dist --project-name=sprysafe-site --branch=main`, then push
+  to GitHub as the off-site backup. Wrangler uploads whatever `dist/` holds, and `dist/`
+  is built from the folder as it is, uncommitted edits included, so build only on `main`
+  with the change committed and no stray page edits. Complete preview review and build
+  checks first, and publish only when Bryce has asked to publish. A request to edit or
+  commit alone is not a request to make the site live.
+- A hosted preview is the same upload with another branch name:
+  `npx wrangler pages deploy dist --project-name=sprysafe-site --branch=<branch-name>`
+  prints a `pages.dev` address. Do not assume it is private.
+- When asked to commit or publish, use a plain-English message. End with the exact
+  commands for the actual branch and requested next step, together in one code block,
+  with a plain-words explanation right before it of what each command does, in order,
+  and what Bryce should see if it worked. Distinguish a preview upload from publishing.
