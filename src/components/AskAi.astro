@@ -1,7 +1,7 @@
 ---
 // "Ask ChatGPT about ScamPrep": opens ChatGPT in a new tab with a neutral,
 // visible question about the site (src/data/ask-ai.js).
-// variant="card": a quiet lead-in line and a ghost button (the FAQ page).
+// variant="card": a quiet lead-in line and a light amber button (the FAQ page).
 // variant="line": a question and a text link on two lines (the pricing page).
 import { askAiHref } from '../data/ask-ai.js';
 const { variant = 'card' } = Astro.props;
@@ -11,7 +11,7 @@ const icon = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke
 {variant === 'card' ? (
   <div class="ask-ai ask-ai--card">
     <p class="ask-ai__lead">Don’t take our word for it</p>
-    <a class="btn btn--ghost ask-ai__btn" href={askAiHref} target="_blank" rel="noopener" data-ask-ai="faq">
+    <a class="btn ask-ai__btn" href={askAiHref} target="_blank" rel="noopener" data-ask-ai="faq">
       Ask ChatGPT about <span class="ask-ai__keep">ScamPrep <Fragment set:html={icon} /></span><span class="sr-only"> (opens in a new tab)</span>
     </a>
   </div>
@@ -25,7 +25,16 @@ const icon = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke
 <style>
   .ask-ai--card { margin-top: 56px; text-align: center; }
   .ask-ai__lead { font-size: 1.0625rem; color: var(--ink-soft); margin: 0 0 14px; }
-  .ask-ai__btn { display: inline-block; max-width: 100%; }
+  /* Light amber fill (the brand's lit state), so it reads as an action and not
+     as one more white FAQ card, without competing with the amber CTA band below. */
+  .ask-ai__btn {
+    display: inline-block;
+    max-width: 100%;
+    background: var(--glow);
+    border-color: var(--amber-tint);
+    color: var(--ink);
+  }
+  .ask-ai__btn:hover { background: var(--amber-tint); border-color: var(--amber); color: var(--ink); }
   .ask-ai__keep { white-space: nowrap; }
   .ask-ai__keep :global(svg) { vertical-align: -2px; margin-left: 4px; }
   .ask-ai--line { margin: 32px 0 0; text-align: center; color: var(--ink-soft); line-height: 1.6; }
