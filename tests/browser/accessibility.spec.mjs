@@ -12,6 +12,9 @@ const axe = (page) => new AxeBuilder({ page })
 const summarize = (violations) => violations.map((v) =>
   `${v.impact} ${v.id}: ${v.help} -> ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}${v.nodes.length > 3 ? ` (+${v.nodes.length - 3} more)` : ''}`);
 
+// Pages whose header is the logo only (see noHeaderNav in src/layouts/Base.astro).
+const NO_MENU_PAGES = new Set(['/practice/redelivery']);
+
 for (const path of PAGES) {
   test.describe(`a11y ${path}`, () => {
     test('axe: no violations', async ({ page, browserName }) => {
@@ -76,7 +79,10 @@ for (const path of PAGES) {
         return [...new Set(out)];
       }, MIN_TARGET_PX);
       warnIf(tooSmall, `tap targets under ${MIN_TARGET_PX}px`);
-      await expect(toggle).toBeVisible();
+      // One-job pages with a logo-only header (noHeaderNav in Base.astro) have no
+      // menu button by design, so there the check is that none appears.
+      if (NO_MENU_PAGES.has(path)) await expect(toggle).toHaveCount(0);
+      else await expect(toggle).toBeVisible();
     });
   });
 }
