@@ -19,20 +19,6 @@ import DefensesGraphic from '../components/DefensesGraphic.astro';
     </div>
   </section>
 
-  <!-- Why practice at all when phones and inboxes already filter scams: the
-       defenses graphic. Full wrap width, so it sits outside .prose. -->
-  <section class="section--tight section">
-    <div class="wrap">
-      <div class="prose">
-        <h2>Filters stop some scams, and ScamPrep defends against the rest</h2>
-        <p>
-          ScamPrep builds the last layer of protection with simulated scams plus short briefings.
-        </p>
-      </div>
-      <DefensesGraphic />
-    </div>
-  </section>
-
   <!-- The argument as an evidence chain: numbered amber nodes joined by a
        vertical trace line. Steps rise in on scroll (markup ships the final
        state; no-JS and reduced-motion visitors see everything, unanimated). -->
@@ -77,6 +63,22 @@ import DefensesGraphic from '../components/DefensesGraphic.astro';
     </div>
   </section>
 
+  <!-- Why practice at all when phones and inboxes already filter scams: the
+       defenses graphic, on a full-width white band that sets it apart from the
+       paper evidence chain above and the sand section below. Full wrap width, so
+       it sits outside .prose. -->
+  <section class="section--tight section defenses-section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Filters stop some scams, and ScamPrep defends against the rest</h2>
+        <p>
+          ScamPrep builds the last layer of protection with simulated scams plus short briefings.
+        </p>
+      </div>
+      <DefensesGraphic />
+    </div>
+  </section>
+
   <section class="section section--paper">
     <div class="wrap prose">
       <h2>Ground-up design based on the research</h2>
@@ -116,6 +118,9 @@ import DefensesGraphic from '../components/DefensesGraphic.astro';
 </Base>
 
 <style>
+  .defenses-section { background: var(--white); padding: 72px 0; }
+  .defenses-section .prose > h2:first-child { margin-top: 0; }
+  @media (max-width: 700px) { .defenses-section { padding: 56px 0; } }
   /* ---------- Evidence chain ---------- */
   .case {
     list-style: none;

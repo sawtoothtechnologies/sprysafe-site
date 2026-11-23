@@ -146,8 +146,13 @@ No uppercase micro-labels anywhere (section labels, table headers, footer headin
   that day, not yet published). No other element loops.
   - the defenses graphic on `/why-it-works` (`src/components/DefensesGraphic.astro`)
     repeats while it is on screen and holds still under reduced motion. It has no
-    Pause button or caption (Bryce, November 21). Phones get a pared-down drawing:
-    channel icons, unnamed filter bars, fewer dots.
+    Pause button or caption (Bryce, November 21). Phones get a pared-down drawing that
+    runs top to bottom: channel icons, unnamed filter bars, fewer dots. The ScamPrep
+    name sits at the top of the box (on the amber border on desktop) with
+    "Simulations and briefings" directly under it (November 23). Also November 23:
+    it sits below the evidence chain on a full-width white band (the one white
+    section band on the site, an approved exception to paper and sand), the box is
+    white inside, and Scammers is a plain ink icon with its label, no box.
   - the loss clock in the scams-targeting-older-adults guide
     (`src/components/LossClock.astro`) counts up once a second while it is on screen.
     Under reduced motion it shows a still per-minute figure. From 720px wide it

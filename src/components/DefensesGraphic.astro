@@ -2,8 +2,8 @@
 // The defenses graphic: scammers send scams down four channels, filters stop some,
 // and the rest reach the ScamPrep border around the recipient.
 //
-// Two drawings of the same picture: "wide" for desktop and "compact" for phones,
-// which keeps the shapes and drops most of the words.
+// Two drawings of the same picture: "wide" runs left to right for desktop, and
+// "compact" runs top to bottom for phones and drops most of the words.
 // Sizes are in design pixels and scale with the box through --u, so nothing here
 // needs JavaScript to fit. The first frame is drawn at build time; the script at the
 // bottom moves the dots only when motion is allowed and the graphic is on screen.
@@ -61,12 +61,15 @@ const icons = {
           ))}
 
           {L.filters.map((filters, lane) =>
-            filters.map((f) => (
-              <>
-                <span class="dg__bar" style={`left:${x(f.x)};top:${y(L.lanes[lane])}`}></span>
-                <span class="dg__filter" style={`left:${x(f.x)};top:${y(L.lanes[lane])}`}>{f.label}</span>
-              </>
-            ))
+            filters.map((f) => {
+              const [bx, by] = L.point(lane, f.pos);
+              return (
+                <>
+                  <span class="dg__bar" style={`left:${x(bx)};top:${y(by)}`}></span>
+                  <span class="dg__filter" style={`left:${x(bx)};top:${y(by)}`}>{f.label}</span>
+                </>
+              );
+            })
           )}
 
           <span class="dg__filters-caption">Filters</span>
@@ -78,24 +81,28 @@ const icons = {
             <span>Scammers</span>
           </div>
 
-          {CHANNELS.map((c, lane) => (
-            <div class="dg__channel" style={`top:${y(L.lanes[lane])}`}>
-              <span class="dg__channel-icon"><svg viewBox="0 0 24 24" set:html={icons[c.key]} /></span>
-              <span class="dg__channel-label">{c.label}</span>
-            </div>
-          ))}
+          {CHANNELS.map((c, lane) => {
+            const [cx, cy] = L.point(lane, L.fan[1]);
+            return (
+              <div class="dg__channel" style={`left:${x(cx)};top:${y(cy)}`}>
+                <span class="dg__channel-icon"><svg viewBox="0 0 24 24" set:html={icons[c.key]} /></span>
+                <span class="dg__channel-label">{c.label}</span>
+              </div>
+            );
+          })}
 
+          <!-- The ScamPrep box: its name sits at the top (on the amber border in the
+               wide drawing) with "Simulations and briefings" directly under it, so
+               both read as labels for the box around the recipient. -->
           <div class="dg__box">
-            <div class="dg__box-head">
-              <span class="dg__brand">
-                <svg class="dg__logo" viewBox="10 10 76 76">
-                  <path d="M 57.02 19.39 A 30 30 0 1 0 76.61 38.98" stroke="#121110" stroke-width="8.5" stroke-linecap="round" fill="none" />
-                  <circle cx="48" cy="48" r="11" fill="#f0a11c" />
-                </svg>
-                <span class="dg__brand-name">ScamPrep</span>
-              </span>
-              <span class="dg__brand-sub">Simulations and briefings</span>
-            </div>
+            <span class="dg__legend">
+              <svg class="dg__logo" viewBox="10 10 76 76">
+                <path d="M 57.02 19.39 A 30 30 0 1 0 76.61 38.98" stroke="#121110" stroke-width="8.5" stroke-linecap="round" fill="none" />
+                <circle cx="48" cy="48" r="11" fill="#f0a11c" />
+              </svg>
+              <span class="dg__brand-name">ScamPrep</span>
+            </span>
+            <span class="dg__band">Simulations and briefings</span>
             <div class="dg__recipient">
               <span class="dg__recipient-icon">
                 <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
@@ -105,7 +112,7 @@ const icons = {
           </div>
 
           {first.amber.map((a) => (
-            <span class="dg__badge" data-dg-badge style={`left:${x(L.hitX)};top:${y(a.hy)};opacity:${a.badge.toFixed(2)}`}>
+            <span class="dg__badge" data-dg-badge style={`left:${x(a.hx)};top:${y(a.hy)};opacity:${a.badge.toFixed(2)}`}>
               <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
             </span>
           ))}
@@ -141,7 +148,8 @@ const icons = {
 
   .dg__lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line-strong); stroke-width: 2; overflow: visible; }
 
-  .dg__dot, .dg__mark, .dg__badge, .dg__bar { position: absolute; transform: translate(-50%, -50%); }
+  .dg__dot, .dg__mark, .dg__badge { position: absolute; transform: translate(-50%, -50%); }
+  .dg__bar { position: absolute; }
   .dg__dot { border-radius: 50%; }
   .dg__dot--gray { width: calc(var(--u) * var(--gray)); height: calc(var(--u) * var(--gray)); background: #77736b; }
   .dg__dot--amber {
@@ -161,25 +169,25 @@ const icons = {
   }
   .dg__badge :global(svg) { width: 50%; height: 50%; fill: none; stroke: var(--paper-bg); stroke-width: 4.5; stroke-linecap: round; }
 
-  /* Filters: a short bar across the lane, its name centered above it. */
-  .dg__bar { background: #3a3835; border-radius: calc(var(--u) * 4); transform: translate(0, -50%); }
-  .dg__filter { position: absolute; transform: translate(-50%, -100%); text-align: center; font-weight: 600; }
+  /* Filters: a short bar across the lane. The wide drawing names each one. */
+  .dg__bar { background: #3a3835; }
+  .dg__filter { position: absolute; transform: translate(-50%, -100%); text-align: center; font-weight: 600; white-space: nowrap; }
+  .dg__filters-caption { display: none; position: absolute; font-weight: 700; color: var(--gray-500); }
 
   .dg__source {
     position: absolute;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--ink);
-    color: var(--paper-bg);
+    color: var(--ink);
     font-weight: 800;
   }
-  .dg__source-icon { display: grid; place-items: center; border-radius: 50%; background: #2e2c29; flex: none; }
-  .dg__source-icon :global(svg) { width: 54%; height: 54%; fill: none; stroke: var(--paper-bg); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  /* Scammers: a plain ink icon with its label, no box (Bryce, November 23). */
+  .dg__source-icon { display: grid; place-items: center; flex: none; }
+  .dg__source-icon :global(svg) { width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
   .dg__channel {
     position: absolute;
-    transform: translate(0, -50%);
     display: flex;
     align-items: center;
     background: var(--white);
@@ -190,30 +198,38 @@ const icons = {
   .dg__channel-icon { display: grid; place-items: center; border-radius: 50%; background: var(--glow); flex: none; }
   .dg__channel-icon :global(svg) { width: 54%; height: 54%; fill: none; stroke: var(--amber-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* The ScamPrep border around the recipient. */
+  /* The ScamPrep box around the recipient: the name at the top, "Simulations and
+     briefings" under it, then the recipient. */
   .dg__box {
     position: absolute;
     display: flex;
     flex-direction: column;
-    background: var(--paper-bg);
+    align-items: center;
+    background: var(--white);
     border-style: solid;
     border-color: var(--amber);
   }
-  .dg__box-head { display: flex; flex-direction: column; align-items: center; text-align: center; border-bottom: 1px solid var(--line-strong); }
-  .dg__brand { display: flex; align-items: center; }
+  .dg__legend {
+    position: absolute;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    white-space: nowrap;
+  }
   .dg__brand-name { font-weight: 800; letter-spacing: -0.02em; }
-  .dg__brand-sub { font-weight: 700; color: var(--amber-text); }
-  .dg__recipient { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; }
-  .dg__recipient-icon { display: grid; place-items: center; border-radius: 50%; background: var(--glow); }
+  .dg__band { text-align: center; font-weight: 700; color: var(--amber-text); white-space: nowrap; }
+  .dg__recipient { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .dg__recipient-icon { display: grid; place-items: center; border-radius: 50%; background: var(--glow); flex: none; }
   .dg__recipient-icon :global(svg) { width: 50%; height: 50%; fill: none; stroke: var(--amber-text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
   .dg__message { position: absolute; margin: 0; white-space: nowrap; font-weight: 500; color: var(--ink); }
   .dg__message b { font-weight: 800; }
 
-  /* ---- Wide drawing, design size 1176 x 366 ---- */
+  /* ---- Wide drawing (desktop), design size 1176 x 366, left to right ---- */
   .dg__stage--wide { font-size: calc(var(--u) * 14); }
-  .dg__stage--wide .dg__bar { width: calc(var(--u) * 8); height: calc(var(--u) * 48); }
-  .dg__stage--wide .dg__filter { margin-left: calc(var(--u) * 4); margin-top: calc(var(--u) * -30); white-space: nowrap; }
+  .dg__stage--wide .dg__bar { width: calc(var(--u) * 8); height: calc(var(--u) * 48); border-radius: calc(var(--u) * 4); transform: translate(0, -50%); }
+  .dg__stage--wide .dg__filter { margin-left: calc(var(--u) * 4); margin-top: calc(var(--u) * -30); }
   .dg__stage--wide .dg__source {
     left: 0;
     top: calc(84 / 366 * 100%);
@@ -226,7 +242,7 @@ const icons = {
   }
   .dg__stage--wide .dg__source-icon { width: calc(var(--u) * 64); height: calc(var(--u) * 64); }
   .dg__stage--wide .dg__channel {
-    left: calc(236 / 1176 * 100%);
+    transform: translate(0, -50%);
     width: calc(var(--u) * 152);
     height: calc(var(--u) * 40);
     gap: calc(var(--u) * 8);
@@ -243,13 +259,12 @@ const icons = {
     border-width: calc(var(--u) * 8);
     border-radius: calc(var(--u) * 18);
   }
-  .dg__stage--wide .dg__box-head { gap: calc(var(--u) * 4); padding: calc(var(--u) * 14) calc(var(--u) * 6) calc(var(--u) * 12); }
-  .dg__stage--wide .dg__brand { gap: calc(var(--u) * 8); }
-  .dg__stage--wide .dg__logo { width: calc(var(--u) * 26); height: calc(var(--u) * 26); }
+  .dg__stage--wide .dg__legend { top: calc(var(--u) * -4); transform: translate(-50%, -50%); gap: calc(var(--u) * 7); padding: 0 calc(var(--u) * 10); }
+  .dg__stage--wide .dg__logo { width: calc(var(--u) * 24); height: calc(var(--u) * 24); }
   .dg__stage--wide .dg__brand-name { font-size: calc(var(--u) * 19); }
-  .dg__stage--wide .dg__brand-sub { font-size: calc(var(--u) * 12.5); }
-  .dg__stage--wide .dg__recipient { gap: calc(var(--u) * 10); font-size: calc(var(--u) * 17); }
-  .dg__stage--wide .dg__recipient-icon { width: calc(var(--u) * 96); height: calc(var(--u) * 96); }
+  .dg__stage--wide .dg__band { margin-top: calc(var(--u) * 15); font-size: calc(var(--u) * 12.5); }
+  .dg__stage--wide .dg__recipient { flex-direction: column; gap: calc(var(--u) * 10); padding-bottom: calc(var(--u) * 14); font-size: calc(var(--u) * 17); }
+  .dg__stage--wide .dg__recipient-icon { width: calc(var(--u) * 104); height: calc(var(--u) * 104); }
   .dg__stage--wide .dg__message {
     left: calc(1052 / 1176 * 100%);
     top: calc(338 / 366 * 100%);
@@ -257,59 +272,60 @@ const icons = {
     font-size: calc(var(--u) * 14);
   }
 
-  /* ---- Compact drawing (phones), design size 336 x 252 ----
-     Icons instead of channel names, unnamed bars under one "Filters" caption. */
-  .dg__filters-caption { display: none; }
+  /* ---- Compact drawing (phones), design size 336 x 458, top to bottom ----
+     Scammers at the top, the ScamPrep box across the bottom. Icons instead of
+     channel names, unnamed bars under one "Filters" caption. */
   .dg__stage--compact { font-size: calc(var(--u) * 12); }
   .dg__stage--compact .dg__lines { stroke-width: 1.5; }
   .dg__stage--compact .dg__filter,
-  .dg__stage--compact .dg__channel-label,
-  .dg__stage--compact .dg__brand-sub { display: none; }
+  .dg__stage--compact .dg__channel-label { display: none; }
   .dg__stage--compact .dg__filters-caption {
     display: block;
-    position: absolute;
-    left: calc(194 / 336 * 100%);
-    top: 0;
+    left: 50%;
+    top: calc(140 / 458 * 100%);
     transform: translateX(-50%);
     font-size: calc(var(--u) * 12);
-    font-weight: 700;
-    color: var(--gray-500);
   }
-  .dg__stage--compact .dg__bar { width: calc(var(--u) * 5); height: calc(var(--u) * 28); border-radius: calc(var(--u) * 2.5); }
+  .dg__stage--compact .dg__bar { width: calc(var(--u) * 30); height: calc(var(--u) * 5); border-radius: calc(var(--u) * 2.5); transform: translate(-50%, 0); }
   .dg__stage--compact .dg__source {
-    left: 0;
-    top: calc(64 / 252 * 100%);
-    width: calc(var(--u) * 76);
-    height: calc(var(--u) * 116);
-    flex-direction: column;
+    left: calc(108 / 336 * 100%);
+    top: 0;
+    width: calc(var(--u) * 120);
+    height: calc(var(--u) * 52);
     gap: calc(var(--u) * 8);
     border-radius: calc(var(--u) * 12);
-    font-size: calc(var(--u) * 12);
+    font-size: calc(var(--u) * 13.5);
   }
-  .dg__stage--compact .dg__source-icon { width: calc(var(--u) * 38); height: calc(var(--u) * 38); }
+  .dg__stage--compact .dg__source-icon { width: calc(var(--u) * 32); height: calc(var(--u) * 32); }
   .dg__stage--compact .dg__channel {
-    left: calc(112 / 336 * 100%);
-    width: calc(var(--u) * 30);
-    height: calc(var(--u) * 30);
+    transform: translate(-50%, 0);
+    width: calc(var(--u) * 32);
+    height: calc(var(--u) * 32);
     justify-content: center;
     border-radius: 50%;
   }
-  .dg__stage--compact .dg__channel-icon { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+  .dg__stage--compact .dg__channel-icon { width: calc(var(--u) * 24); height: calc(var(--u) * 24); }
   .dg__stage--compact .dg__box {
-    left: calc(252 / 336 * 100%);
-    top: calc(14 / 252 * 100%);
-    width: calc(var(--u) * 84);
-    height: calc(var(--u) * 216);
+    left: calc(12 / 336 * 100%);
+    top: calc(300 / 458 * 100%);
+    width: calc(var(--u) * 312);
+    height: calc(var(--u) * 122);
     border-width: calc(var(--u) * 6);
     border-radius: calc(var(--u) * 14);
   }
-  .dg__stage--compact .dg__box-head { padding: calc(var(--u) * 10) calc(var(--u) * 1) calc(var(--u) * 9); }
-  .dg__stage--compact .dg__brand { flex-direction: column; gap: calc(var(--u) * 4); }
-  .dg__stage--compact .dg__logo { width: calc(var(--u) * 24); height: calc(var(--u) * 24); }
-  .dg__stage--compact .dg__brand-name { font-size: calc(var(--u) * 13); }
-  .dg__stage--compact .dg__recipient { gap: calc(var(--u) * 7); font-size: calc(var(--u) * 12.5); }
-  .dg__stage--compact .dg__recipient-icon { width: calc(var(--u) * 46); height: calc(var(--u) * 46); }
-  .dg__stage--compact .dg__message { right: 0; top: calc(234 / 252 * 100%); font-size: calc(var(--u) * 12.5); }
+  .dg__stage--compact .dg__band { margin-top: calc(var(--u) * 2); font-size: calc(var(--u) * 11.5); }
+  /* On phones the dots land along the top border, so the name sits just inside it. */
+  .dg__stage--compact .dg__legend { position: static; margin-top: calc(var(--u) * 9); gap: calc(var(--u) * 6); background: none; }
+  .dg__stage--compact .dg__logo { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+  .dg__stage--compact .dg__brand-name { font-size: calc(var(--u) * 15); }
+  .dg__stage--compact .dg__recipient { gap: calc(var(--u) * 10); font-size: calc(var(--u) * 14); padding-bottom: calc(var(--u) * 4); }
+  .dg__stage--compact .dg__recipient-icon { width: calc(var(--u) * 40); height: calc(var(--u) * 40); }
+  .dg__stage--compact .dg__message {
+    left: 50%;
+    top: calc(436 / 458 * 100%);
+    transform: translateX(-50%);
+    font-size: calc(var(--u) * 12.5);
+  }
 </style>
 
 <script>

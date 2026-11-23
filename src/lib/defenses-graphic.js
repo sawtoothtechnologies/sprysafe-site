@@ -1,8 +1,9 @@
 // The moving parts of the defenses graphic (src/components/DefensesGraphic.astro).
-// One model, two drawings: "wide" for desktop and "compact", a pared-down version
-// of the same picture, for phones. The component draws the first frame from
-// this file when the page is built, so visitors without JavaScript or with reduced
-// motion see a finished picture. The browser script then moves the same dots.
+// One model, two drawings: "wide" runs left to right for desktop, and "compact"
+// runs top to bottom for phones with most of the words taken out. The component
+// draws the first frame from this file when the page is built, so visitors without
+// JavaScript or with reduced motion see a finished picture. The browser script then
+// moves the same dots.
 //
 // Everything here is illustrative. The dots show the idea, not measured rates.
 
@@ -10,6 +11,7 @@
 export const BEAT = 2.3;
 // Seconds for the whole pattern to repeat (eight scams, two per channel).
 export const LOOP = BEAT * 8;
+
 // Shown under the ScamPrep box, in channel order (calls, texts, email, social), twice.
 export const SCAMS = [
   'bank fraud desk scam',
@@ -32,32 +34,38 @@ export const CHANNELS = [
 const ease = (u) => u * u * (3 - 2 * u);
 
 // Both drawings share one shape: lanes fan out from the Scammers card, run straight
-// through the filters, and end at the left edge of the ScamPrep box.
+// through the filters, and end at the edge of the ScamPrep box. "along" is distance
+// in the direction of travel (x when horizontal, y when vertical); "across" is the
+// other direction, where the four lanes sit side by side.
 function fan(cfg) {
   const L = { ...cfg };
-  L.hitX = L.end - L.dot.amber / 2;
-  L.at = (lane, d) => {
-    const Y = L.lanes[lane];
-    const x = L.start + d;
+  const place = (along, across) => (L.vertical ? [across, along] : [along, across]);
+  L.hit = L.end - L.dot.amber / 2;
+  // A point on a lane, given how far along the drawing it is.
+  L.point = (lane, along) => {
+    const lanePos = L.lanes[lane];
     const [a, b] = L.fan;
-    if (x <= a) return [x, L.center];
-    if (x < b) return [x, L.center + (Y - L.center) * ease((x - a) / (b - a))];
-    return [x, Y];
+    if (along <= a) return place(along, L.center);
+    if (along < b) return place(along, L.center + (lanePos - L.center) * ease((along - a) / (b - a)));
+    return place(along, lanePos);
   };
-  L.hitDistance = () => L.hitX - L.start;
-  L.stopDistance = (lane, filter) => filter.x - L.dot.gray / 2 - 2 - L.start;
+  L.at = (lane, d) => L.point(lane, L.start + d);
+  L.hitDistance = () => L.hit - L.start;
+  L.stopDistance = (lane, filter) => filter.pos - L.dot.gray / 2 - 2 - L.start;
   L.linePath = (lane) => {
-    const Y = L.lanes[lane];
+    const lanePos = L.lanes[lane];
     const [a, b] = L.fan;
     const third = (b - a) / 3;
-    return `M ${a} ${L.center} C ${a + third} ${L.center} ${b - third} ${Y} ${b} ${Y} L ${L.end} ${Y}`;
+    const p = (along, across) => place(along, across).join(' ');
+    return `M ${p(a, L.center)} C ${p(a + third, L.center)} ${p(b - third, lanePos)} ${p(b, lanePos)} L ${p(L.end, lanePos)}`;
   };
   return L;
 }
 
-// ---- Wide drawing (desktop): design size 1176 x 366 ----
+// ---- Wide drawing (desktop): design size 1176 x 366, left to right ----
 const wide = fan({
   key: 'wide',
+  vertical: false,
   W: 1176,
   H: 366,
   speed: 60,
@@ -68,35 +76,37 @@ const wide = fan({
   start: 112, // dots begin behind the Scammers card
   fan: [128, 236],
   end: 952, // left edge of the ScamPrep box
-  // Filters on each lane, by the x of the bar's left edge.
+  // Filters on each lane, by how far along the lane the bar starts.
   filters: [
-    [{ x: 556, label: 'Carrier blocking' }, { x: 816, label: 'Call screening' }],
-    [{ x: 696, label: 'Spam text filters' }],
-    [{ x: 476, label: 'Spam filter' }, { x: 736, label: 'Link warnings' }],
-    [{ x: 616, label: 'Platform moderation' }],
+    [{ pos: 556, label: 'Carrier blocking' }, { pos: 816, label: 'Call screening' }],
+    [{ pos: 696, label: 'Spam text filters' }],
+    [{ pos: 476, label: 'Spam filter' }, { pos: 736, label: 'Link warnings' }],
+    [{ pos: 616, label: 'Platform moderation' }],
   ],
 });
 
-// ---- Compact drawing (phones): design size 336 x 252 ----
-// The same picture with the words taken out: channel icons only, unnamed filter
-// bars under one "Filters" caption, fewer dots, and a slower pace.
+// ---- Compact drawing (phones): design size 336 x 458, top to bottom ----
+// Scammers at the top, four channels running down, the ScamPrep box across the
+// bottom. Channel icons only, unnamed filter bars under one "Filters" caption,
+// fewer dots, and a slower pace.
 const compact = fan({
   key: 'compact',
+  vertical: true,
   W: 336,
-  H: 252,
-  speed: 30,
+  H: 458,
+  speed: 34,
   grayPerLane: 3,
   dot: { gray: 7, amber: 10, mark: 9, badge: 18 },
-  center: 122,
-  lanes: [38, 94, 150, 206],
-  start: 60,
-  fan: [76, 112],
-  end: 252,
+  center: 168,
+  lanes: [54, 130, 206, 282],
+  start: 36,
+  fan: [52, 96],
+  end: 300, // top edge of the ScamPrep box
   filters: [
-    [{ x: 172, label: 'Carrier blocking' }, { x: 222, label: 'Call screening' }],
-    [{ x: 200, label: 'Spam text filters' }],
-    [{ x: 160, label: 'Spam filter' }, { x: 212, label: 'Link warnings' }],
-    [{ x: 188, label: 'Platform moderation' }],
+    [{ pos: 184, label: 'Carrier blocking' }, { pos: 252, label: 'Call screening' }],
+    [{ pos: 218, label: 'Spam text filters' }],
+    [{ pos: 170, label: 'Spam filter' }, { pos: 240, label: 'Link warnings' }],
+    [{ pos: 200, label: 'Platform moderation' }],
   ],
 });
 
@@ -104,7 +114,7 @@ export const LAYOUTS = { wide, compact };
 
 // The first picture for a drawing: a moment with one scam just blocked and its
 // message fully showing.
-export const firstFrame = (layout) => LOOP + layout.hitDistance(0) / layout.speed + BEAT * 2 + 0.72;
+export const firstFrame = (layout) => LOOP + layout.hitDistance() / layout.speed + BEAT * 2 + 0.72;
 
 const wrap = (v) => ((v % LOOP) + LOOP) % LOOP;
 const fade = (held, inFor, holdUntil, outFor) =>
@@ -112,7 +122,7 @@ const fade = (held, inFor, holdUntil, outFor) =>
 
 // Where everything is at time t (seconds). Positions are in the layout's design pixels.
 export function frame(layout, t) {
-  const longest = Math.max(...layout.lanes.map((_, lane) => layout.hitDistance(lane))) / layout.speed;
+  const travel = layout.hitDistance() / layout.speed;
   const gray = [];
   const amber = [];
 
@@ -137,10 +147,8 @@ export function frame(layout, t) {
 
   for (let j = 0; j < SCAMS.length; j++) {
     const lane = j % layout.lanes.length;
-    const hitAt = layout.hitDistance(lane);
-    // Each dot leaves early enough to land exactly on its beat.
-    const leaves = j * BEAT + longest - hitAt / layout.speed;
-    let d = layout.speed * wrap(t - leaves);
+    const hitAt = layout.hitDistance();
+    let d = layout.speed * wrap(t - j * BEAT);
     let dot = 1;
     let badge = 0;
     if (d > hitAt) {
@@ -150,10 +158,11 @@ export function frame(layout, t) {
       badge = fade(held, 0.15, 1.3, 0.3);
     }
     const [x, y] = layout.at(lane, d);
-    amber.push({ x, y, dot, badge, hy: layout.lanes[lane] });
+    const [hx, hy] = layout.at(lane, hitAt);
+    amber.push({ x, y, dot, badge, hx, hy });
   }
 
-  const since = t - longest;
+  const since = t - travel;
   const beat = Math.floor(since / BEAT);
   const into = since - beat * BEAT;
   return {
