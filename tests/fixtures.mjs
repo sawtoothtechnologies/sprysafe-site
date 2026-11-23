@@ -1,21 +1,16 @@
 // Shared test setup. Every browser test gets:
 // - A network guard: the stay-in-touch form NEVER reaches the real Formspree
 //   inbox (tests mock it), and analytics never fire.
-// - OFFLINE=1 (for machines without internet): Google Fonts are served from the
-//   local @fontsource/manrope copy so layout matches production, and every
-//   other external request is blocked quietly.
+// - OFFLINE=1 (for machines without internet): every external request is blocked
+//   quietly. The font needs no special handling: since November 2026 Manrope is
+//   served from the site itself, so offline layout matches production.
 // - `errors`: console errors and uncaught exceptions collected for the page.
 import { test as base, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-const require = createRequire(import.meta.url);
 const OFFLINE = process.env.OFFLINE === '1';
-
-let fontDir = null;
-try { fontDir = path.join(path.dirname(require.resolve('@fontsource/manrope/package.json')), 'files'); } catch {}
 
 // Guide pages (/guides/<slug>) are read from the build, so new guides are tested
 // without editing this list. Run the build before the browser tests.
@@ -59,16 +54,7 @@ export const test = base.extend({
       route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
     await page.route(/cloudflareinsights\.com/, (route) => route.abort());
     if (OFFLINE) {
-      await page.route(/fonts\.googleapis\.com/, (route) => {
-        if (!fontDir) return route.abort();
-        const css = [400, 500, 600, 700, 800].map((w) => `@font-face{font-family:'Manrope';font-style:normal;font-weight:${w};font-display:swap;src:url(https://fonts.gstatic.com/manrope-${w}.woff2) format('woff2');}`).join('\n');
-        return route.fulfill({ status: 200, contentType: 'text/css', body: css });
-      });
-      await page.route(/fonts\.gstatic\.com\/manrope-(\d+)\.woff2/, (route) => {
-        const w = route.request().url().match(/manrope-(\d+)/)[1];
-        return route.fulfill({ status: 200, contentType: 'font/woff2', body: fs.readFileSync(path.join(fontDir, `manrope-latin-${w}-normal.woff2`)) });
-      });
-      await page.route((url) => !/^(localhost|127\.0\.0\.1|fonts\.googleapis\.com|fonts\.gstatic\.com|formspree\.io)$/.test(url.hostname), (route) => route.abort());
+      await page.route((url) => !/^(localhost|127\.0\.0\.1|formspree\.io)$/.test(url.hostname), (route) => route.abort());
     }
     await use(page);
   },

@@ -269,6 +269,62 @@ else {
     if (/\.html$|.\/$/.test(u.replace(SITE + '/', 'x'))) fail('sitemap', `non-canonical URL form in sitemap: ${u}`);
   }
 }
+// Structured data blocks (JSON-LD) on a page, parsed. Broken JSON is reported in section 2.
+const jsonLd = (pg) => pg.$('script[type="application/ld+json"]').toArray()
+  .map((el) => { try { return JSON.parse(pg.$(el).text()); } catch { return {}; } });
+
+// Sitemap dates: each guide's "last updated" date must be the same date the page
+// prints as "Last reviewed" (its Article dateModified). Search engines stop trusting
+// sitemap dates that disagree with the page. Other pages carry no date on purpose.
+{
+  const sitemapXml = [...(sIndex || '').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => readIf(m[1].replace(SITE + '/', '')) || '').join('');
+  const lastmod = new Map([...sitemapXml.matchAll(/<url><loc>(.*?)<\/loc>(?:<lastmod>(.*?)<\/lastmod>)?/g)]
+    .map((m) => [m[1].replace(SITE, '') || '/', (m[2] || '').slice(0, 10)]));
+  for (const p of GUIDE_PAGES) {
+    const reviewed = jsonLd(byPath.get(p)).find((x) => x['@type'] === 'Article')?.dateModified;
+    if (/release-check-sample/.test(p) || !reviewed) continue;
+    if (lastmod.get(p) !== reviewed) warn('sitemap', `${p}: sitemap says last updated "${lastmod.get(p) || 'no date'}" but the page says last reviewed ${reviewed}`);
+  }
+  for (const [p, d] of lastmod) if (d && !p.startsWith('/guides')) warn('sitemap', `${p} has a sitemap date (${d}) but only guides should (src/lib/sitemap-dates.js)`);
+}
+
+// Fonts: Manrope is served from this site (src/assets/fonts/), never from Google Fonts.
+for (const pg of pages) {
+  if (/fonts\.(googleapis|gstatic)\.com/.test(pg.html)) fail(`fonts ${pg.path}`, 'loads a font from Google Fonts; Manrope is served from this site (global.css)');
+  const preloads = pg.$('link[rel=preload][as=font]').toArray().map((el) => pg.$(el));
+  if (preloads.length !== 1) fail(`fonts ${pg.path}`, `expected 1 font preload, found ${preloads.length}`);
+  for (const l of preloads) {
+    const href = l.attr('href') || '';
+    if (!fs.existsSync(path.join(dist, href))) fail(`fonts ${pg.path}`, `preloaded font ${href} is not in dist/`);
+    if (l.attr('crossorigin') === undefined) fail(`fonts ${pg.path}`, 'font preload needs the crossorigin attribute, or browsers download the font twice');
+  }
+}
+{
+  const css = allFiles.filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(dist, f), 'utf8')).join('\n');
+  const fontUrls = [...css.matchAll(/@font-face\{[^}]*font-family:["']?Manrope["']?[^}]*url\(([^)]+)\)/g)].map((m) => m[1].replace(/["']/g, ''));
+  if (!fontUrls.length) fail('fonts', 'no @font-face rule for Manrope in the built CSS; text would fall back to a system font');
+  for (const u of fontUrls) if (!fs.existsSync(path.join(dist, u))) fail('fonts', `font file ${u} is missing from dist/`);
+}
+
+// FAQ structured data (src/lib/faq-schema.js). Every marked-up question must be
+// one the page shows, and Google asks for each question to be marked up on one
+// page only, which is why the homepage teaser (a repeat of /faq) has none.
+{
+  const seen = new Map();
+  for (const pg of pages) {
+    const shown = new Set(pg.$('details.faq-item summary').toArray().map((el) => pg.$(el).text().trim()));
+    for (const block of jsonLd(pg).filter((x) => x['@type'] === 'FAQPage')) {
+      for (const q of block.mainEntity || []) {
+        if (!shown.has(q.name)) warn(`faq ${pg.path}`, `structured data has a question the page does not show: "${q.name}"`);
+        if (!q.acceptedAnswer?.text || /<[a-z/]|&[a-z#0-9]+;/i.test(q.acceptedAnswer.text)) warn(`faq ${pg.path}`, `structured-data answer is empty or has leftover HTML: "${q.name}"`);
+        seen.set(q.name, [...(seen.get(q.name) || []), pg.path]);
+      }
+    }
+  }
+  for (const [q, where] of seen) if (where.length > 1) warn('faq', `"${q}" is marked up on ${where.join(' and ')}; mark it up on one page only`);
+  for (const p of ['/faq', '/pricing', '/solutions']) if (byPath.has(p) && !jsonLd(byPath.get(p)).some((x) => x['@type'] === 'FAQPage')) warn(`faq ${p}`, 'shows questions but has no FAQ structured data');
+}
+
 const redirectsFile = readIf('_redirects');
 if (redirectsFile) {
   for (const line of redirectsFile.split('\n')) {
@@ -449,6 +505,26 @@ if (pricing) {
     }
   }
   if (cards.length !== 3) fail('pricing', `expected 3 family plan cards, found ${cards.length}`);
+
+  // The pricing structured data must carry the same prices as the cards: the
+  // amounts actually charged ($108 a year or $12 a month), never the per-month
+  // equivalent, and no ratings or reviews (there are none to cite).
+  const product = jsonLd(pricing).find((x) => x['@type'] === 'Product');
+  if (!product) fail('pricing', 'no Product structured data on /pricing');
+  else {
+    const offers = product.offers?.offers || [];
+    const priceOf = (name) => Number(offers.find((o) => o.name === name)?.price);
+    for (const c of cards) {
+      if (priceOf(`${c.name}, billed annually`) !== c.annualTotal) fail('pricing', `structured data: "${c.name}, billed annually" is $${priceOf(`${c.name}, billed annually`)}, the card says $${c.annualTotal}`);
+      if (priceOf(`${c.name}, billed monthly`) !== c.monthly) fail('pricing', `structured data: "${c.name}, billed monthly" is $${priceOf(`${c.name}, billed monthly`)}, the card says $${c.monthly}`);
+    }
+    if (offers.length !== cards.length * 2) fail('pricing', `structured data lists ${offers.length} offers; expected ${cards.length * 2} (annual and monthly for each plan)`);
+    const amounts = offers.map((o) => Number(o.price));
+    if (Number(product.offers?.lowPrice) !== Math.min(...amounts) || Number(product.offers?.highPrice) !== Math.max(...amounts))
+      fail('pricing', 'structured data: lowPrice or highPrice does not match the offers');
+    if (offers.some((o) => o.priceCurrency !== 'USD' || !/InStock$/.test(o.availability || ''))) fail('pricing', 'structured data: every offer should be in USD and in stock');
+    if (product.aggregateRating || product.review) fail('pricing', 'structured data claims ratings or reviews; ScamPrep never implies social proof it does not have');
+  }
 }
 // Every price mentioned anywhere must be one of the real ones.
 const realPrices = new Set(['$9', '$12', '$15', '$19', '$20', '$25', '$108', '$180', '$228', '$4', '$8', '$7.50', '$450', '$1.95', '$38k']);

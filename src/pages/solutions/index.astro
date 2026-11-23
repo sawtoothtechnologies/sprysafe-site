@@ -4,6 +4,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import OrgPricing from '../../components/OrgPricing.astro';
 import ReportCard from '../../components/ReportCard.astro';
 import Faq from '../../components/Faq.astro';
+import { faqSchema } from '../../lib/faq-schema.js';
 
 // The objections advisors raise on a first call, answered plainly.
 const advisorFaqs = [
@@ -39,6 +40,11 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
   shareTitle="Scam practice for your clients"
   description="Help clients catch scams before money moves, with a white-labeled quarterly Resilience Report. Nothing for your staff to run, and no access to accounts."
 >
+  <!-- Question-and-answer markup for the advisor questions below (see src/lib/faq-schema.js). -->
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(advisorFaqs))} />
+  </Fragment>
+
   <!-- ============ HERO ============ -->
   <section class="section soln-hero">
     <div class="wrap center">

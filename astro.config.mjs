@@ -1,10 +1,15 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { publicPath } from './src/lib/public-url.js';
+import { sitemapDates } from './src/lib/sitemap-dates.js';
 
 // Reachable pages kept out of search results (each also sets noindex on the page).
 // Compared as public paths, so /thanks, /thanks/ and /thanks.html all match.
 const notInSitemap = new Set(['/thanks', '/welcome', '/what-to-expect', '/consent', '/sample-report', '/practice/redelivery']);
+
+// "Last updated" dates for guides, read from each guide's "reviewed" date.
+// Other pages are listed without one (see src/lib/sitemap-dates.js for why).
+const lastUpdated = sitemapDates();
 
 export default defineConfig({
   site: 'https://getscamprep.com',
@@ -30,6 +35,12 @@ export default defineConfig({
     },
   },
   integrations: [
-    sitemap({ filter: (page) => !notInSitemap.has(publicPath(new URL(page).pathname)) }),
+    sitemap({
+      filter: (page) => !notInSitemap.has(publicPath(new URL(page).pathname)),
+      serialize: (item) => {
+        const date = lastUpdated.get(publicPath(new URL(item.url).pathname));
+        return date ? { ...item, lastmod: date } : item;
+      },
+    }),
   ],
 });

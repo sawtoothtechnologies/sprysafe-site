@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import { checkoutLinks } from '../data/checkout.js';
+import { faqSchema } from '../lib/faq-schema.js';
 
 // Checkout URL for a plan + billing period, falling back to the waitlist
 // until the Stripe Payment Links are pasted into src/data/checkout.js.
@@ -28,13 +29,87 @@ const pricingFaqs = [
     a: `<p>None. Plans renew automatically. Cancel anytime to stop the next renewal. Cancel within 60 days of your first payment for a full refund. After a renewal, your plan continues until the end of the paid period.</p>`,
   },
 ];
+
+// Plan prices in dollars: what Stripe charges once a year (annual) or each month
+// (monthly). The cards and the structured data below both read these, so the
+// two cannot disagree. tests/static-checks.mjs checks them against each other
+// and against the prices recorded in SITE-OPS.md.
+const plans = {
+  individual: { name: 'Individual', covers: 'One person', annual: 108, monthly: 12 },
+  couples: { name: 'Pairs', covers: 'Up to two people', annual: 180, monthly: 20 },
+  family: { name: 'Family', covers: 'Up to four people', annual: 228, monthly: 25 },
+};
+// How a card shows each price: the annual plan as its per-month equivalent.
+const shown = (plan) => ({
+  perMonth: `$${plans[plan].annual / 12}`,
+  monthly: `$${plans[plan].monthly}`,
+  yearly: `$${plans[plan].annual} / year, billed annually`,
+});
+
+const description =
+  'ScamPrep plans for one to four people, billed monthly or yearly. Practice scams, coaching, and a quarterly Resilience Report. 60-day money-back guarantee.';
+
+// Pricing structured data (schema.org Product with one Offer per plan and billing
+// period). It gives search engines and AI assistants the plans and prices as
+// data instead of leaving them to read the cards. Prices are the amounts actually
+// charged ($108 a year, never the "$9 a month" equivalent), and nothing is listed
+// here that the page does not show. No ratings or reviews: there are none to cite.
+const pricingUrl = new URL('/pricing', Astro.site).href;
+const offer = (plan, period) => {
+  const { name, covers, annual, monthly } = plans[plan];
+  const yearly = period === 'annual';
+  const price = (yearly ? annual : monthly).toFixed(2);
+  return {
+    '@type': 'Offer',
+    name: `${name}, billed ${yearly ? 'annually' : 'monthly'}`,
+    description: yearly
+      ? `${covers}. $${annual} a year, billed annually.`
+      : `${covers}. $${monthly} a month, billed monthly.`,
+    price,
+    priceCurrency: 'USD',
+    // "$108.00 per 1 year" or "$12.00 per 1 month" (ANN and MON are the standard unit codes).
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price,
+      priceCurrency: 'USD',
+      billingIncrement: 1,
+      unitCode: yearly ? 'ANN' : 'MON',
+    },
+    availability: 'https://schema.org/InStock',
+    url: pricingUrl,
+  };
+};
+const offers = Object.keys(plans).flatMap((plan) => [offer(plan, 'annual'), offer(plan, 'monthly')]);
+const amounts = offers.map((o) => Number(o.price));
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'ScamPrep',
+  description,
+  brand: { '@type': 'Brand', name: 'ScamPrep' },
+  image: new URL('/og-v4.png', Astro.site).href,
+  url: pricingUrl,
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'USD',
+    lowPrice: Math.min(...amounts).toFixed(2),
+    highPrice: Math.max(...amounts).toFixed(2),
+    offerCount: offers.length,
+    offers,
+  },
+};
 ---
 
 <Base
   title="Pricing: Plans from $9 a Month | ScamPrep"
   shareTitle="Plans from $9 a month"
-  description="ScamPrep plans for one to four people, billed monthly or yearly. Practice scams, coaching, and a quarterly Resilience Report. 60-day money-back guarantee."
+  description={description}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+    <!-- Question-and-answer markup for "Pricing questions" below (see src/lib/faq-schema.js). -->
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema(pricingFaqs))} />
+  </Fragment>
 
   <!-- ============ FOR FAMILIES ============ -->
   <section class="section pricing" id="family-plans">
@@ -58,9 +133,9 @@ const pricingFaqs = [
           <p class="price-card__label">One person</p>
           <h2>Individual</h2>
           <p class="price-card__price">
-            <span class="price-card__num" data-annual="$9" data-monthly="$12">$9</span>/month
+            <span class="price-card__num" data-annual={shown('individual').perMonth} data-monthly={shown('individual').monthly}>{shown('individual').perMonth}</span>/month
           </p>
-          <p class="price-card__billing" data-annual="$108 / year, billed annually" data-monthly="billed monthly, cancel anytime">$108 / year, billed annually</p>
+          <p class="price-card__billing" data-annual={shown('individual').yearly} data-monthly="billed monthly, cancel anytime">{shown('individual').yearly}</p>
           <ul>
             <li>Covers <strong>one</strong> person, like a parent or yourself</li>
             <li>About 4 safe, realistic drills a month, modeled on current scams</li>
@@ -76,9 +151,9 @@ const pricingFaqs = [
           <p class="price-card__label">Up to two people</p>
           <h2>Pairs</h2>
           <p class="price-card__price">
-            <span class="price-card__num" data-annual="$15" data-monthly="$20">$15</span>/month
+            <span class="price-card__num" data-annual={shown('couples').perMonth} data-monthly={shown('couples').monthly}>{shown('couples').perMonth}</span>/month
           </p>
-          <p class="price-card__billing" data-annual="$180 / year, billed annually" data-monthly="billed monthly, cancel anytime">$180 / year, billed annually</p>
+          <p class="price-card__billing" data-annual={shown('couples').yearly} data-monthly="billed monthly, cancel anytime">{shown('couples').yearly}</p>
           <!-- Every card spells out the base plan itself (no "Everything in X, plus"):
                on phones Pairs is the first card, so each one has to stand alone. Keep the
                cards growing in length: Individual, then Pairs, then Family. -->
@@ -96,9 +171,9 @@ const pricingFaqs = [
           <p class="price-card__label">Up to four people</p>
           <h2>Family</h2>
           <p class="price-card__price">
-            <span class="price-card__num" data-annual="$19" data-monthly="$25">$19</span>/month
+            <span class="price-card__num" data-annual={shown('family').perMonth} data-monthly={shown('family').monthly}>{shown('family').perMonth}</span>/month
           </p>
-          <p class="price-card__billing" data-annual="$228 / year, billed annually" data-monthly="billed monthly, cancel anytime">$228 / year, billed annually</p>
+          <p class="price-card__billing" data-annual={shown('family').yearly} data-monthly="billed monthly, cancel anytime">{shown('family').yearly}</p>
           <ul>
             <li>Covers up to <strong>four</strong> people, each with about 4 realistic drills a month</li>
             <li>Gentle 30-second coaching if someone clicks, replies, or answers</li>

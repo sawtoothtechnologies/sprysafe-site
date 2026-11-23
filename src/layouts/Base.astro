@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { publicUrl } from '../lib/public-url.js';
 import attributionScript from '../lib/attribution.js?raw';
+import manropeLatin from '../assets/fonts/manrope-latin.woff2?url';
 
 const {
   title, // browser tab and Google: Title Case, keeps "| ScamPrep"
@@ -53,12 +54,10 @@ const orgSchema = {
     {!noCanonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Manrope is served from this site (see the @font-face rules in global.css).
+         Preloading the main file lets text appear in its final shape sooner.
+         "crossorigin" is required on font preloads, even for the site's own files. -->
+    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />

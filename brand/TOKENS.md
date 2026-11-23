@@ -77,7 +77,7 @@ where a blue block under a text bubble reads as a sent iMessage (that panel is a
 
 ## Type: Manrope, one family
 
-Loaded from Google Fonts at 400/500/600/700/800 in `Base.astro`.
+Served from this site at weights 400 to 800: files in `src/assets/fonts/`, declared in `src/styles/global.css`, preloaded in `Base.astro`.
 
 - display: 800 / −0.035em / clamp(2.3–3.4rem)
 - h2: 800 / −0.03em · h3: 800 / −0.02em

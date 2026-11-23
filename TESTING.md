@@ -102,7 +102,9 @@ LIVE_URL=https://<branch>.sprysafe-site.pages.dev npm run test:real-signup -- yo
 - Copy rules, read live from `~/ScamPrep/voice.md`: the banned AI-speak list, em dashes (including alt text, aria-labels and meta tags), retired names, "CEO", "monthly report" or "report card", free trial, "fall" as a report season, fake urgency, social proof, fraud-prevention guarantees, internal advisor pilot terms, spoofed caller ID, "not just X but Y", emoji, exclamation points over one per page, Title Case headings, ALL CAPS.
 - Product facts: tagline present, drill frequency and quarterly report on the homepage, every simulated artifact labelled, every page with statistics links a source.
 - Pricing math: card prices match `SITE-OPS.md`, monthly x 12 equals the annual total, the "N months free" claim is true for every plan, the advisor slider total never drops as people are added, no unknown prices anywhere.
-- Local page weight budget per page. This excludes remote fonts and analytics and
+- Structured data: the pricing data lists the same six prices as the plan cards and claims no ratings; every FAQ question in the data is shown on its page and is marked up on one page only (Google's rule, so the homepage teaser has none); each guide's sitemap date matches its "Last reviewed" date.
+- Fonts: Manrope is served from the site (no Google Fonts request), the font files exist, and each page preloads one.
+- Local page weight budget per page. This excludes fonts and analytics and
   does not measure loading speed or Core Web Vitals.
 
 **Browser tests** (`tests/browser/`, 7 browser and screen combinations)
@@ -230,7 +232,7 @@ Automation cannot judge how the page feels. On the preview for the change:
 - [ ] Verify headers on /stay-in-touch, /pricing and a real 404 as well as the
   homepage. Check framing protection in a real browser against the edge response.
 - [ ] A full script CSP is a separate hardening change. Inventory inline scripts,
-  Google Fonts, Formspree and analytics first; stage any policy in report-only mode
+  Formspree and analytics first; stage any policy in report-only mode
   and test it before enforcing it. Do not add unsafe allowances just for a green test.
 - [ ] Confirm Cloudflare deployment revision, preview indexing/access policy,
   account MFA for Cloudflare/GitHub/Formspree/email, and an available rollback.
@@ -250,13 +252,13 @@ that a participant must later opt in personally. Watch silently and record hesit
 ## Keeping the suite honest
 
 - New page: add it to `PAGES` in `tests/fixtures.mjs` and `EXPECTED_PAGES` in `tests/static-checks.mjs`.
-- Prices change: update `expected` in `static-checks.mjs`, the pricing tests in `browser/interactions.spec.mjs`, and `SITE-OPS.md` together.
+- Prices change: update `plans` in `src/pages/pricing.astro` (the cards and the pricing structured data both read it), `expected` in `static-checks.mjs`, the pricing tests in `browser/interactions.spec.mjs`, and `SITE-OPS.md` together.
 - `voice.md` changes: nothing to do; the static checks read it fresh each run.
 - A test fails and the site is right: fix the test in the same commit and say why in the message. Never delete a failing test to get a green run.
 - No retries are configured. A flaky test is a bug to fix.
-- Offline machines (no Google Fonts): prefix the command with `OFFLINE=1`; fonts load from a local copy.
-- OFFLINE runs prove local functionality only. They do not verify production
-  fonts, analytics, third parties or real-network performance. Report that mode.
+- Offline machines: prefix the command with `OFFLINE=1`. Fonts are part of the site, so they load as usual.
+- OFFLINE runs prove local functionality only. They do not verify analytics,
+  third parties or real-network performance. Report that mode.
 - Keep legacy share-image aliases required by `brand/TOKENS.md`; a duplicate-file
   warning is not grounds to break existing shared links.
 
