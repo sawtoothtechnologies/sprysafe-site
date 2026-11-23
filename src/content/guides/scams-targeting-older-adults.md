@@ -70,6 +70,13 @@ The ones that do get through cost more as people get older.
 
 The typical reported loss was [$500 for someone in their 50s, $640 in their 60s, $1,000 in their 70s, and $2,000 at 80 and over](https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission). Older adults are targeted because they hold more: a lifetime of savings, a paid-off house, retirement accounts. [Psychologists who study fraud](https://www.apa.org/monitor/2026/10/fraud-spreads-interventions) say that's a function of targeting, *not* competence.
 
+<figure class="loss-clock" data-loss-clock data-per-second="95.13">
+<p class="loss-clock__top"><span class="loss-clock__label"><span class="loss-clock__dot" aria-hidden="true"></span><span data-loss-clock-label>Every minute, on average</span></span><span class="loss-clock__elapsed" data-loss-clock-elapsed></span></p>
+<p class="loss-clock__amount" data-loss-clock-amount>$5,700</p>
+<p class="loss-clock__line">lost to scams by Americans 60+</p>
+<figcaption>Based on 2025's average pace of <a href="https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission">losses reported to the FTC</a>. Not a live count.</figcaption>
+</figure>
+
 These are reports people chose to file, not a survey, and most people who lose money never file one. The FTC's estimate of what older adults really lost in 2025 runs from [$13.3 billion to $119.5 billion](https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission), depending on how much underreporting you assume. And the FTC took no reports for six weeks in late 2025, so the year is undercounted.
 
 Also, about [one in six reports](https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission) for people 80 and over was filed by someone else, often an adult child, a spouse, or a caregiver, and the typical loss on those reports was $6,500, more than three times the $2,000 median for everyone that age. Families tend to find out late, and the later they find out, the bigger the number. More supervision won't fix that, but a standing agreement to talk about any money request before it happens will, and that agreement is what the [family plan](/guides/protect-your-parent-from-scams) is for.

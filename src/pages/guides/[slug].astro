@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Guide from '../../layouts/Guide.astro';
+import LossClock from '../../components/LossClock.astro';
 import { getGuides } from '../../lib/guides.js';
 
 export async function getStaticPaths() {
@@ -24,3 +25,5 @@ const { Content, headings } = await render(guide);
 <Guide guide={guide} related={related} headings={headings}>
   <Content />
 </Guide>
+<!-- Styles and script for any loss clock figure in the guide's Markdown. -->
+<LossClock />
