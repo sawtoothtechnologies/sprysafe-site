@@ -3,7 +3,7 @@ title: "Publishers Clearing House scams: how the real PCH tells winners"
 seoTitle: "PCH scam calls and letters: how to tell if you really won"
 description: PCH never asks a winner to pay. How the real PCH tells winners, what changed after its bankruptcy, and what to do if you or your parent already sent money.
 published: 2026-11-18
-reviewed: 2026-11-18
+reviewed: 2026-12-01
 hub: scams
 arrives: calls
 draft: false
@@ -16,6 +16,9 @@ sources:
   - publisher: Publishers Clearing House
     title: Scam prevention
     url: https://scamreport.pch.com/
+  - publisher: Federal Trade Commission
+    title: How to block unwanted calls
+    url: https://consumer.ftc.gov/articles/how-block-unwanted-calls
   - publisher: Federal Trade Commission
     title: Don't pay for a prize (scam)
     url: https://www.consumer.ftc.gov/consumer-alerts/2025/06/dont-pay-prize-scam
@@ -67,9 +70,11 @@ If money or a bank number has already changed hands, go straight to [what to do 
 
 Real winners do owe taxes on a prize, but [to the government, not to the company](https://www.aarp.org/money/scams-fraud/publishers-clearing-house/) handing it over. A caller collecting "taxes" before delivery is the scam itself.
 
-## Does PCH call, text, or email you?
+## Got a phone call from PCH? Does PCH call, text, or email you?
 
 PCH says it [will never call you or ask you to pay money](https://scamreport.pch.com/) to enter or claim a prize, and that its employees would [never contact you in advance](https://info.pch.com/fraud-protection) to tell you you've won. It doesn't email anyone that they've won a major prize.
+
+Caller ID [can be faked](https://consumer.ftc.gov/articles/how-block-unwanted-calls), so a call that shows PCH or Publishers Clearing House on your screen proves nothing.
 
 The exceptions are for smaller prizes, which can arrive by FedEx, UPS, certified mail, or, for an online giveaway, email. But remember: none of them comes with a bill.
 
@@ -136,7 +141,7 @@ I'd be direct and lay out the facts plainly, with some empathy for what they're 
 
 Expect the calls to keep coming, from new names and new numbers, whether you hung up or they did. Each one is the same scam. Blocking the numbers and screening unknown callers helps. If it's your parent's phone, offer to help and let them decide. If they aren't convinced, our guide on [what to do if your parent is being scammed](/guides/parent-being-scammed) covers the parent who won't believe it.
 
-## Is Publishers Clearing House still in business?
+## Is PCH real, and is it still in business?
 
 Yes, under new owners. PCH filed for [Chapter 11 bankruptcy in April 2025](https://fortune.com/2025/04/11/publishers-clearing-house-bankruptcy/). In July 2025 a gaming company, ARB Interactive, [bought PCH's assets for $7.1 million](https://fortune.com/2025/09/16/publishers-clearing-house-bankruptcy-not-forever-lifetime-payments/) and now runs the sweepstakes online. ARB says it isn't responsible for prizes awarded before July 15, 2025, so some past "forever" winners stopped getting paid. In 2023, PCH paid [$18.5 million to settle FTC charges](https://www.ftc.gov/news-events/news/press-releases/2023/06/ftc-takes-action-against-publishers-clearing-house-misleading-consumers-about-sweepstakes-entries) that its website misled people into thinking they had to buy something to enter, or that buying would improve their chances.
 

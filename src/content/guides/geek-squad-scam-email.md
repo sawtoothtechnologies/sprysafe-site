@@ -1,9 +1,9 @@
 ---
 title: "Geek Squad scam emails: how to spot a fake renewal, and what to do if you called"
-seoTitle: "Geek Squad scam email: how to tell if it's fake"
+seoTitle: "Geek Squad scams: is that renewal email fake?"
 description: A Geek Squad email with a number to call is almost always a scam. The one-minute check, what the call is really for, and what to do if you already called.
 published: 2026-10-26
-reviewed: 2026-10-26
+reviewed: 2026-12-01
 hub: scams
 arrives: emails
 draft: false
@@ -98,7 +98,7 @@ sources:
 related: [mcafee-scam, scams-targeting-older-adults, what-to-do-if-you-have-been-scammed, protect-your-parent-from-scams]
 ---
 
-If an email says Geek Squad is charging you hundreds of dollars and gives you a number to call, don't call it. Check your card or bank statement for the charge, then sign in at BestBuy.com (type the address yourself) to see whether any plan is due to renew. If there's neither, treat it as a scam and delete it.
+Most Geek Squad scams start the same way. If an email says Geek Squad is charging you hundreds of dollars and gives you a number to call, don't call it. Check your card or bank statement for the charge, then sign in at BestBuy.com (type the address yourself) to see whether any plan is due to renew. If there's neither, treat it as a scam and delete it.
 
 If you or someone you love already called the number, skip to [what to do now](#if-you-already-called-or-paid).
 
@@ -141,7 +141,7 @@ If you did not authorize this renewal, call our billing department at 1-8XX-XXX-
 
 The amount is there to sting. The deadline and the phone number are there to get you dialing before you check anything.
 
-## What a real Best Buy renewal looks like
+## Geek Squad subscription or scam? What a real Best Buy renewal looks like
 
 A renewal notice isn't automatically a scam, so it helps to know the real thing. Best Buy sells two paid memberships, My Best Buy Total at $199.99 a year and My Best Buy Plus at $29.99 a year, plus tax. Both [renew automatically every year until you cancel](https://www.bestbuy.com/site/electronics/best-buy-membership/pcmcat1679668833285.c?id=pcmcat1679668833285), and Best Buy says you can cancel either one on your account's Plans and Subscriptions page or by calling 1-888-BEST BUY.
 
