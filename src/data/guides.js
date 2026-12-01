@@ -21,6 +21,9 @@ export const HUBS = [
 
 // How scams reach people, for grouping the scams section.
 export const ARRIVES = [
+  // Added December 1, 2026 with the holiday scams guide: guides tied to a time of year,
+  // listed first while they are in season. Covers several channels at once.
+  { id: 'seasonal', name: 'In season now' },
   { id: 'calls', name: 'Phone calls' },
   { id: 'texts', name: 'Text messages' },
   // Added November 2, 2026 with hub B: where the FTC's 2025 data shows older adults lose the most in total.

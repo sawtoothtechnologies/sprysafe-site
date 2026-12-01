@@ -1,8 +1,9 @@
-// The two moving visuals and the "Ask ChatGPT about ScamPrep" link.
+// The three moving visuals and the "Ask ChatGPT about ScamPrep" link.
 //
-// The defenses graphic (/why-it-works) and the loss clock (the older-adults guide)
-// are the two approved exceptions to "nothing loops" (brand/TOKENS.md, Motion).
-// Both move by script, not by CSS animation, so the checks in motion.spec.mjs
+// The defenses graphic (/why-it-works), the loss clock (the older-adults guide), and
+// the twinkling string of lights (the holiday scams guide, added December 1, 2026)
+// are the approved exceptions to "nothing loops" (brand/TOKENS.md, Motion).
+// All move by script, not by CSS animation, so the checks in motion.spec.mjs
 // cannot see them. These tests do: each visual must move when motion is allowed
 // and hold still, already finished, for visitors who ask for reduced motion.
 import { test, expect } from '../fixtures.mjs';
@@ -54,6 +55,43 @@ test.describe('defenses graphic', () => {
     const after = await readGraphic(page);
     expect(after.dots, 'the dots move despite reduced motion').toBe(before.dots);
     expect(after.messageName).toBe(before.messageName);
+  });
+});
+
+test.describe('holiday lights', () => {
+  const LIGHTS_PAGE = '/guides/holiday-scams';
+  const bright = (page) => page.evaluate(() => [...document.querySelectorAll('[data-garland-twinkle] span')].map((s) => s.classList.contains('is-bright')).join(','));
+
+  test('the string of lights shows, and twinkles when motion is allowed', async ({ page }) => {
+    await page.goto(LIGHTS_PAGE);
+    // The still string is a background on the article, so it is there without any script.
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.guide')).backgroundImage)).toContain('data:image/svg+xml');
+    await expect(page.locator('[data-garland-twinkle] span')).toHaveCount(3);
+    const seen = new Set([await bright(page)]);
+    for (let i = 0; i < 12 && seen.size < 2; i++) { await page.waitForTimeout(500); seen.add(await bright(page)); }
+    expect(seen.size, 'no group of bulbs changed in six seconds').toBeGreaterThan(1);
+    // It sits in the article's top padding and never covers the text or takes a tap.
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('[data-garland-twinkle]')).pointerEvents)).toBe('none');
+  });
+
+  test('reduced motion keeps the still string and adds no twinkle', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(LIGHTS_PAGE);
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.guide')).backgroundImage)).toContain('data:image/svg+xml');
+    await expect(page.locator('[data-garland-twinkle]')).toHaveCount(0);
+  });
+
+  test('every gift tag turns over and back', async ({ page }) => {
+    await page.goto(LIGHTS_PAGE);
+    const tags = page.locator('[data-tag]');
+    await expect(tags).toHaveCount(7);
+    const first = tags.first();
+    await first.locator('.tag__front [data-tag-turn]').click();
+    await expect(first).toHaveClass(/is-turned/);
+    await expect(first.locator('.tag__front [data-tag-turn]')).toHaveAttribute('aria-expanded', 'true');
+    await first.locator('.tag__back [data-tag-turn]').click();
+    await expect(first).not.toHaveClass(/is-turned/);
   });
 });
 

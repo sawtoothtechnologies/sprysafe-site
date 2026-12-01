@@ -141,9 +141,13 @@ No uppercase micro-labels anywhere (section labels, table headers, footer headin
   - stat dots light up one after another, once, when scrolled into view
   - report rows rise in and the string of lights comes on, once, on scroll
   - UI transitions 150ms
+  - holiday scams guide (`src/components/HolidayTags.astro`, December 1, 2026): each scam
+    is a paper gift tag (two cut corners, a punched hole, a gold ribbon bow, a "From:"
+    line) that turns over only when the visitor taps it. The tag's button is ink, for
+    contrast with the white tag. Brand colors only; no red, green, or snow
   All behind `prefers-reduced-motion` (those visitors see the finished state at once).
-  Two exceptions, approved by Bryce in the November 20, 2026 mock-up review (built
-  that day, not yet published). No other element loops.
+  Three exceptions. Two were approved by Bryce in the November 20, 2026 mock-up review;
+  the third, the twinkling lights, he asked for on December 1, 2026. No other element loops.
   - the defenses graphic on `/why-it-works` (`src/components/DefensesGraphic.astro`)
     repeats while it is on screen and holds still under reduced motion. It has no
     Pause button or caption (Bryce, November 21). Phones get a pared-down drawing that
@@ -157,6 +161,11 @@ No uppercase micro-labels anywhere (section labels, table headers, footer headin
     (`src/components/LossClock.astro`) counts up once a second while it is on screen.
     Under reduced motion it shows a still per-minute figure. From 720px wide it
     floats right at 300px with the guide's text wrapping beside it.
+  - the string of warm lights across the top of the holiday scams guide
+    (`src/components/HolidayTags.astro`) twinkles: about once a second one group of
+    bulbs glows brighter or settles back, by a slow fade, while the lights are on
+    screen. Under reduced motion the string is still. Tested in
+    `tests/browser/visuals.spec.mjs`.
 
 ## Usage rules: quick reference
 

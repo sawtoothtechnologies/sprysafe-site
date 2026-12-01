@@ -1,0 +1,274 @@
+---
+// Styles and script for the gift tags written straight into a guide's Markdown
+// (see holiday-scams.md for the markup). Included once from
+// src/pages/guides/[slug].astro, so any guide can use them.
+//
+// Gift tags (.tags): one tag per scam. The front shows what turns up; turning the
+// tag over shows the warning sign and what to do. Without JavaScript both sides show,
+// one above the other, so the text is always in the page for readers and search.
+//
+// The string of lights across the top of the guide is a still background image, with
+// a gentle twinkle laid over it by the script at the bottom of this file.
+//
+// Motion: a tag turns only when the visitor asks it to. The twinkle is an approved
+// exception to "nothing loops" (brand/TOKENS.md, Motion; Bryce, December 1, 2026).
+// Reduced-motion visitors get the still string and tags that change sides without
+// the turn.
+---
+
+<style is:global>
+  /* ---------- Gift tags ---------- */
+  /* A string of warm lights across the top of any guide that has gift tags. It is a
+     still background in the article's top padding, so it changes no layout. */
+  .guide:has([data-tags]) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='64' viewBox='0 0 180 64'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23f0a11c' stop-opacity='.42'/%3E%3Cstop offset='.5' stop-color='%23f0a11c' stop-opacity='.12'/%3E%3Cstop offset='1' stop-color='%23f0a11c' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 5 Q90 43 180 5' fill='none' stroke='%234d4841' stroke-width='1.4'/%3E%3Cg%3E%3Ccircle cx='36' cy='31' r='19' fill='url(%23h)'/%3E%3Crect x='33.2' y='16' width='5.6' height='6' rx='1.2' fill='%234d4841'/%3E%3Cpath d='M36 21.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23f0a11c'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='90' cy='38' r='19' fill='url(%23h)'/%3E%3Crect x='87.2' y='23' width='5.6' height='6' rx='1.2' fill='%234d4841'/%3E%3Cpath d='M90 28.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23f9e3ae' stroke='%23f0a11c' stroke-width='1'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='144' cy='31' r='19' fill='url(%23h)'/%3E%3Crect x='141.2' y='16' width='5.6' height='6' rx='1.2' fill='%234d4841'/%3E%3Cpath d='M144 21.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23f0a11c'/%3E%3C/g%3E%3C/svg%3E") repeat-x center top; position: relative; }
+  /* The twinkle: three still layers of brighter bulbs, laid over the string. A short
+     script fades one layer in or out at a time (an approved exception to "nothing
+     loops", brand/TOKENS.md). The script adds these only when motion is allowed. */
+  .garland-twinkle { position: absolute; left: 0; right: 0; top: 0; height: 64px; pointer-events: none; }
+  .garland-twinkle span { position: absolute; inset: 0; background: repeat-x center top; opacity: 0; transition: opacity 1.2s ease-in-out; }
+  .garland-twinkle span.is-bright { opacity: 1; }
+  .garland-twinkle span:nth-child(1) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='64' viewBox='0 0 540 64'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23f6b23e' stop-opacity='.7'/%3E%3Cstop offset='.5' stop-color='%23f0a11c' stop-opacity='.22'/%3E%3Cstop offset='1' stop-color='%23f0a11c' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='36' cy='31' r='25' fill='url(%23h)'/%3E%3Cpath transform='translate(36 16)' d='M0 5.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23ffc85c'/%3E%3Ccircle cx='270' cy='38' r='25' fill='url(%23h)'/%3E%3Cpath transform='translate(270 23)' d='M0 5.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23fff8e6'/%3E%3Ccircle cx='504' cy='31' r='25' fill='url(%23h)'/%3E%3Cpath transform='translate(504 16)' d='M0 5.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23ffc85c'/%3E%3C/svg%3E"); }
+  .garland-twinkle span:nth-child(2) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='64' viewBox='0 0 540 64'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23f6b23e' stop-opacity='.7'/%3E%3Cstop offset='.5' stop-color='%23f0a11c' stop-opacity='.22'/%3E%3Cstop offset='1' stop-color='%23f0a11c' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='90' cy='38' r='25' fill='url(%23h)'/%3E%3Cpath transform='translate(90 23)' d='M0 5.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23fff8e6'/%3E%3Ccircle cx='324' cy='31' r='25' fill='url(%23h)'/%3E%3Cpath transform='translate(324 16)' d='M0 5.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23ffc85c'/%3E%3Ccircle cx='396' cy='31' r='25' fill='url(%23h)'/%3E%3Cpath transform='translate(396 16)' d='M0 5.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23ffc85c'/%3E%3C/svg%3E"); }
+  .garland-twinkle span:nth-child(3) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='64' viewBox='0 0 540 64'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23f6b23e' stop-opacity='.7'/%3E%3Cstop offset='.5' stop-color='%23f0a11c' stop-opacity='.22'/%3E%3Cstop offset='1' stop-color='%23f0a11c' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='144' cy='31' r='25' fill='url(%23h)'/%3E%3Cpath transform='translate(144 16)' d='M0 5.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23ffc85c'/%3E%3Ccircle cx='216' cy='31' r='25' fill='url(%23h)'/%3E%3Cpath transform='translate(216 16)' d='M0 5.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23ffc85c'/%3E%3Ccircle cx='450' cy='38' r='25' fill='url(%23h)'/%3E%3Cpath transform='translate(450 23)' d='M0 5.5c4.2 0 6.6 3.6 6.6 7.6 0 4.2-2.9 7.4-6.6 7.4s-6.6-3.2-6.6-7.4c0-4 2.4-7.6 6.6-7.6z' fill='%23fff8e6'/%3E%3C/svg%3E"); }
+
+  .tags { margin: 28px 0 36px; }
+  /* Row gap leaves room for each tag's bow, which sits above its top edge. */
+  .tags__grid { display: grid; gap: 52px 18px; padding-top: 34px; }
+  @media (min-width: 680px) {
+    .tags__grid { grid-template-columns: 1fr 1fr; }
+    /* An odd tag out (seven scams) sits centered under the pairs. */
+    .tags__grid > .tag:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); }
+  }
+
+  .tag { position: relative; display: grid; min-width: 0; --tag-cut: 36px; }
+  /* The ribbon: a bow tied through the hole. It stays put while the tag turns. */
+  .tag::before {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    top: -47px;
+    left: 50%;
+    width: 120px;
+    height: 86px;
+    margin-left: -60px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='86' viewBox='0 0 120 86' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 78C55 66 57 52 60 40M60 78c5-12 3-26 0-38' stroke='%23f0a11c' stroke-width='2.4'/%3E%3Cpath d='M57 40C50 50 41 55 32 58M63 40c7 10 16 15 25 18' stroke='%23f0a11c' stroke-width='4.5'/%3E%3Cpath d='M60 36C48 14 22 16 24 30c2 11 23 10 36 6z' fill='%23f0a11c' stroke='%23f0a11c' stroke-width='2'/%3E%3Cpath d='M60 36C72 14 98 16 96 30c-2 11-23 10-36 6z' fill='%23f0a11c' stroke='%23f0a11c' stroke-width='2'/%3E%3Cpath d='M52 33c-7-6-15-8-21-5M68 33c7-6 15-8 21-5' stroke='%236e4a0a' stroke-opacity='.35' stroke-width='1.4'/%3E%3Crect x='54' y='30' width='12' height='12' rx='4' fill='%23f0a11c' stroke='%236e4a0a' stroke-opacity='.45' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+  }
+  .tag__inner { display: grid; min-width: 0; }
+  /* The tag shape: two corners cut off at the top, like a paper gift tag. The face's
+     own color is its outline; ::after is the paper, set in by the outline's width. */
+  .tag__face {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 62px 24px 24px;
+    background: var(--line-strong);
+    border-radius: 0 0 var(--radius) var(--radius);
+    clip-path: polygon(var(--tag-cut) 0, calc(100% - var(--tag-cut)) 0, 100% var(--tag-cut), 100% 100%, 0 100%, 0 var(--tag-cut));
+  }
+  .tag__face::after {
+    content: '';
+    position: absolute;
+    inset: 1.5px;
+    z-index: 0;
+    background: var(--white);
+    border-radius: 0 0 12.5px 12.5px;
+    clip-path: polygon(calc(var(--tag-cut) - 0.9px) 0, calc(100% - var(--tag-cut) + 0.9px) 0, 100% calc(var(--tag-cut) - 0.9px), 100% 100%, 0 100%, 0 calc(var(--tag-cut) - 0.9px));
+  }
+  .tag__face > * { position: relative; z-index: 1; }
+  /* The punched hole, with a reinforcing ring. */
+  .tag__face::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 24px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: var(--paper-bg);
+    box-shadow: 0 0 0 1.5px var(--line-strong), 0 0 0 5px var(--amber-row), 0 0 0 6.5px var(--line);
+  }
+  .tag__back { background: var(--amber); }
+  .tag__back::after { background: var(--glow); }
+  .tag__back::before { box-shadow: 0 0 0 1.5px var(--amber), 0 0 0 5px var(--honey), 0 0 0 6.5px var(--amber); }
+  /* The front reads like a gift tag: centered, with the button along the bottom. */
+  .tag__front { align-items: center; text-align: center; }
+  .tag__front .tag__icon { margin-top: auto; }
+  .guide__body .tag .tag__front .tag__scene { margin-bottom: auto; padding-bottom: 20px; }
+  .tag__front .tag__turn { align-self: center; margin-top: 0; }
+  .tag__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex: none;
+    background: var(--amber-row);
+    border: 1px solid var(--line);
+    color: var(--amber-deep);
+  }
+  .tag__icon svg { width: 26px; height: 26px; }
+  .guide__body .tag .tag__name { margin: 14px 0 8px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.02em; }
+  .guide__body .tag p { margin: 0 0 14px; font-size: 1rem; line-height: 1.55; }
+  /* "From:", written on a ruled line the way a gift tag is. */
+  .guide__body .tag .tag__from {
+    margin: 0 0 12px;
+    padding: 0 6px 3px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+    border-bottom: 1.5px dotted var(--gray-400);
+  }
+  .tag__from span { font-weight: 700; color: var(--amber-text); margin-right: 4px; }
+  .guide__body .tag .tag__scene { color: var(--gray-700); }
+  .guide__body .tag .tag__label { margin: 0 0 2px; font-size: 0.9375rem; font-weight: 700; color: var(--amber-deep); }
+  .guide__body .tag__back p { color: var(--ink-2); }
+  .guide__body .tag__back a { color: var(--amber-deep); }
+  /* The button is ink, so it stands out from the white tag. */
+  .tag__turn {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--paper-bg);
+    background: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-ctrl);
+    cursor: pointer;
+    transition: background 150ms, border-color 150ms, color 150ms;
+  }
+  .tag__turn::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20.5 3.5v4.8h-4.8'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20.5 3.5v4.8h-4.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .tag__turn:hover { background: var(--ink-2); border-color: var(--ink-2); }
+  .tag__turn--back { background: transparent; color: var(--ink); }
+  .tag__turn--back:hover { background: var(--ink); color: var(--paper-bg); }
+
+  /* Without JavaScript: both sides show, the back under the front, and no buttons. */
+  .tags:not(.is-ready) .tag__turn { display: none; }
+  .tags:not(.is-ready) .tag__inner { display: block; }
+  .tags:not(.is-ready) .tag__back { clip-path: none; margin-top: -1.5px; padding-top: 22px; }
+  .tags:not(.is-ready) .tag__back::after { clip-path: none; }
+  .tags:not(.is-ready) .tag__back::before { display: none; }
+  .tags:not(.is-ready) .tag__front { border-radius: 0; }
+  .tags:not(.is-ready) .tag__front::after { border-radius: 0; }
+
+  /* With JavaScript: both sides share one grid cell (so the tag is as tall as its
+     taller side) and the tag turns on its vertical axis. */
+  .tags.is-ready .tag { perspective: 1400px; }
+  .tags.is-ready .tag__inner { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  .tags.is-ready .tag__face { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .tags.is-ready .tag__front { cursor: pointer; }
+  .tags.is-ready .tag__back { transform: rotateY(180deg); }
+  .tags.is-ready .tag.is-turned .tag__inner { transform: rotateY(180deg); }
+  .tags.is-ready .tag__front:hover { background: var(--gray-400); }
+
+  @media print {
+    .tags .tag__turn { display: none !important; }
+    .tags .tag__inner { display: block !important; transform: none !important; }
+    .tags .tag__face { transform: none !important; backface-visibility: visible !important; break-inside: avoid; }
+    .guide:has([data-tags]) { background: none; }
+    .garland-twinkle { display: none; }
+  }
+
+  /* Guide links are allowed to wrap inside the expandable rows (the FAQ's own
+     links are short phrases and never wrap). */
+  .guide__body .faq-item .faq-body a { white-space: normal; }
+  .guide__body .faq-item .faq-body p { margin: 0; font-size: 1rem; }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-tags]').forEach((root, r) => {
+    const tags = [...root.querySelectorAll<HTMLElement>('[data-tag]')];
+    if (!tags.length) return;
+
+    const sides = (tag: HTMLElement) => ({
+      front: tag.querySelector<HTMLElement>('.tag__front')!,
+      back: tag.querySelector<HTMLElement>('.tag__back')!,
+    });
+    const turn = (tag: HTMLElement, turned: boolean) => {
+      const { front, back } = sides(tag);
+      tag.classList.toggle('is-turned', turned);
+      // The side facing away can't be reached by keyboard or read out.
+      front.inert = turned;
+      back.inert = !turned;
+      front.querySelector('[data-tag-turn]')?.setAttribute('aria-expanded', String(turned));
+    };
+
+    tags.forEach((tag, i) => {
+      const { front, back } = sides(tag);
+      back.id = `tag-${r}-${i}-back`;
+      front.querySelector('[data-tag-turn]')?.setAttribute('aria-controls', back.id);
+      turn(tag, false);
+      tag.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest('a')) return;
+        // Don't turn the tag out from under someone selecting its text.
+        if (String(window.getSelection() ?? '').trim()) return;
+        const turned = !tag.classList.contains('is-turned');
+        turn(tag, turned);
+        if (target.closest('[data-tag-turn]')) {
+          const next = sides(tag)[turned ? 'back' : 'front'].querySelector<HTMLElement>('[data-tag-turn]');
+          next?.focus({ preventScroll: true });
+        }
+      });
+    });
+
+    root.classList.add('is-ready');
+  });
+
+  // The string of lights twinkles: every so often one group of bulbs glows brighter or
+  // settles back. Only with motion allowed, only where the still string is drawn
+  // (browsers with :has), and only while the lights are on screen and the tab is open.
+  const guide = document.querySelector('[data-tags]')?.closest<HTMLElement>('.guide');
+  if (guide && !reduce && window.CSS?.supports?.('selector(:has(*))')) {
+    const twinkle = document.createElement('div');
+    twinkle.className = 'garland-twinkle';
+    twinkle.dataset.garlandTwinkle = '';
+    twinkle.setAttribute('aria-hidden', 'true');
+    const layers = [0, 1, 2].map(() => twinkle.appendChild(document.createElement('span')));
+    guide.prepend(twinkle);
+
+    let timer = 0;
+    let onScreen = false;
+    const step = () => layers[Math.floor(Math.random() * layers.length)].classList.toggle('is-bright');
+    const update = () => {
+      const run = onScreen && !document.hidden;
+      if (run && !timer) {
+        step();
+        timer = window.setInterval(step, 800);
+      } else if (!run && timer) {
+        window.clearInterval(timer);
+        timer = 0;
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        onScreen = entries.some((e) => e.isIntersecting);
+        update();
+      }).observe(twinkle);
+    } else {
+      onScreen = true;
+      update();
+    }
+    document.addEventListener('visibilitychange', update);
+  }
+</script>
