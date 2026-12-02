@@ -3,6 +3,14 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import PressMention from '../components/PressMention.astro';
 import { wapoSchema } from '../data/press.js';
+import { getGuides } from '../lib/guides.js';
+
+// The three "Start here" guides, one per section of /guides, in that order.
+// Titles come from the guides themselves, so they stay in step.
+const hubOrder = ['before', 'scams', 'after'];
+const startHere = (await getGuides())
+  .filter((g) => g.data.isHub)
+  .sort((a, b) => hubOrder.indexOf(a.data.hub) - hubOrder.indexOf(b.data.hub));
 
 // Founder structured data. The @id values match the Organization schema in
 // Base.astro, so search engines and AI assistants read ScamPrep, Bryce, and
@@ -25,46 +33,20 @@ const founderSchema = {
 ---
 
 <Base
-  title="Why We're Building ScamPrep"
-  shareTitle="Why we're building this"
-  description="Who is behind ScamPrep, why it exists, and the research behind consent-first scam practice for older adults."
+  title="About ScamPrep: A Note From Our Founder"
+  shareTitle="A note from ScamPrep's founder"
+  description="A note from Bryce Wachtell, the founder of ScamPrep, on why it exists and the principles behind consent-first scam practice for older adults."
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(founderSchema)} />
   </Fragment>
-  <section class="section">
-    <div class="wrap prose">
-      <p class="kicker">About</p>
-      <h1>Why we're building ScamPrep.</h1>
-      <p class="lede">
-        In 2025, Americans over 60 reported more losses to scams than ever before:
-      </p>
-      <ul class="stat-bullets">
-        <li><strong>$7.7 billion</strong> reported lost, up <strong>59%</strong> in a single year</li>
-        <li><strong>More than 200,000</strong> complaints filed with the FBI</li>
-        <li><strong>$38,000</strong> lost by the average victim, enough to erase years of savings</li>
-      </ul>
-      <p>
-        Behind every one of those numbers is a family, and often a retirement, changed by a
-        single phone call or text.
-      </p>
-      <p>
-        What struck us was the mismatch.
-                <strong>If you've ever received a fake "phishing test" email at work, you've already experienced scam training that works.</strong> For more than a decade, virtually every major company has drilled its employees using simulated attacks and in-the-moment coaching.
-      </p>
-      <p>
-        Meanwhile, the standard offering for the people scammers actually target most is a
-        pamphlet or a one-time seminar, whose effect <a href="/why-it-works">fades within a month</a>.
-      </p>
-      <p>
-        ScamPrep exists to close that gap: to take the most effective training methods we have and finally bring them to the people who need them most, with the consent and dignity that this work demands.
-      </p>
-    </div>
-  </section>
 
-  <section class="section section--paper">
+  <!-- ============ A NOTE FROM OUR FOUNDER ============ -->
+  <section class="section" id="bryce">
     <div class="wrap">
-      <!-- Photo + bio: image left, text right; stacks photo-first on mobile. -->
+      <p class="kicker">About</p>
+      <h1 class="note__title">A note from our founder</h1>
+      <!-- Photo left, note right; stacks photo-first on phones. -->
       <div class="founder">
         <img
           class="founder__photo"
@@ -72,42 +54,118 @@ const founderSchema = {
           alt="Bryce Wachtell, founder of ScamPrep"
           width="800"
           height="800"
-          loading="lazy"
         />
-        <div class="founder__bio prose">
-          <h2>The founder</h2>
-          <p>
-            ScamPrep is built by <strong>Bryce Wachtell</strong>. Bryce spent his career at Google, Bain &amp; Company, and an early-stage startup called Gatheround. He turned down business school at Stanford University to build ScamPrep after observing the growing threat of scams in his own community. Bryce believes products should be simple, elegant, research-backed, and unambiguously good for the people they serve.
-          </p>
-          <p>
-            You can connect with Bryce
-            <a href="https://www.linkedin.com/in/j-bryce-wachtell/">on LinkedIn</a>
+        <div class="founder__text">
+          <div class="founder__note prose">
+            <p class="lede">I'm Bryce Wachtell, the founder of ScamPrep.</p>
+            <p>
+              I spent years at Google, where I saw rapidly improving AI make scams more cunning and
+              costly. And in my own extended family, I saw firsthand the financial loss and
+              emotional distress that scams cause.
+            </p>
+            <p>
+              I left Google and started ScamPrep to help stop that harm and do some good.
+            </p>
+          </div>
+          <!-- The credentials, set apart from the note: a short rule, then third
+               person in smaller, lighter italics. -->
+          <p class="founder__bio">
+            Before ScamPrep, Bryce held roles at Google, Bain &amp; Company, and several
+            <span class="founder__keep">venture-backed</span> startups. He turned down business school at Stanford to work on
+            ScamPrep <span class="founder__keep">full time</span>. He is based in New York City, and you can connect with him on
+            <a href="https://www.linkedin.com/in/j-bryce-wachtell/">LinkedIn</a>.
           </p>
         </div>
-      </div>
-
-      <div class="in-the-news" id="press">
-        <p class="kicker">In the news</p>
-        <PressMention variant="quote" />
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <!-- ============ WHY WE'RE BUILDING SCAMPREP ============ -->
+  <section class="section section--paper">
     <div class="wrap">
       <div class="prose">
-        <h2>Our principles</h2>
-        <p class="lede">Four commitments we hold ourselves to, in every drill, briefing, and report.</p>
+        <h2 class="why__title">Why we're building ScamPrep</h2>
+        <p class="lede">
+          In 2025, Americans 60 and over lost more to scams than ever before:
+        </p>
+      </div>
+
+      <div class="stat-row about-stats">
+        <div class="stat-col">
+          <span class="stat__num">$13.3B</span>
+          <p class="stat__label">conservative estimate of 2025 losses by older adults</p>
+        </div>
+        <div class="stat-col">
+          <span class="stat__num">+59%</span>
+          <p class="stat__label">rise in reported losses in a single year</p>
+        </div>
+        <div class="stat-col">
+          <span class="stat__num">$38k</span>
+          <p class="stat__label">average reported loss</p>
+        </div>
+      </div>
+
+      <div class="prose why__text">
+        <p>
+          If you've ever received a fake "phishing test" email at work, you've already experienced
+          this kind of scam training. For more than a decade, most major companies have drilled
+          their employees using simulated attacks and in-the-moment coaching.
+        </p>
+        <p>
+          Meanwhile, the standard offering for the people scammers target most is a pamphlet or a
+          one-time seminar, whose effect <a href="/why-it-works">fades within a month</a>.
+        </p>
+        <p>
+          ScamPrep exists to close that gap: to take the training methods companies rely on and
+          finally bring them to older adults, with the consent and dignity that scam prevention
+          work demands.
+        </p>
+        <p>
+          Each month, ScamPrep sends about four practice scams by email, text, and phone, with
+          friendly coaching when one gets through. <a href="/how-it-works">See how it works</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IN THE NEWS + GUIDES ============ -->
+  <section class="section--tight section">
+    <div class="wrap news-guides">
+      <div id="press">
+        <h2 class="kicker about-kicker">In the news</h2>
+        <PressMention variant="quote" />
+      </div>
+      <div id="guides">
+        <h2 class="kicker about-kicker">Guides from ScamPrep</h2>
+        <ul class="about-guides">
+          {startHere.map((g) => (
+            <li><a href={`/guides/${g.id}`}>{g.data.title}</a></li>
+          ))}
+        </ul>
+        <p class="about-guides__all"><a href="/guides">See all guides</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OUR PRINCIPLES ============ -->
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="prose">
+        <h2 class="why__title">Our principles</h2>
       </div>
       <div class="grid grid--2" style="margin-top: 32px;">
         <div class="card principle">
+          <!-- Same icon family as the homepage: a 1.8px outline glyph in a soft amber circle. -->
+          <span class="principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3 20 3.5"/><path d="m16 7.5 2.5 2.5"/><path d="m13.2 10.3 2 2"/></svg></span>
           <h3>Independence, not surveillance</h3>
           <p>
             We don't watch bank accounts or monitor anyone's life. ScamPrep builds the skill that
-            lets people keep confidently handling their own affairs. Empowerment over oversight.
+            lets people keep confidently handling their own affairs.
           </p>
         </div>
         <div class="card principle">
+          <!-- Same icon family as the homepage: a 1.8px outline glyph in a soft amber circle. -->
+          <span class="principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.8C10 5.4 7.4 4.8 4 4.8v12.9c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V4.8c-3.4 0-6 .6-8 2z"/><path d="M12 6.8v12.9"/></svg></span>
           <h3>Research-built</h3>
           <p>
             Every drill and briefing traces back to published research and to the scams currently
@@ -115,6 +173,8 @@ const founderSchema = {
           </p>
         </div>
         <div class="card principle">
+          <!-- Same icon family as the homepage: a 1.8px outline glyph in a soft amber circle. -->
+          <span class="principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16"/><path d="M7.5 17v-3.5"/><path d="M12 17V9.5"/><path d="M16.5 17V5.5"/></svg></span>
           <h3>Proof over promises</h3>
           <p>
             No training can guarantee protection, so we never claim it. Instead, we show families
@@ -123,6 +183,8 @@ const founderSchema = {
           </p>
         </div>
         <div class="card principle">
+          <!-- Same icon family as the homepage: a 1.8px outline glyph in a soft amber circle. -->
+          <span class="principle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 10.5l2.2 2.2 4-4.4"/><path d="M9 16.5h6"/></svg></span>
           <h3>Dignity first, consent always</h3>
           <p>
             We coach, we never shame. Nobody receives a drill who hasn't personally said yes, and
@@ -131,11 +193,6 @@ const founderSchema = {
         </div>
       </div>
 
-      <p class="prose" style="margin-top: 36px;">
-        We build ScamPrep with the families and partners who use it. Want to shape it?
-        <a href="/pricing">See plans</a> or write to us at
-        <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>.
-      </p>
       <p class="prose press-note">
         For press inquiries, write to <a href="mailto:press@getscamprep.com">press@getscamprep.com</a>.
       </p>
@@ -143,57 +200,127 @@ const founderSchema = {
   </section>
 
   <CtaBand />
+
+  <!-- ============ SOURCES ============ -->
+  <!-- Same treatment as the homepage: part of the amber closing band, so the
+       page runs amber straight into the footer. -->
+  <div class="cta-sources">
+    <div class="wrap">
+      <p class="footnote center">
+        Sources: <a href="https://www.ftc.gov/reports/protecting-older-consumers-2025-2026-report-federal-trade-commission">FTC, Protecting Older Consumers 2025-2026</a> ·
+        <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI, 2025 Internet Crime Report</a>
+      </p>
+    </div>
+  </div>
 </Base>
 
 <style>
   .press-note {
-    margin-top: 16px;
+    margin-top: 36px;
     color: var(--gray-500);
   }
-  .stat-bullets {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.2em;
-    display: grid;
-    gap: 10px;
-  }
-  .stat-bullets li {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px 18px;
-    font-size: 1.05rem;
-  }
-  .stat-bullets strong { color: var(--pine-deep); }
-  /* Founder: photo + bio. Card radius and hairline border match the system;
-     the studio-gray photo background sits naturally on the paper section. */
+
+  /* Founder note: photo beside the note. Under the note, after a short rule,
+     the credentials in third person: smaller, lighter, and italic, so they read
+     as a caption and not as part of the note. */
   .founder {
     display: grid;
     gap: 28px;
-    align-items: center;
-    max-width: 56rem;
+    max-width: 60rem;
+    margin-top: 32px;
   }
   @media (min-width: 760px) {
-    .founder { grid-template-columns: 260px minmax(0, 1fr); gap: 44px; }
+    .founder { grid-template-columns: 280px minmax(0, 1fr); gap: 52px; align-items: center; }
   }
   .founder__photo {
     display: block;
     width: 100%;
-    max-width: 260px;
+    max-width: 280px;
     height: auto;
     border-radius: var(--radius);
     border: 1px solid var(--line);
   }
-  .founder__bio h2 { margin-top: 0; }
-  .founder__bio p:last-child { margin-bottom: 0; }
-
-  .in-the-news {
-    max-width: 56rem;
-    margin-top: 48px;
-    padding-top: 36px;
-    border-top: 1px solid var(--line-strong);
+  /* The page title sits at the size of the section titles below it. */
+  .note__title { font-size: clamp(1.7rem, 3.3vw, 2.3rem); line-height: 1.12; letter-spacing: -0.03em; }
+  .founder__note .lede { font-weight: 600; margin-top: 0; }
+  .founder__note p { font-size: 1.1rem; line-height: 1.65; color: var(--ink); }
+  .founder__note p:last-child { margin-bottom: 0; }
+  .founder__bio {
+    margin: 26px 0 0;
+    max-width: 40rem;
+    font-size: 0.9375rem;
+    font-style: italic;
+    /* Even line lengths, so no short last line. */
+    text-wrap: balance;
+    line-height: 1.55;
+    color: var(--gray-500);
+  }
+  .founder__keep { white-space: nowrap; }
+  /* The link stays the gray of the line around it; only the underline marks it. */
+  .founder__bio a,
+  .founder__bio a:hover { color: inherit; text-decoration-color: var(--gray-400); }
+  .founder__bio a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+  .founder__bio::before {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 2px;
+    margin-bottom: 18px;
+    background: var(--line-strong);
   }
 
+  /* Why we're building: the homepage stat row, with each number above its label. */
+  .why__title { margin-top: 0; }
+  .about-stats { margin-top: 36px; }
+  .about-stats .stat__num { display: block; margin-bottom: 12px; }
+  .why__text { margin-top: 36px; }
+  .why__text p:last-child { margin-bottom: 0; }
+
+  /* These two labels are real headings, so screen readers and search engines
+     see the sections, but they keep the small label look. */
+  .about-kicker { font-family: var(--font-body); letter-spacing: inherit; }
+
+  /* In the news beside the guides; stacked on phones and tablets. */
+  .news-guides { display: grid; gap: 44px; }
+  @media (min-width: 960px) {
+    .news-guides { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 72px; }
+  }
+  .about-guides { list-style: none; margin: 0; padding: 0; }
+  .about-guides li + li { border-top: 1px solid var(--line); }
+  .about-guides a {
+    display: block;
+    padding: 12px 0;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    /* Two even lines per title, not a long line and a short one. */
+    text-wrap: balance;
+  }
+  .about-guides li:first-child a { padding-top: 0; }
+  .about-guides a:hover { color: var(--amber-text); text-decoration: underline; }
+  .about-guides__all { margin: 4px 0 0; }
+  .about-guides__all a { display: inline-block; padding: 10px 0; }
+
+  /* Sources line: closes the amber band, as on the homepage. */
+  :global(section.cta-band) { padding: 104px 0 44px; }
+  @media (max-width: 700px) {
+    :global(section.cta-band) { padding: 80px 0 36px; }
+  }
+  /* Overlaps the band by a pixel so the sand glow behind the arch can't show
+     through as a hairline between the two. */
+  .cta-sources { position: relative; background: var(--amber); margin-top: -1px; padding: 1px 0 30px; }
+  .cta-sources .footnote { margin: 0; color: var(--ink); }
+  .cta-sources .footnote a { color: var(--ink); text-decoration-color: rgba(18, 17, 16, 0.45); }
+  .cta-sources .footnote a:hover { text-decoration-color: var(--ink); }
+
+  .principle__icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    margin-bottom: 16px;
+    background: var(--amber-row); border: 1px solid var(--line); color: var(--amber-deep);
+  }
+  .principle__icon svg { width: 22px; height: 22px; }
   .principle h3 { font-size: 1.2rem; }
   .principle p { margin-bottom: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
 </style>
