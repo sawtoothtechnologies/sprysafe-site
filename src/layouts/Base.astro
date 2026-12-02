@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { wapoSchema } from '../data/press.js';
 import { publicUrl } from '../lib/public-url.js';
 import attributionScript from '../lib/attribution.js?raw';
 import manropeLatin from '../assets/fonts/manrope-latin.woff2?url';
@@ -24,9 +25,13 @@ const canonical = publicUrl(Astro.url.pathname, site);
 // Organization structured data: tells Google that "ScamPrep" the brand entity
 // lives at this domain and owns these social profiles. Add profiles to sameAs
 // as they become active (same rule as the footer icons).
+// The @id values let the About page's founder schema point back at this one.
+const orgId = new URL('/#organization', site).href;
+const founderId = new URL('/about#bryce', site).href;
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': orgId,
   name: 'ScamPrep',
   url: site.href,
   logo: new URL('/apple-touch-icon.png', site).href,
@@ -34,6 +39,17 @@ const orgSchema = {
   description:
     'Simulated scam drills, online threat training, and a quarterly scam resilience report. Scams keep changing. Practice keeps up.',
   parentOrganization: { '@type': 'Organization', name: 'Sawtooth Technologies LLC' },
+  // Same @id as the fuller Person schema on /about.
+  founder: {
+    '@type': 'Person',
+    '@id': founderId,
+    name: 'Bryce Wachtell',
+    jobTitle: 'Founder',
+    url: new URL('/about', site).href,
+    sameAs: ['https://www.linkedin.com/in/j-bryce-wachtell/'],
+  },
+  // Press coverage that names ScamPrep (src/data/press.js).
+  subjectOf: wapoSchema(orgId, founderId),
   sameAs: [
     'https://www.linkedin.com/company/scamprep',
     'https://www.facebook.com/profile.php?id=61592872956928',

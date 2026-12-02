@@ -1,0 +1,138 @@
+---
+// The Washington Post mention. Both versions link to the article in a new tab.
+//   badge : a small outlined button, "As featured in [logo]".
+//           tone="ink" on the dark homepage hero, tone="light" on light pages.
+//   quote : Bryce's quote with a two-line attribution (About page).
+// Everything about the article (link, logo file, quote) lives in src/data/press.js.
+import { wapo } from '../data/press.js';
+
+const { variant = 'badge', tone = 'light', align = 'left' } = Astro.props;
+
+// The quote, split around the phrase set in bold. The build stops here if the
+// phrase is not in the quote, so an edit to one cannot silently garble the other.
+if (!wapo.quote.includes(wapo.quoteHighlight)) {
+  throw new Error('src/data/press.js: quoteHighlight must appear word for word in quote.');
+}
+const [quoteBefore, quoteAfter] = wapo.quote.split(wapo.quoteHighlight);
+---
+
+{variant === 'badge' && (
+  <p class:list={['press-wrap', `press-wrap--${align}`]}>
+    <a class:list={['press-badge', `press-badge--${tone}`]} href={wapo.url} target="_blank" rel="noopener">
+      <span class="press-badge__lead">As featured in</span>{' '}
+      <img class="press-badge__logo" src={wapo.logo} alt={wapo.outlet} width={wapo.logoWidth} height={wapo.logoHeight} />
+      <svg class="press-badge__arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M9 7h8v8" /></svg>
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </p>
+)}
+
+{variant === 'quote' && (
+  <figure class="press-quote">
+    <blockquote cite={wapo.url}>
+      <p>“{quoteBefore}<strong class="press-quote__keep">{wapo.quoteHighlight}</strong>{quoteAfter}”</p>
+    </blockquote>
+    <figcaption>
+      <span class="press-quote__who">Bryce Wachtell, founder of ScamPrep</span>
+      <a class="press-quote__link" href={wapo.url} target="_blank" rel="noopener">
+        <span>As quoted in</span>{' '}
+        <img class="press-quote__logo" src={wapo.logo} alt={wapo.outlet} width={wapo.logoWidth} height={wapo.logoHeight} loading="lazy" />
+        <svg class="press-quote__arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M9 7h8v8" /></svg>
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  /* ---------- badge ---------- */
+  .press-wrap { margin: 0; }
+  .press-wrap--center { text-align: center; }
+
+  /* No fill of its own: the badge takes the background of the section it sits
+     on, so it stays quieter than the call-to-action buttons. */
+  .press-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid;
+    border-radius: var(--radius-ctrl);
+    background: transparent;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .press-badge__lead { white-space: nowrap; }
+  .press-badge__logo { display: block; flex: none; height: 22px; width: auto; }
+  .press-badge__arrow { flex: none; transition: transform 0.15s ease; }
+  .press-badge:hover .press-badge__arrow,
+  .press-badge:focus-visible .press-badge__arrow { transform: translate(1px, -1px); }
+
+  /* Small phones: tighter, so it stays on one line down to 320px wide. */
+  @media (max-width: 380px) {
+    .press-badge { gap: 8px; padding: 8px 12px; }
+    .press-badge__logo { height: 20px; }
+  }
+  @media (max-width: 340px) {
+    .press-badge__logo { height: 18px; }
+    .press-badge__arrow { display: none; }
+  }
+
+  /* Dark hero: white words and logo, gray outline. Hover lightens slightly. */
+  .press-badge--ink,
+  .press-badge--ink:hover { color: #ffffff; }
+  .press-badge--ink { border-color: #5b5853; }
+  .press-badge--ink .press-badge__logo { filter: invert(1); }
+  .press-badge--ink:hover,
+  .press-badge--ink:focus-visible { background: rgba(255, 255, 255, 0.07); border-color: var(--gray-400); }
+
+  /* Light pages: ink words and logo, pale outline. Hover darkens slightly. */
+  .press-badge--light,
+  .press-badge--light:hover { color: var(--ink); }
+  .press-badge--light { border-color: var(--line-strong); }
+  .press-badge--light:hover,
+  .press-badge--light:focus-visible { background: rgba(18, 17, 16, 0.04); border-color: var(--gray-400); }
+
+  /* ---------- quote (About page) ---------- */
+  .press-quote { margin: 0; max-width: 50rem; }
+  .press-quote blockquote { margin: 0; }
+  .press-quote blockquote p {
+    margin: 0 0 16px;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .press-quote__keep { font-weight: 700; white-space: nowrap; }
+  .press-quote figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.95rem;
+  }
+  .press-quote__who { font-weight: 700; color: var(--gray-700); }
+
+  /* The whole "As quoted in [logo] ↗" line is one link, 44px tall for thumbs. */
+  .press-quote__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: -8px 0 -12px;
+    color: var(--gray-500);
+    text-decoration: none;
+  }
+  .press-quote__link:hover,
+  .press-quote__link:focus-visible { color: var(--ink); }
+  .press-quote__logo { display: block; flex: none; height: 20px; width: auto; opacity: 0.85; transition: opacity 0.15s ease; }
+  .press-quote__link:hover .press-quote__logo { opacity: 1; }
+  .press-quote__arrow { flex: none; transition: transform 0.15s ease; }
+  .press-quote__link:hover .press-quote__arrow { transform: translate(1px, -1px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press-badge, .press-badge__arrow, .press-quote__logo, .press-quote__arrow { transition: none; }
+  }
+</style>

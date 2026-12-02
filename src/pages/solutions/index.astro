@@ -4,6 +4,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import OrgPricing from '../../components/OrgPricing.astro';
 import ReportCard from '../../components/ReportCard.astro';
 import Faq from '../../components/Faq.astro';
+import PressMention from '../../components/PressMention.astro';
 import { faqSchema } from '../../lib/faq-schema.js';
 
 // The objections advisors raise on a first call, answered plainly.
@@ -56,6 +57,9 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
       <div class="btn-row" style="justify-content: center; margin-top: 30px;">
         <a class="btn btn--primary" href={partnerCall}>Book a 20-minute call</a>
         <a class="btn btn--ghost" href="#pricing">See partner pricing</a>
+      </div>
+      <div style="margin-top: 26px;">
+        <PressMention variant="badge" tone="light" align="center" />
       </div>
     </div>
   </section>

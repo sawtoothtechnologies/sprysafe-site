@@ -1,6 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import PressMention from '../components/PressMention.astro';
+import { wapoSchema } from '../data/press.js';
+
+// Founder structured data. The @id values match the Organization schema in
+// Base.astro, so search engines and AI assistants read ScamPrep, Bryce, and
+// the Washington Post article as connected.
+const site = Astro.site ?? new URL('https://getscamprep.com');
+const orgId = new URL('/#organization', site).href;
+const founderId = new URL('/about#bryce', site).href;
+const founderSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': founderId,
+  name: 'Bryce Wachtell',
+  jobTitle: 'Founder',
+  url: new URL('/about', site).href,
+  image: new URL('/bryce-wachtell.jpg', site).href,
+  worksFor: { '@id': orgId },
+  sameAs: ['https://www.linkedin.com/in/j-bryce-wachtell/'],
+  subjectOf: wapoSchema(orgId, founderId),
+};
 ---
 
 <Base
@@ -8,6 +29,9 @@ import CtaBand from '../components/CtaBand.astro';
   shareTitle="Why we're building this"
   description="Who is behind ScamPrep, why it exists, and the research behind consent-first scam practice for older adults."
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(founderSchema)} />
+  </Fragment>
   <section class="section">
     <div class="wrap prose">
       <p class="kicker">About</p>
@@ -60,6 +84,11 @@ import CtaBand from '../components/CtaBand.astro';
             <a href="https://www.linkedin.com/in/j-bryce-wachtell/">on LinkedIn</a>
           </p>
         </div>
+      </div>
+
+      <div class="in-the-news" id="press">
+        <p class="kicker">In the news</p>
+        <PressMention variant="quote" />
       </div>
     </div>
   </section>
@@ -157,6 +186,13 @@ import CtaBand from '../components/CtaBand.astro';
   }
   .founder__bio h2 { margin-top: 0; }
   .founder__bio p:last-child { margin-bottom: 0; }
+
+  .in-the-news {
+    max-width: 56rem;
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line-strong);
+  }
 
   .principle h3 { font-size: 1.2rem; }
   .principle p { margin-bottom: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }

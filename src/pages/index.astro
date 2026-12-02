@@ -5,6 +5,7 @@ import PhoneDemo from '../components/PhoneDemo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import { homeFaqs } from '../data/faqs.js';
+import PressMention from '../components/PressMention.astro';
 ---
 
 <Base
@@ -25,6 +26,9 @@ import { homeFaqs } from '../data/faqs.js';
           <a class="btn btn--primary" href="/pricing">See plans</a>
         </div>
         <p class="trust-line">You invite, they opt in. Nothing to install. No bank access.</p>
+        <div class="hero__press">
+          <PressMention variant="badge" tone="ink" />
+        </div>
       </div>
       <div class="hero__card">
         <!-- One warm light behind the coaching panel. It fades up once, as the
@@ -836,4 +840,7 @@ import { homeFaqs } from '../data/faqs.js';
     .evidence-head { grid-column: 2; grid-row: 1; margin-top: 6px; }
     .evidence-open .evidence-steps { grid-column: 1; grid-row: 1; margin-top: 0; }
   }
+
+  /* Washington Post badge under the trust line in the hero. */
+  .hero__press { margin-top: 22px; }
 </style>
