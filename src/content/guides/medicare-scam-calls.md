@@ -75,7 +75,7 @@ Almost never, and not out of the blue. The examples Medicare.gov gives all start
 - you reported fraud and someone is following up
 - you left Medicare a message
 
-The FCC reports that you will [usually get a written statement in the mail](https://www.fcc.gov/older-americans-and-medicare-scams) before you get a phone call from a government agency.
+The FCC reports that you will [usually get a written statement in the mail](https://www.fcc.gov/older-americans-and-medicare-scams) before you get a phone call from a government agency. The IRS works the same way; see [does the IRS call you?](/guides/irs-scam-calls)
 
 Medicare's real open enrollment contact is paper. It [mails the "Medicare & You" handbook to every Medicare household in late September](https://www.medicare.gov/medicare-and-you), or emails a link if you chose the electronic version in your Medicare.gov account. Nobody follows up by phone to walk you through it, and nothing in it asks you to read your number back to anyone.
 
