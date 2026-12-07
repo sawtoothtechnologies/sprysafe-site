@@ -263,19 +263,17 @@ test.describe('stay-in-touch form', () => {
     await page.goto('/?utm_source=linkedin&utm_medium=social&utm_campaign=launch');
     await page.goto('/pricing'); // browse first: tags must survive the visit
     await follow(page, '.cta-band__note a', /\/stay-in-touch$/); // "Not ready yet? Stay in touch."
-    await page.fill('#name', 'Test Person');
     await page.fill('#email', 'test+scamprep@example.com');
-    await page.selectOption('#role', 'Protect myself');
-    await page.fill('#heard_about', 'ChatGPT');
-    await page.fill('#worry', 'Phone calls pretending to be my bank. "Quotes", ampersands & émojis are fine.');
+    await page.fill('#heard_about', 'ChatGPT. "Quotes", ampersands & émojis are fine.');
     const submit = page.locator('form.form-card button[type=submit]');
     await submit.dblclick(); // impatient double-click
     await expect(page).toHaveURL(/\/thanks$/);
     expect(sent.length, 'double-click must not submit twice').toBe(1);
     const f = fieldsOf(sent[0]);
-    expect(f).toMatchObject({ name: 'Test Person', email: 'test+scamprep@example.com', role: 'Protect myself', utm_source: 'linkedin', utm_medium: 'social', utm_campaign: 'launch', landing_page: '/', previous_page: '/pricing', heard_about: 'ChatGPT' });
+    expect(f).toMatchObject({ email: 'test+scamprep@example.com', utm_source: 'linkedin', utm_medium: 'social', utm_campaign: 'launch', landing_page: '/', previous_page: '/pricing', heard_about: 'ChatGPT. "Quotes", ampersands & émojis are fine.' });
     expect(f.plan, 'no plan was chosen, so none is sent').toBeUndefined();
-    expect(f.worry).toContain('émojis');
+    // The form asks only for email and how they heard (December 7, 2026).
+    for (const k of ['name', 'role', 'worry']) expect(f[k], `${k} was removed from the form`).toBeUndefined();
     for (const k of LATEST_FIELDS) expect(f[k], k).toBeUndefined();
   });
 

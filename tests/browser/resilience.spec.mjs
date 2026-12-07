@@ -30,10 +30,10 @@ test('rate limiting preserves the form and allows a later manual retry', async (
   });
   await page.goto('/stay-in-touch');
   await page.fill('#email', 'test@example.com');
-  await page.fill('#worry', 'Keep these details');
+  await page.fill('#heard_about', 'Keep these details');
   await submit(page).click();
   await expect(page.locator('#form-error')).toBeVisible();
-  await expect(page.locator('#worry')).toHaveValue('Keep these details');
+  await expect(page.locator('#heard_about')).toHaveValue('Keep these details');
   await expect(submit(page)).toBeEnabled();
   expect(count).toBe(1);
   await submit(page).click();

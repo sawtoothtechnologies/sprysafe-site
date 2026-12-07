@@ -209,10 +209,8 @@ if (i > -1) {
   if (!/@/.test(email || '')) fail('--real-signup needs an email address after it');
   else {
     const body = new FormData();
-    body.set('name', 'ScamPrep site test (delete me)');
     body.set('email', email);
-    body.set('role', 'Other');
-    body.set('worry', `Automated live check ${new Date().toISOString()}`);
+    body.set('heard_about', `ScamPrep site test ${new Date().toISOString()} (delete me)`);
     const r = await fetch('https://formspree.io/f/moeajjvb', { method: 'POST', body, headers: { accept: 'application/json' } });
     if (!r.ok) fail(`real signup rejected by Formspree: ${r.status} ${await r.text()}`);
     else pass(`real signup accepted. Now confirm it arrived in hello@getscamprep.com within 5 minutes.`);

@@ -48,10 +48,8 @@ try {
   await page.waitForURL(/\/pricing$/);
   await page.locator('.cta-band__note a').first().evaluate((a) => a.click());
   await page.waitForURL(/\/stay-in-touch$/);
-  await page.fill('#name', `ScamPrep release check ${run} (delete me)`);
   await page.fill('#email', email);
-  await page.selectOption('#role', 'Other');
-  await page.fill('#worry', `Automated attribution check ${run}. Safe to delete.`);
+  await page.fill('#heard_about', `ScamPrep release check ${run} (delete me)`);
   await page.locator('form.form-card button[type=submit]').click();
   await page.waitForURL(/\/thanks$/, { timeout: 40_000 });
   fields = fieldsOf(body);

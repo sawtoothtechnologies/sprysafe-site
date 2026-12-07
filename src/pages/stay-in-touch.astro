@@ -47,31 +47,13 @@ const FORM_ACTION = 'https://formspree.io/f/moeajjvb';
         <input type="hidden" id="latest_utm_medium" name="latest_utm_medium" value="" />
         <input type="hidden" id="latest_utm_campaign" name="latest_utm_campaign" value="" />
         <div class="field">
-          <label for="name">Your name</label>
-          <input type="text" id="name" name="name" autocomplete="name" />
-        </div>
-
-        <div class="field">
-          <label for="email">Email <span class="hint">(required)</span></label>
+          <label for="email">Email</label>
           <input type="email" id="email" name="email" required autocomplete="email" />
-        </div>
-
-        <div class="field">
-          <label for="role">I want to…</label>
-          <select id="role" name="role">
-            <option>Protect someone I care for</option>
-            <option>Protect myself</option>
-            <option>Other</option>
-          </select>
         </div>
 
         <div class="field">
           <label for="heard_about">How did you hear about us? <span class="hint">(optional)</span></label>
           <input type="text" id="heard_about" name="heard_about" />
-        </div>
-        <div class="field">
-          <label for="worry">What worries you most right now? <span class="hint">(optional)</span></label>
-          <textarea id="worry" name="worry" rows="4"></textarea>
         </div>
 
         <button class="btn btn--primary" type="submit" style="width: 100%;">Stay in touch</button>
