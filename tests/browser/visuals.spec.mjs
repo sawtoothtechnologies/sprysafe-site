@@ -151,3 +151,62 @@ test.describe('Ask ChatGPT link', () => {
     });
   }
 });
+
+// Three-column guide tables that open with a short label column (December 7, 2026):
+// "What a fake IRS call sounds like" (IRS guide) and real PCH versus a scam (PCH guide).
+// Below 720px, each row's label sits in a band across the table with the other two
+// cells side by side under it, because three columns on a phone left only a word or
+// two per line. From 720px wide both have three columns, and the IRS table's first
+// column is the narrowest. Set with the "table-detail" and "table-stack" wrappers in
+// the guide's Markdown (styles in src/layouts/Guide.astro).
+test.describe('label-column tables (IRS and PCH guides)', () => {
+  const TABLES = [
+    { path: '/guides/irs-scam-calls', wrapper: '.table-detail', headings: ['The call', 'What you hear'] },
+    { path: '/guides/pch-scam', wrapper: '.table-stack', headings: ['What to check', 'The real PCH'] },
+  ];
+  const readTable = (page, wrapper) => page.evaluate((sel) => {
+    const table = document.querySelector(sel + ' table');
+    const box = (el) => { const r = el.getBoundingClientRect(); return { left: Math.round(r.left), top: Math.round(r.top), width: Math.round(r.width), bottom: Math.round(r.bottom) }; };
+    return {
+      table: box(table),
+      headings: [...table.querySelectorAll('thead th')].map((th) => ({ text: th.textContent.trim(), ...box(th) })),
+      rows: [...table.querySelectorAll('tbody tr')].map((tr) => [...tr.children].map(box)),
+      sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    };
+  }, wrapper);
+
+  for (const { path, wrapper, headings } of TABLES) {
+    test(`${path}, narrow screens: each label spans the table, with two columns of text under it`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(path);
+      const t = await readTable(page, wrapper);
+      expect(t.rows.length).toBeGreaterThan(3);
+      expect(t.headings.map((h) => h.text).slice(0, 2), 'all three headings stay in the page').toEqual(headings);
+      expect(t.headings).toHaveLength(3);
+      expect(t.headings[0].width, 'the first heading is hidden from view on narrow screens').toBeLessThanOrEqual(1);
+      for (const [label, second, third] of t.rows) {
+        expect(label.width, 'the label runs the full width of the table').toBeGreaterThanOrEqual(t.table.width - 4);
+        expect(second.top, 'the text sits under its label').toBeGreaterThanOrEqual(label.bottom - 1);
+        expect(third.top, 'the two text cells sit side by side').toBe(second.top);
+        expect(third.left, 'the third cell is to the right of the second').toBeGreaterThan(second.left);
+      }
+      expect(t.sideways, 'the page scrolls sideways').toBe(false);
+    });
+
+    test(`${path}, wide screens: three columns side by side`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto(path);
+      const t = await readTable(page, wrapper);
+      for (const [label, second, third] of t.rows) {
+        expect(second.top).toBe(label.top);
+        expect(third.top).toBe(label.top);
+        // Only the IRS table narrows its first column; the PCH table keeps the standard widths.
+        if (wrapper === '.table-detail') {
+          expect(label.width, 'the label column is the narrowest').toBeLessThan(third.width);
+          expect(third.width, 'the middle column is the widest').toBeLessThan(second.width);
+        }
+      }
+      expect(t.sideways, 'the page scrolls sideways').toBe(false);
+    });
+  }
+});

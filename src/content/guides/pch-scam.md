@@ -60,6 +60,8 @@ If money or a bank number has already changed hands, go straight to [what to do 
 
 ## How the real PCH tells winners, next to a fake
 
+<div class="table-stack">
+
 | What to check | The real PCH | A scam |
 | --- | --- | --- |
 | A big prize | The Prize Patrol [contacts you in person](https://info.pch.com/fraud-protection), with no advance notice | A call, text, email, video call, or social media message saying you won millions, a car, or a weekly check for life |
@@ -67,6 +69,8 @@ If money or a bank number has already changed hands, go straight to [what to do 
 | Fees, taxes, or shipping | Never | Always, eventually: a "delivery fee," "taxes," "insurance," or a gift card |
 | Your bank details | PCH doesn't email asking for them in connection with a prize | Asked for "to deposit your winnings" |
 | Facebook | No friend requests or private messages from PCH staff | A friend request or message from "the Prize Patrol" |
+
+</div>
 
 Real winners do owe taxes on a prize, but [to the government, not to the company](https://www.aarp.org/money/scams-fraud/publishers-clearing-house/) handing it over. A caller collecting "taxes" before delivery is the scam itself.
 

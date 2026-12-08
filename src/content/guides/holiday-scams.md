@@ -12,7 +12,7 @@ imageAlt: "ScamPrep guide: holiday scams, 7 to watch for and how to avoid them. 
 sources:
   - publisher: U.S. Postal Inspection Service
     title: "Smishing: package tracking text scams"
-    url: https://www.uspis.gov/news/scam-article/smishing
+    url: https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams
     date: May 2025
   - publisher: Federal Trade Commission
     title: How to avoid an online shopping scam this holiday season
@@ -180,7 +180,7 @@ The season of joy and cheer is also, unfortunately, the season of scams. But thi
 </div>
 <div class="tag__face tag__back">
 <p class="tag__label">The warning sign</p>
-<p>A link in a delivery text you didn’t ask for. <a href="https://www.uspis.gov/news/scam-article/smishing">USPS says</a> its tracking texts go only to people who requested them, and they don’t contain a link.</p>
+<p>A link in a delivery text you didn’t ask for. <a href="https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams">USPS says</a> its tracking texts go only to people who requested them, and they don’t contain a link.</p>
 <p class="tag__label">What to do</p>
 <p>Open the carrier’s app or type its address yourself, then look up the tracking number there.</p>
 <button type="button" class="tag__turn tag__turn--back" data-tag-turn>Turn back</button>

@@ -143,7 +143,7 @@ Opening the account first means a scammer can't open one in your parent's name. 
 
 ### 6. Get an IRS identity protection PIN
 
-An IP PIN is a six-digit number that [stops someone else from filing a tax return using your parent's Social Security number](https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin). The quickest route is an IRS online account, which has its own identity check. If that won't work, there's a form for people under an income limit, and an in-person appointment for everyone else; those routes can take weeks, so this is the step most likely to spill past your sitting. The PIN changes every year, and their tax preparer needs it when the return is ready to file, so it's a small yearly chore. One line to pass along: the IRS never asks for the PIN by phone, email or text, so anyone who does is a scammer.
+An IP PIN is a six-digit number that [stops someone else from filing a tax return using your parent's Social Security number](https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin). The quickest route is an IRS online account, which has its own identity check. If that won't work, there's a form for people under an income limit, and an in-person appointment for everyone else; those routes can take weeks, so this is the step most likely to spill past your sitting. The PIN changes every year, and their tax preparer needs it when the return is ready to file, so it's a small yearly chore. One line to pass along: the IRS never asks for the PIN by phone, email or text, so anyone who does is a scammer. (Our guide to [whether the IRS really calls](/guides/irs-scam-calls) covers how to check any call that claims to be the IRS.)
 
 ### Later, if you want
 

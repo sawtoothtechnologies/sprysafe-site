@@ -24,7 +24,7 @@ sources:
     date: October 2026
   - publisher: Internal Revenue Service
     title: Private debt collection
-    url: https://www.irs.gov/privatedebtcollection
+    url: https://www.irs.gov/businesses/small-businesses-self-employed/private-debt-collection
     date: August 2026
   - publisher: Internal Revenue Service
     title: Dirty Dozen tax scams for 2026 (IR-2026-30)
@@ -44,7 +44,7 @@ sources:
     date: January 2026
   - publisher: Federal Trade Commission
     title: Struggling with tax debt? Here's what to know
-    url: https://www.consumer.ftc.gov/consumer-alerts/2026/08/struggling-tax-debt-heres-what-know
+    url: https://consumer.ftc.gov/consumer-alerts/2026/08/struggling-tax-debt-heres-what-know
     date: August 2026
   - publisher: AARP
     title: Impersonating IRS agents, scammers try to steal your money
@@ -94,6 +94,8 @@ When in doubt, remember that a phone call is one of the most laborious ways the 
 
 ## What a fake IRS call sounds like
 
+<div class="table-detail">
+
 | The call | What you hear | Why it's fake |
 | --- | --- | --- |
 | "Tax resolution" | You haven't paid your taxes, and a "tax resolution officer" can run a "red flag check" and sign you up for an "IRS liability reduction program" | The FTC says [none of those are real](https://consumer.ftc.gov/consumer-alerts/2026/01/hang-unexpected-calls-saying-you-owe-back-taxes-those-are-scams) |
@@ -101,6 +103,8 @@ When in doubt, remember that a phone call is one of the most laborious ways the 
 | An arrest threat | Pay today or be arrested. A second call may follow [from a "sheriff" or "police"](https://www.aarp.org/money/scams-fraud/irs/) | The IRS never calls to threaten arrest |
 | A refund | You're owed a refund or a rebate, and they need your [Social Security number](https://www.aarp.org/money/scams-fraud/irs/) or bank details to send it | The IRS never calls to tell you about a refund |
 | A familiar number | Caller ID shows an IRS office | Caller ID can be faked |
+
+</div>
 
 The "tax resolution" callers use names like the "Tax Resolution Oversight Department" or the "Tax Mediation and Resolution Agency." The goal is your Social Security number, and sometimes an upfront fee.
 
@@ -118,7 +122,7 @@ For some people the body gets so far ahead that clear thinking stops, and they s
 
 ## Debt collectors: when a stranger can call about a tax debt
 
-The IRS hands some inactive, unpaid tax debts to private collection agencies. As of December 2026, the IRS site lists only three: [CBE Group, Coast Professional, and ConServe](https://www.irs.gov/privatedebtcollection). A caller from any other company who says they're collecting for the IRS should be treated with suspicion.
+The IRS hands some inactive, unpaid tax debts to private collection agencies. As of December 2026, the IRS site lists only three: [CBE Group, Coast Professional, and ConServe](https://www.irs.gov/businesses/small-businesses-self-employed/private-debt-collection). A caller from any other company who says they're collecting for the IRS should be treated with suspicion.
 
 A real collection call comes third, after two letters:
 
@@ -128,7 +132,7 @@ A real collection call comes third, after two letters:
 
 The IRS says these agencies will never threaten you.
 
-A company that calls offering to shrink or settle your tax debt for a fee is not one of these agencies. It's either a scam or a tax relief firm, and the FTC reached a [nearly $10 million settlement](https://www.consumer.ftc.gov/consumer-alerts/2026/08/struggling-tax-debt-heres-what-know) with the owners of one over false promises to resolve tax debts.
+A company that calls offering to shrink or settle your tax debt for a fee is not one of these agencies. It's either a scam or a tax relief firm, and the FTC reached a [nearly $10 million settlement](https://consumer.ftc.gov/consumer-alerts/2026/08/struggling-tax-debt-heres-what-know) with the owners of one over false promises to resolve tax debts.
 
 ## How to check an IRS call yourself
 
@@ -150,7 +154,7 @@ If a call says one thing and your online account says another, believe the accou
 
 Owing the IRS money doesn't make the caller real, and you can still hang up. Check the amount in your online account or on your letter. If you do owe, you can [apply for a payment plan](https://www.irs.gov/payments/online-account-for-individuals) in your online account, and you have [the right to appeal](https://www.aarp.org/money/scams-fraud/irs/) the amount. A tax professional you already use, or one a friend recommends, can check a bill with you.
 
-No company can tell you what you "qualify" for. [Only the IRS decides that](https://www.consumer.ftc.gov/consumer-alerts/2026/08/struggling-tax-debt-heres-what-know). For a federal tax problem you can't sort out yourself, the FTC points to the IRS Taxpayer Advocate Service.
+No company can tell you what you "qualify" for. [Only the IRS decides that](https://consumer.ftc.gov/consumer-alerts/2026/08/struggling-tax-debt-heres-what-know). For a federal tax problem you can't sort out yourself, the FTC points to the IRS Taxpayer Advocate Service.
 
 ## What to do if you or your parent already called back or paid an IRS scammer
 
@@ -179,7 +183,7 @@ If your parent doesn't have an IRS online account, offer to set one up together.
 ## How to report a fake IRS call or message
 
 - **A call claiming to be the IRS:** the [Treasury Inspector General for Tax Administration](https://www.tigta.gov/hotline?type=IRSScamsandFraud), online or at 800-366-4484.
-- **A call offering tax debt relief:** the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/) and the [FCC](https://consumercomplaints.fcc.gov/hc/en-us).
+- **A call offering tax debt relief:** the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/) and the [FCC](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts).
 - **A fake IRS email or text:** send it to phishing@irs.gov. Forward a text to 7726 as well.
 - **If money was lost:** the steps in [what to do if you've been scammed](/guides/what-to-do-if-you-have-been-scammed).
 

@@ -308,6 +308,43 @@ const breadcrumbSchema = {
     .guide__body :global(table:has(th:nth-child(3)) th:first-child) { width: 34%; }
     .guide__body :global(table:has(th:nth-child(3)) td:first-child) { overflow-wrap: normal; }
   }
+  /* Three-column tables that open with a short label column. In the guide's Markdown,
+     wrap the table in a div with a blank line either side:
+       <div class="table-detail">  the middle column carries the detail (IRS guide: the
+                                   call, what you hear, why it's fake)
+       <div class="table-stack">   the phone layout only (PCH guide: real versus scam)
+     Below 720px (phones, and small tablets), both wrappers turn each row's label into
+     a full-width band above its other two cells, so the text gets two columns instead
+     of three. The first column's heading stays in the page for screen readers and is
+     hidden from view.
+     From 720px wide, table-detail also sets the columns: a narrow first column for
+     short labels, the most room for the middle, and a last column that fits a short
+     reason on two lines. table-stack keeps the standard widths there.
+     Without a wrapper a table keeps the widths above at every size. */
+  @media (min-width: 720px) {
+    .guide__body :global(.table-detail table) { table-layout: fixed; }
+    .guide__body :global(.table-detail td:first-child) { width: auto; }
+    .guide__body :global(.table-detail th), .guide__body :global(.table-detail td) { padding-left: 12px; padding-right: 12px; }
+    .guide__body :global(.table-detail th:first-child) { width: 17%; }
+    .guide__body :global(.table-detail th:nth-child(3)) { width: 27%; }
+  }
+  @media (max-width: 719px) {
+    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3))),
+    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) thead),
+    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) tbody) { display: block; }
+    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) tr) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .guide__body :global(.table-detail table:has(th:nth-child(3)) tr) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) th),
+    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) td) { width: auto; padding: 12px; overflow-wrap: break-word; hyphens: manual; }
+    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) th:first-child) {
+      position: absolute; width: 1px; height: 1px; padding: 0; border: 0;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) td:first-child) {
+      grid-column: 1 / -1; width: auto; padding: 9px 12px;
+      background: var(--sand); border-bottom: 0;
+    }
+  }
 
   /* Bar charts, built in HTML so the labels stay real text at phone sizes and the
      numbers are the same ones the paragraphs cite. One chart = a figure with a title,
