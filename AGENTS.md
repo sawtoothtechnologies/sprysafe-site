@@ -98,8 +98,9 @@ rollout. Keep those business originals in their own folder.
 - Fix failures and repeat the build if source changes afterward. Report what was
   checked, the preview location, and any limits on verification.
 - **Publishing is a Wrangler upload from Bryce's Mac, not a push (since November 2026).**
-  GitHub no longer triggers Cloudflare builds, so a push to `main` does not change the
-  site. To publish: commit the change on `main`, then `npm run ship` (a clean build, the
+  The Cloudflare project stays linked to GitHub, but automatic production and preview
+  deployments are turned off (December 8, 2026), so a push to `main` does not change the
+  site. Never commit contact lists, drill content, or secrets to this repo. To publish: commit the change on `main`, then `npm run ship` (a clean build, the
   quick checks, the upload `npx wrangler pages deploy dist --project-name=sprysafe-site --branch=main`,
   and the live check, stopping before the upload if anything fails), then push
   to GitHub as the off-site backup. Wrangler uploads whatever `dist/` holds, and `dist/`

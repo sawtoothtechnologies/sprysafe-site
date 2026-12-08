@@ -18,51 +18,40 @@ Built with [Astro](https://astro.build) — a static site, no database, no serve
 - **Code lives here:** `~/Documents/sprysafe-site` — this folder IS the git repository.
   `node_modules/`, `dist/` and `.astro/` are build output and are git-ignored; after a fresh
   clone or pull, run `npm ci` once to reinstall packages.
-- **GitHub:** https://github.com/sawtoothtechnologies/sprysafe-site (private). GitHub is the
-  source of truth for deploys.
-- **Hosting/deploy:** Cloudflare Pages, connected to the GitHub repo. Cloudflare installs
-  packages and builds (`npm run build`, output `dist/`, root directory = repo root) on every
-  push. A push to `main` deploys to getscamprep.com within a minute or two; a push to any
-  other branch builds a private preview at its own `*.sprysafe-site.pages.dev` address
-  (marked `noindex`, so search engines skip it).
+- **GitHub:** https://github.com/sawtoothtechnologies/sprysafe-site (private). The off-site
+  backup of the source. Pushing never changes the live site.
+- **Hosting/deploy:** Cloudflare Pages project `sprysafe-site`. Published by a Wrangler upload
+  from the Mac through `npm run ship`. The project is still linked to GitHub, with automatic
+  production and preview deployments turned off (December 8, 2026).
 - **Auth:** the GitHub personal access token is saved in the macOS keychain
   (`credential.helper osxkeychain`) — pushes won't prompt for credentials.
 
 ## How to update the live site
 
-> **Out of date since November 2026.** GitHub no longer triggers Cloudflare builds, so
-> pushing or merging to `main` does not change the site. Publish with a Wrangler upload;
-> the current steps are in `SITE-OPS.md` ("Edit, preview, build, then publish").
+Publishing is `npm run ship` from Bryce's Mac, never a push (decided November 18, 2026, and
+reconfirmed December 8, 2026). The full steps are in `SITE-OPS.md` ("Edit, preview, build,
+then publish"). In short:
 
-Never edit `main` directly. Make each change on a branch, check its preview, then merge.
+1. **Edit on `main`** (or a branch merged into `main` locally), and commit with a plain-English message.
+2. **Publish:** `npm run ship`. It runs a clean build and the quick checks, stops if one fails,
+   uploads with Wrangler, then checks the live site.
+3. **Back up:** `git push`. This only saves the source to GitHub. It does not change the site.
 
-1. **Branch and edit.** Ask Claude Code to make the change on a new branch and open a pull
-   request, or by hand:
-   ```
-   cd ~/Documents/sprysafe-site
-   git switch main && git pull
-   git switch -c describe-the-change
-   # ...edit files...
-   git add -- path/to/each/changed/file
-   git commit -m "describe what changed"
-   git push -u origin describe-the-change
-   ```
-   Stage files by name rather than `git add .`, so stray local files never ride along.
-2. **Preview.** Cloudflare builds the branch in a minute or two. The preview link appears on
-   the commit or pull request on GitHub (the "Cloudflare Pages" check) and under Workers &
-   Pages → sprysafe-site → Deployments. Each later push to the branch updates it.
-3. **Publish.** Merge the pull request on GitHub. That push to `main` is the only step that
-   changes getscamprep.com. Then `git switch main && git pull` on your Mac.
+The Cloudflare project is still linked to GitHub, but automatic production and preview
+deployments are turned off (Workers & Pages → sprysafe-site → Settings → Builds → Branch
+control), so no push ever publishes. To see how a deploy happened, open Workers & Pages →
+sprysafe-site → Deployments: "Direct upload" means Wrangler. If one ever shows GitHub as the
+source, a push published, and the branch control setting needs checking.
 
-If the live site looks unchanged afterward, hard-refresh (Cmd+Shift+R) — it's usually browser
+If the live site looks unchanged afterward, hard-refresh (Cmd+Shift+R). It's usually browser
 cache.
 
-A green ✓ next to the commit on GitHub = Cloudflare build succeeded. A red ✗ = build failed;
-check Workers & Pages → sprysafe-site → Deployments in the Cloudflare dashboard for the log.
-(A failed build never takes the site down — it keeps serving the last good deploy.)
+**Never commit** contact lists, drill content (mock scam emails, drill landing pages, send
+lists), or secrets. The public practice reveal page (`src/pages/practice/`) is fine: it
+collects nothing and says plainly it was practice.
 
 **Undo a bad deploy:** Workers & Pages → sprysafe-site → Deployments → the previous production
-deployment → Rollback. It takes effect instantly; then fix or revert the commit on `main`.
+deployment → Rollback. It takes effect instantly; then fix or revert the commit on `main` and publish again with `npm run ship`.
 
 **Quick local preview** while editing: `npm run dev` → http://localhost:4321 (updates as you
 save; nothing is published).

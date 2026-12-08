@@ -2,8 +2,8 @@ adv_data/
 *.xml
 *.gz
 
-# Build output and installed packages. Cloudflare Pages runs `npm ci` and
-# `npm run build` itself on every push, so none of this belongs in git.
+# Build output and installed packages. `npm run ship` builds these on the Mac
+# before the Wrangler upload, so none of this belongs in git.
 node_modules/
 dist/
 .astro/
@@ -16,3 +16,9 @@ dist/
 tests/test-results/
 tests/playwright-report/
 tests/.external-links.json
+
+# Secrets never go in git (December 8, 2026).
+.env
+.env.*
+.dev.vars
+*.pem
