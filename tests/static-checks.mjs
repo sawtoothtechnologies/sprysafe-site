@@ -56,7 +56,9 @@ const pages = htmlFiles.map((f) => {
   return { file: f, path: publicPath(f), html, $: cheerio.load(html) };
 });
 const byPath = new Map(pages.map((p) => [p.path, p]));
-const NOINDEX_EXPECTED = new Set(['/thanks', '/welcome', '/what-to-expect', '/consent', '/sample-report', '/practice/redelivery', '/404']);
+// Participant briefings (/briefing/<slug>) are unlisted: noindex, out of the sitemap, linked from nowhere.
+const BRIEFING_PAGES = [...byPath.keys()].filter((p) => p.startsWith('/briefing/')).sort();
+const NOINDEX_EXPECTED = new Set(['/thanks', '/welcome', '/what-to-expect', '/consent', '/sample-report', '/practice/redelivery', '/404', ...BRIEFING_PAGES]);
 
 // ---------------------------------------------------------------------------
 // 1. Build output hygiene
@@ -65,7 +67,7 @@ const NOINDEX_EXPECTED = new Set(['/thanks', '/welcome', '/what-to-expect', '/co
 const GUIDE_PAGES = [...byPath.keys()].filter((p) => p.startsWith('/guides/')).sort();
 const EXPECTED_PAGES = ['/', '/about', '/stay-in-touch', '/faq', '/how-it-works', '/pricing',
   '/privacy', '/promise', '/solutions', '/terms', '/thanks', '/welcome', '/what-to-expect', '/consent', '/sample-report', '/practice/redelivery', '/why-it-works', '/404',
-  '/guides', '/editorial-standards', ...GUIDE_PAGES];
+  '/guides', '/editorial-standards', ...GUIDE_PAGES, ...BRIEFING_PAGES];
 for (const p of EXPECTED_PAGES) if (!byPath.has(p)) fail('build', `expected page ${p} is missing from dist/`);
 for (const p of byPath.keys()) if (!EXPECTED_PAGES.includes(p))
   warn('build', `new page ${p} is not in EXPECTED_PAGES in tests/static-checks.mjs; add it so it gets checked everywhere`);
@@ -251,6 +253,11 @@ for (const pg of pages) {
   const linked = pages.some((o) => o !== pg && o.$(`a[href="${pg.path}"], a[href^="${pg.path}#"], a[href^="${pg.path}?"]`).length);
   if (!linked && pg.path !== '/') fail('links', `orphan page: nothing links to ${pg.path}`);
 }
+// Briefings stay unlisted: no other page may link to one.
+for (const p of BRIEFING_PAGES) {
+  const from = pages.filter((o) => o.path !== p && o.$(`a[href="${p}"], a[href^="${p}#"], a[href^="${p}?"]`).length).map((o) => o.path);
+  if (from.length) fail('briefings', `${p} is meant to be unlisted but is linked from ${from.join(', ')}`);
+}
 fs.writeFileSync(path.join(here, '.external-links.json'), JSON.stringify([...external].sort(), null, 2));
 
 // ---------------------------------------------------------------------------
@@ -398,7 +405,7 @@ const factRules = [
   { re: /not just \w+[^.]{0,40}but/i, msg: 'banned rhythm: "not just X, but Y"' },
   { re: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u2705\u2714]/u, msg: 'emoji or checkmark character' },
 ];
-const ACRONYMS = new Set(['USPS', 'IRS', 'FBI', 'FTC', 'IC3', 'AARP', 'NORC', 'PNAS', 'YES', 'CRM', 'SEC', 'RIA', 'LLC', 'URL', 'FAQ', 'AI', 'SMS', 'PDF', 'USA', 'US', 'OTP', 'PIN', 'ID', 'NYC', 'SSA', 'TCPA', 'AUM', 'AAA', 'CEO', 'COO', 'IRA', 'IT',
+const ACRONYMS = new Set(['USPS', 'IRS', 'FBI', 'NBC', 'FTC', 'IC3', 'AARP', 'NORC', 'PNAS', 'YES', 'CRM', 'SEC', 'RIA', 'LLC', 'URL', 'FAQ', 'AI', 'SMS', 'PDF', 'USA', 'US', 'OTP', 'PIN', 'ID', 'NYC', 'SSA', 'TCPA', 'AUM', 'AAA', 'CEO', 'COO', 'IRA', 'IT',
   // Agencies and phone mnemonics in guides (1-800-MEDICARE, 1-800-HHS-TIPS, 1-877-7SAFERX, I-MEDIC).
   'FCC', 'HHS', 'OIG', 'CMS', 'SMP', 'CFPB', 'FINRA', 'DOJ', 'MEDICARE', 'TIPS', 'MEDIC', 'SAFERX',
   // PCH (the guides list), the invented carrier's logo on the practice page, and the
@@ -551,7 +558,7 @@ if (pricing) {
 const realPrices = new Set(['$9', '$12', '$15', '$19', '$20', '$25', '$108', '$180', '$228', '$4', '$8', '$7.50', '$450', '$1.99', '$38k', '$38,000']);
 // Guides and the two illustrative pages quote what scammers ask for and what people
 // lost, so a dollar figure there is not a ScamPrep price.
-const QUOTES_SCAM_AMOUNTS = (p) => p.startsWith('/guides/') || ['/sample-report', '/practice/redelivery'].includes(p);
+const QUOTES_SCAM_AMOUNTS = (p) => p.startsWith('/guides/') || p.startsWith('/briefing/') || ['/sample-report', '/practice/redelivery'].includes(p);
 for (const pg of PAGES_FOR_COPY) {
   if (QUOTES_SCAM_AMOUNTS(pg.path)) continue;
   // A figure ends at its last digit, so "$12, $20, and $25" reads as three prices.

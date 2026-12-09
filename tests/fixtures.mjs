@@ -18,13 +18,18 @@ const guidesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 
 const GUIDE_PAGES = fs.existsSync(guidesDir)
   ? fs.readdirSync(guidesDir).filter((f) => f.endsWith('.html')).map((f) => '/guides/' + f.replace(/\.html$/, '')).sort()
   : [];
+// Unlisted participant briefings (/briefing/<slug>), also read from the build.
+const briefingDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist', 'briefing');
+const BRIEFING_PAGES = fs.existsSync(briefingDir)
+  ? fs.readdirSync(briefingDir).filter((f) => f.endsWith('.html')).map((f) => '/briefing/' + f.replace(/\.html$/, '')).sort()
+  : [];
 
 export const PAGES = [
   '/', '/how-it-works', '/why-it-works', '/pricing', '/solutions', '/about',
   '/promise', '/faq', '/stay-in-touch', '/thanks', '/privacy', '/terms',
   '/guides', '/editorial-standards', '/sample-report', '/practice/redelivery',
   // The pages a paying customer and a participant depend on (kept out of search).
-  '/welcome', '/consent', '/what-to-expect', ...GUIDE_PAGES,
+  '/welcome', '/consent', '/what-to-expect', ...GUIDE_PAGES, ...BRIEFING_PAGES,
 ];
 
 export const test = base.extend({

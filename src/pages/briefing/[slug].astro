@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import { briefings } from '../../data/briefings.js';
+
+// Unlisted participant briefings (see src/data/briefings.js for the rules).
+// noindex, out of the sitemap, and linked from nowhere on the site.
+export function getStaticPaths() {
+  return briefings.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const { b } = Astro.props;
+---
+
+<Base title={b.title} shareTitle={b.shareTitle} description={b.description} noindex noHeaderNav>
+  <section class="section brief">
+    <div class="wrap brief__wrap">
+      <article class="brief__card">
+        <p class="brief__label"><span class="brief__dot" aria-hidden="true"></span>ScamPrep briefing · {b.sent}</p>
+        <h1>{b.headline}</h1>
+
+        <div class="brief__rule">
+          <p class="brief__rule-label">{b.rule.label}</p>
+          <p class="brief__rule-text">{b.rule.text}</p>
+          {b.rule.say && (
+            <p class="brief__say"><b>Say:</b> {b.rule.say} <b>{b.rule.then}</b></p>
+          )}
+        </div>
+
+        {b.body && b.body.map((p) => <p class="brief__p">{p}</p>)}
+
+        {b.items && (
+          <>
+            <h2 class="brief__h2">{b.itemsLabel}</h2>
+            <ol class="brief__items">
+              {b.items.map((it) => (
+                <li class="brief__item">
+                  <div class="brief__item-head">
+                    <img src={it.icon} width="56" height="56" alt={it.iconAlt} />
+                    <h3>{it.title}</h3>
+                  </div>
+                  <p class="brief__p"><span class="brief__tag">The hook:</span> {it.hook}</p>
+                  <p class="brief__p"><span class="brief__tag">The catch:</span> {it.catch}</p>
+                  <p class="brief__todo"><b>What to do:</b> {it.todo}</p>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+
+        {b.wild && (
+          <div class="brief__wild">
+            <h2 class="brief__h2 brief__h2--wild">The scam in the wild</h2>
+            {b.wild.map((p) => <p>{p}</p>)}
+          </div>
+        )}
+
+        <div class="brief__foot">
+          {b.more && <p class="brief__more"><a href={b.more.href}>{b.more.text}</a></p>}
+          <p>
+            Sources:{' '}
+            {b.sources.map((s, i) => (
+              <>{i > 0 && ', '}<a href={s.href} rel="noopener">{s.label}</a></>
+            ))}
+          </p>
+          <p>ScamPrep participants get a short briefing like this twice a month, alongside their practice scams. <a href="/">About ScamPrep</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .brief { padding-top: 48px; }
+  .brief__wrap { max-width: 680px; }
+  .brief__card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px 30px 26px;
+  }
+  .brief__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    color: var(--gray-700);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .brief__dot { width: 11px; height: 11px; border-radius: 50%; background: var(--amber); flex: none; }
+  .brief h1 { font-size: clamp(1.7rem, 4vw, 2.1rem); line-height: 1.2; margin: 0 0 22px; }
+  .brief__rule {
+    background: var(--glow);
+    border: 1px solid var(--amber);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin: 0 0 26px;
+  }
+  .brief__rule p { margin: 0; }
+  .brief__rule-label { font-size: 0.9375rem; font-weight: 700; color: var(--amber-text); }
+  .brief__rule-text { font-size: 1.2rem; line-height: 1.4; margin-top: 4px !important; }
+  .brief__say {
+    margin-top: 14px !important;
+    padding-top: 14px;
+    border-top: 1px solid rgba(110, 74, 10, 0.25);
+    color: var(--amber-deep);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+  .brief__p { font-size: 1.0625rem; line-height: 1.55; margin: 0 0 14px; }
+  .brief__h2 { font-size: 1rem; font-weight: 700; color: var(--gray-700); margin: 30px 0 18px; letter-spacing: 0; }
+  .brief__items { list-style: none; margin: 0; padding: 0; }
+  .brief__item + .brief__item { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 26px; }
+  .brief__item-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .brief__item-head img { flex: none; width: 56px; height: 56px; }
+  .brief__item-head h3 { font-size: 1.2rem; line-height: 1.3; margin: 0; }
+  .brief__tag { font-weight: 700; color: var(--amber-deep); }
+  .brief__todo {
+    background: var(--sand);
+    border-radius: var(--radius-chip);
+    padding: 12px 16px;
+    margin: 4px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .brief__wild {
+    background: var(--sand);
+    border-radius: var(--radius);
+    padding: 18px 22px 6px;
+    margin-top: 24px;
+  }
+  .brief__h2--wild { margin: 0 0 10px; }
+  .brief__wild p { color: var(--ink-3); font-size: 1rem; line-height: 1.55; margin: 0 0 12px; }
+  .brief__foot {
+    border-top: 1px solid var(--line);
+    margin-top: 28px;
+    padding-top: 16px;
+    color: var(--gray-700);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .brief__foot p { margin: 0 0 8px; }
+  .brief__foot a { color: var(--amber-deep); }
+  .brief__more a { display: inline-block; padding: 12px 0; font-weight: 700; }
+  .brief__foot .brief__more { margin: -12px 0 0; }
+  @media (max-width: 560px) {
+    .brief { padding-top: 28px; }
+    .brief__wrap { padding: 0 12px; }
+    .brief__card { padding: 24px 20px 18px; }
+  }
+</style>

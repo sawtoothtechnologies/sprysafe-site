@@ -36,7 +36,11 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !notInSitemap.has(publicPath(new URL(page).pathname)),
+      // Participant briefings (/briefing/<slug>) are unlisted: none goes in the sitemap.
+      filter: (page) => {
+        const p = publicPath(new URL(page).pathname);
+        return !notInSitemap.has(p) && !p.startsWith('/briefing/');
+      },
       serialize: (item) => {
         const date = lastUpdated.get(publicPath(new URL(item.url).pathname));
         return date ? { ...item, lastmod: date } : item;

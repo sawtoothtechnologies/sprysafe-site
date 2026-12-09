@@ -81,7 +81,7 @@ for (const path of PAGES) {
       warnIf(tooSmall, `tap targets under ${MIN_TARGET_PX}px`);
       // One-job pages with a logo-only header (noHeaderNav in Base.astro) have no
       // menu button by design, so there the check is that none appears.
-      if (NO_MENU_PAGES.has(path)) await expect(toggle).toHaveCount(0);
+      if (NO_MENU_PAGES.has(path) || path.startsWith('/briefing/')) await expect(toggle).toHaveCount(0);
       else await expect(toggle).toBeVisible();
     });
   });
