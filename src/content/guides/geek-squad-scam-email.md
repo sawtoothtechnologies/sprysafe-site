@@ -95,7 +95,7 @@ sources:
     title: How to recognize and avoid phishing scams
     url: https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams
     date: September 2022
-related: [mcafee-scam, scams-targeting-older-adults, what-to-do-if-you-have-been-scammed, protect-your-parent-from-scams]
+related: [mcafee-scam, apple-pay-scam-text, scams-targeting-older-adults, what-to-do-if-you-have-been-scammed, protect-your-parent-from-scams]
 ---
 
 Most Geek Squad scams start the same way. If an email says Geek Squad is charging you hundreds of dollars and gives you a number to call, don't call it. Check your card or bank statement for the charge, then sign in at BestBuy.com (type the address yourself) to see whether any plan is due to renew. If there's neither, treat it as a scam and delete it.

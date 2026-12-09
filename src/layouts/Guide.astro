@@ -313,13 +313,16 @@ const breadcrumbSchema = {
        <div class="table-detail">  the middle column carries the detail (IRS guide: the
                                    call, what you hear, why it's fake)
        <div class="table-stack">   the phone layout only (PCH guide: real versus scam)
+       <div class="table-compare"> two columns of about equal weight set side by side
+                                   (Apple Pay guide: the scam text, the real thing)
      Below 720px (phones, and small tablets), both wrappers turn each row's label into
      a full-width band above its other two cells, so the text gets two columns instead
      of three. The first column's heading stays in the page for screen readers and is
      hidden from view.
      From 720px wide, table-detail also sets the columns: a narrow first column for
      short labels, the most room for the middle, and a last column that fits a short
-     reason on two lines. table-stack keeps the standard widths there.
+     reason on two lines. table-compare gives the labels about a quarter of the width and splits
+     the rest evenly. table-stack keeps the standard widths there.
      Without a wrapper a table keeps the widths above at every size. */
   @media (min-width: 720px) {
     .guide__body :global(.table-detail table) { table-layout: fixed; }
@@ -327,23 +330,79 @@ const breadcrumbSchema = {
     .guide__body :global(.table-detail th), .guide__body :global(.table-detail td) { padding-left: 12px; padding-right: 12px; }
     .guide__body :global(.table-detail th:first-child) { width: 17%; }
     .guide__body :global(.table-detail th:nth-child(3)) { width: 27%; }
+    .guide__body :global(.table-compare table) { table-layout: fixed; }
+    .guide__body :global(.table-compare td:first-child) { width: auto; }
+    .guide__body :global(.table-compare th:first-child) { width: 24%; }
   }
   @media (max-width: 719px) {
-    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3))),
-    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) thead),
-    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) tbody) { display: block; }
-    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) tr) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .guide__body :global(:is(.table-detail, .table-stack, .table-compare) table:has(th:nth-child(3))),
+    .guide__body :global(:is(.table-detail, .table-stack, .table-compare) table:has(th:nth-child(3)) thead),
+    .guide__body :global(:is(.table-detail, .table-stack, .table-compare) table:has(th:nth-child(3)) tbody) { display: block; }
+    .guide__body :global(:is(.table-detail, .table-stack, .table-compare) table:has(th:nth-child(3)) tr) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .guide__body :global(.table-detail table:has(th:nth-child(3)) tr) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) th),
-    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) td) { width: auto; padding: 12px; overflow-wrap: break-word; hyphens: manual; }
-    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) th:first-child) {
+    .guide__body :global(:is(.table-detail, .table-stack, .table-compare) table:has(th:nth-child(3)) th),
+    .guide__body :global(:is(.table-detail, .table-stack, .table-compare) table:has(th:nth-child(3)) td) { width: auto; padding: 12px; overflow-wrap: break-word; hyphens: manual; }
+    .guide__body :global(:is(.table-detail, .table-stack, .table-compare) table:has(th:nth-child(3)) th:first-child) {
       position: absolute; width: 1px; height: 1px; padding: 0; border: 0;
       overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
-    .guide__body :global(:is(.table-detail, .table-stack) table:has(th:nth-child(3)) td:first-child) {
+    .guide__body :global(:is(.table-detail, .table-stack, .table-compare) table:has(th:nth-child(3)) td:first-child) {
       grid-column: 1 / -1; width: auto; padding: 9px 12px;
       background: var(--sand); border-bottom: 0;
     }
+  }
+
+  /* Two-column tables whose second column is a sentence or more (Apple Pay guide: what
+     was shared, what to do now). Wrap the table in <div class="table-band">, with a
+     blank line either side. Below 600px each row's label becomes a full-width band
+     above its text, so the text gets the whole width of a phone instead of 62% of it.
+     From 600px the table keeps the standard two columns. */
+  @media (max-width: 599px) {
+    .guide__body :global(.table-band table),
+    .guide__body :global(.table-band thead),
+    .guide__body :global(.table-band tbody),
+    .guide__body :global(.table-band tr),
+    .guide__body :global(.table-band th),
+    .guide__body :global(.table-band td) { display: block; }
+    .guide__body :global(.table-band th), .guide__body :global(.table-band td) { width: auto; padding: 12px; }
+    .guide__body :global(.table-band thead th:first-child) { padding-bottom: 0; border-bottom: 0; }
+    .guide__body :global(.table-band thead th:last-child) { padding-top: 2px; font-weight: 400; }
+    .guide__body :global(.table-band td:first-child) { width: auto; padding: 9px 12px; background: var(--sand); border-bottom: 0; }
+  }
+
+  /* Screenshots of real messages (Apple Pay guide: the scam texts). A figure holding one
+     or more phone screenshots and a caption:
+       <figure class="shots">            one screenshot, centered, phone-sized
+       <figure class="shots shots--row"> two or three, side by side from 640px wide
+     On phones the screenshots stack, each capped at 280px so the words in them stay
+     readable and one screenshot never fills the screen. Give every img its width,
+     height and a full alt that says what the message says. */
+  .guide__body :global(.shots) {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+    align-items: start;
+    margin: 28px 0;
+  }
+  .guide__body :global(.shots img) {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+  }
+  .guide__body :global(.shots figcaption) {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--gray-500);
+    text-align: center;
+  }
+  @media (min-width: 640px) {
+    .guide__body :global(.shots--row) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .guide__body :global(.shots--row:has(img:nth-of-type(2):last-of-type)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   /* Bar charts, built in HTML so the labels stay real text at phone sizes and the
