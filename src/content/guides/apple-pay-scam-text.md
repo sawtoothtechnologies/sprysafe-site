@@ -83,11 +83,18 @@ Each one names an exact dollar amount and tells you to call a number to reach Ap
 - **The heading.** "Apple Pay Security Notice," "Account Alert," or "Apple Approval Notice."
 - **The amount.** From around a hundred dollars to [many thousands](https://www.wsmv.com/2026/09/03/think-before-you-act-cybercrime-officials-warn-new-apple-pay-text-scam/).
 - **The sender.** An ordinary mobile number, sometimes with a foreign country code, or an iCloud address.
-- **The extras.** An [order ID, the city where someone "logged in,"](https://fox59.com/news/money-matters/the-apple-pay-scam-text-that-made-me-look-twice/) or a "Reply STOP to opt out" line.
+- **The extras.** An [order ID, the city where someone "logged in,"](https://fox59.com/news/money-matters/the-apple-pay-scam-text-that-made-me-look-twice/) a countdown, or a "Reply STOP to opt out" line.
 
 Versions of it have been reported since at least [April 2026](https://www.aarp.org/money/scams-fraud/iphone-apple-pay-alert/), by text and by email. Apple Pay itself isn't the problem: people who have never set it up [get the text too](https://www.reddit.com/r/Scams/comments/1vi5t7c/us_i_got_this_text_from_someone_about_apple_pay/).
 
-I've gotten one of these myself and almost called; a TV reporter in Indianapolis wrote that his "[made me look twice](https://fox59.com/news/money-matters/the-apple-pay-scam-text-that-made-me-look-twice/)."
+I've gotten one of these myself and almost called. Another arrived on December 9, 2026, while I was publishing this guide:
+
+<figure class="shots">
+<img src="/img/guides/apple-pay-scam-text/apple-pay-scam-text-payment-update.webp" alt="A scam text the author received on December 9, 2026, sent by iMessage from an iCloud address. It is headed Apple Pay, Payment Update, and reads: Your $129.89 payment to Macy's Online Store is still pending. Estimated time remaining: 30 minutes. We noticed a transaction and an unfamiliar sign-in from an iPhone 16 in Vienna, Austria. The payment is scheduled to process in approximately 30 minutes. Please review your account activity if you don't recognize either event. You authorized this purchase? No action needed. Did not authorize it? Call immediately, followed by a covered phone number. Don't wait, every minute counts. Call now before it finalizes. It is signed Apple Support, with a copyright line for Apple Inc." width="540" height="902" style="max-width: 400px;" loading="lazy" decoding="async">
+<figcaption>The text I got on December 9, 2026. I covered the sender’s name and the phone number.</figcaption>
+</figure>
+
+They're that common. A TV reporter in Indianapolis wrote that his "[made me look twice](https://fox59.com/news/money-matters/the-apple-pay-scam-text-that-made-me-look-twice/)."
 
 ## Does Apple Pay text you about a suspicious charge?
 
@@ -170,7 +177,7 @@ If they've already spoken with the caller and believe them, our guide on [what t
 <figcaption>A fourth version of the text, with “Report Junk” under it.</figcaption>
 </figure>
 
-- **In Messages:** tap "[Report Junk](https://support.apple.com/en-us/102568)" under the message.
+- **In Messages:** tap "[Report Junk](https://support.apple.com/en-us/102568)" under the message. On some devices it says "Report Spam."
 - **To Apple:** email a screenshot to reportphishing@apple.com.
 - **To your carrier:** forward the text to 7726 (SPAM).
 - **To the FTC:** [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/), especially if you lost money.
