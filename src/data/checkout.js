@@ -14,7 +14,7 @@
 // Stripe customer portal login page (portal bpc_1TvSGgA9lRL1R36SsEeeZsYA, turned on
 // December 10, 2026). A customer enters the email they paid with and Stripe emails
 // them a sign-in link, where they can update their card, see receipts, or cancel.
-// Linked from the footer, /faq, /pricing, /welcome, and /terms. getscamprep.com/manage
+// Linked from the footer, /pricing, /welcome, and /terms. getscamprep.com/manage
 // redirects here too (public/_redirects), for emails and Stripe settings.
 export const manageSubscriptionUrl = 'https://billing.stripe.com/p/login/5kQfZgejQ3Ko7Nu5JngUM00';
 
