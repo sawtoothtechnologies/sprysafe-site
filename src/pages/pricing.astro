@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import AskAi from '../components/AskAi.astro';
-import { checkoutLinks } from '../data/checkout.js';
+import { checkoutLinks, manageSubscriptionUrl } from '../data/checkout.js';
 import { faqSchema } from '../lib/faq-schema.js';
 
 // Checkout URL for a plan + billing period, falling back to the waitlist
@@ -27,7 +27,7 @@ const pricingFaqs = [
   },
   {
     q: 'Is there a contract?',
-    a: `<p>None. Plans renew automatically. Cancel anytime to stop the next renewal. Cancel within 60 days of your first payment for a full refund. After a renewal, your plan continues until the end of the paid period.</p>`,
+    a: `<p>None. Plans renew automatically. Cancel anytime from <a href="${manageSubscriptionUrl}">Manage subscription</a> to stop the next renewal. Cancel within 60 days of your first payment for a full refund. After a renewal, your plan continues until the end of the paid period.</p>`,
   },
 ];
 

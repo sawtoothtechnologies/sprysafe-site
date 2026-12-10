@@ -11,6 +11,13 @@
 // TESTING: while in Stripe test mode, paste the test-mode link URLs here,
 // verify checkout with card 4242 4242 4242 4242, then swap in the live URLs.
 
+// Stripe customer portal login page (portal bpc_1TvSGgA9lRL1R36SsEeeZsYA, turned on
+// December 10, 2026). A customer enters the email they paid with and Stripe emails
+// them a sign-in link, where they can update their card, see receipts, or cancel.
+// Linked from the footer, /faq, /pricing, /welcome, and /terms. getscamprep.com/manage
+// redirects here too (public/_redirects), for emails and Stripe settings.
+export const manageSubscriptionUrl = 'https://billing.stripe.com/p/login/5kQfZgejQ3Ko7Nu5JngUM00';
+
 export const checkoutLinks = {
   individual: {
     annual: 'https://buy.stripe.com/4gM8wOcbIcgU3xec7LgUM02',   // ScamPrep Individual — $108/year (shown as $9/mo)

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { manageSubscriptionUrl } from '../data/checkout.js';
 
 // Post-checkout page. Each Stripe Payment Link redirects here after a successful
 // payment: /welcome?plan=individual|pairs|family&session_id={CHECKOUT_SESSION_ID}.
@@ -125,8 +126,9 @@ const FORM_ACTION = 'https://formspree.io/f/mbggyean';
             <li id="next-report"><strong>Every three months,</strong> each person gets a Resilience Report showing what they've caught, and you get a copy if they choose to share it.</li>
           </ol>
           <p class="field-note field-note--quiet next-billing">
-            Your receipt email has your billing details and a link to manage your plan. Charges
-            show on your statement as SCAMPREP. Cancel within 60 days for a full refund.
+            Your receipt email has your billing details. To update your card or cancel, use
+            <a href={manageSubscriptionUrl}>Manage subscription</a>. Charges show on your
+            statement as SCAMPREP. Cancel within 60 days for a full refund.
           </p>
         </div>
 

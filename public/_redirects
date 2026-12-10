@@ -19,3 +19,9 @@
 /solutions/senior-living                /solutions 301
 /solutions/senior-living/               /solutions 301
 /solutions/senior-living/index.html     /solutions 301
+
+# Short address for the Stripe customer portal sign-in (update card, receipts,
+# cancel), for emails and the Stripe failed-payment button. 302 so it can be
+# repointed later without browsers holding on to the old target. The same URL
+# is manageSubscriptionUrl in src/data/checkout.js.
+/manage                                 https://billing.stripe.com/p/login/5kQfZgejQ3Ko7Nu5JngUM00 302

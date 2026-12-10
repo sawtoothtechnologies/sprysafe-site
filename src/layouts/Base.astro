@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { wapoSchema } from '../data/press.js';
 import { publicUrl } from '../lib/public-url.js';
+import { manageSubscriptionUrl } from '../data/checkout.js';
 import attributionScript from '../lib/attribution.js?raw';
 import manropeLatin from '../assets/fonts/manrope-latin.woff2?url';
 
@@ -167,6 +168,7 @@ const orgSchema = {
             <a href="/why-it-works">Why it works</a>
             <a href="/pricing">See plans</a>
             <a href="/stay-in-touch">Stay in touch</a>
+            <a href={manageSubscriptionUrl}>Manage subscription</a>
           </nav>
           <nav aria-label="Footer: solutions">
             <p class="footer-head">Solutions</p>

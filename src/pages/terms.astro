@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { manageSubscriptionUrl } from '../data/checkout.js';
 ---
 
 <Base
@@ -83,7 +84,7 @@ import Base from '../layouts/Base.astro';
         </li>
         <li>
           Subscriptions renew automatically until canceled. You can cancel at any time from the
-          billing portal linked in your receipt emails or by emailing
+          <a href={manageSubscriptionUrl}>Manage subscription</a> page or by emailing
           <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a>; cancellation stops
           future renewals. For annual plans, we email you 15 to 45 days before each renewal, with
           how to cancel.

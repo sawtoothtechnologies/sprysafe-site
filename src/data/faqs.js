@@ -3,6 +3,8 @@
 // Copy rules (see CLAUDE.md): no em dashes, plain language, no fear or shame
 // framing, and any mention of risk is followed by the thing to do about it.
 
+import { manageSubscriptionUrl } from './checkout.js';
+
 export const faqs = [
   {
     id: 'knows',
@@ -68,6 +70,11 @@ export const faqs = [
     id: 'cost',
     q: 'What does it cost?',
     a: `<p>$9 a month for one person, $15 for two (the Pairs plan), or $19 for up to four, billed annually. Billed monthly, they're $12, $20, and $25. Every plan carries a 60-day money-back guarantee. Financial advisors can sponsor their clients at partner pricing, starting with a founding pilot. <a href="/pricing">See pricing</a></p>`,
+  },
+  {
+    id: 'manage',
+    q: 'How do I update my card or cancel?',
+    a: `<p>Go to <a href="${manageSubscriptionUrl}">Manage subscription</a> and enter the email you used to pay. Our payment processor, Stripe, emails you a secure link where you can update your card, see your receipts, or cancel. Canceling stops the next renewal, and within 60 days of your first payment you get a full refund. You can also email <a href="mailto:hello@getscamprep.com">hello@getscamprep.com</a> and we'll take care of it.</p>`,
   },
 ];
 
