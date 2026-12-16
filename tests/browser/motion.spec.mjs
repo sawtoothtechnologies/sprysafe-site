@@ -4,12 +4,16 @@
 import { test, expect, PAGES, warnIf } from '../fixtures.mjs';
 
 // Scroll like a person reading: half a screen at a time, letting each frame render.
+// Each step is an instant jump: the site sets scroll-behavior: smooth, and a smooth
+// scrollTo every 120ms lags further and further behind, so on a long page the loop
+// ended before the viewport ever reached the bottom half (found December 16, 2026,
+// when the guides' scroll-in figures were added).
 const scrollThrough = (page) => page.evaluate(async () => {
   const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   for (let y = 0; y <= document.body.scrollHeight; y += Math.round(innerHeight / 2)) {
-    window.scrollTo(0, y); await frame(); await new Promise((r) => setTimeout(r, 120));
+    window.scrollTo({ top: y, behavior: 'instant' }); await frame(); await new Promise((r) => setTimeout(r, 120));
   }
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 });
 
 const invisibleText = () => {

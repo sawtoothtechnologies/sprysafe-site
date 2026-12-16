@@ -23,7 +23,7 @@ for (const path of PAGES) {
       await page.waitForTimeout(3500); // finished state, after entrance animations
       await page.evaluate(async () => {
         const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        for (let y = 0; y <= document.body.scrollHeight; y += Math.round(innerHeight / 2)) { window.scrollTo(0, y); await frame(); await new Promise((r) => setTimeout(r, 120)); }
+        for (let y = 0; y <= document.body.scrollHeight; y += Math.round(innerHeight / 2)) { window.scrollTo({ top: y, behavior: 'instant' }); await frame(); await new Promise((r) => setTimeout(r, 120)); }
       });
       await page.waitForTimeout(2500);
       const { violations } = await axe(page).analyze();

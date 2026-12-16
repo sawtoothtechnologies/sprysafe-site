@@ -158,6 +158,42 @@ const breadcrumbSchema = {
   </article>
 </Base>
 
+<script>
+  // Scam text examples (.sms) and screenshots (.shots) appear as they scroll into view.
+  // Plays once per figure and holds still. Skipped when the reader prefers reduced
+  // motion, and without JavaScript the figures simply show.
+  const figures = [...document.querySelectorAll('.guide__body .sms, .guide__body .shots')];
+  const stillOk = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (figures.length && stillOk && 'IntersectionObserver' in window) {
+    const pending = new Set(figures);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) show(e.target);
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    const show = (f) => {
+      f.setAttribute('data-reveal', 'in');
+      pending.delete(f);
+      io.unobserve(f);
+      if (!pending.size) window.removeEventListener('scroll', onScroll);
+    };
+    // A fast scroll or a jump link can carry a figure past the viewport between two
+    // observer checks, so on every scroll anything at or above the fold is shown too.
+    let queued = false;
+    const sweep = () => {
+      queued = false;
+      for (const f of pending) if (f.getBoundingClientRect().top < window.innerHeight * 0.9) show(f);
+    };
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(sweep);
+    };
+    figures.forEach((f) => f.setAttribute('data-reveal', ''));
+    figures.forEach((f) => io.observe(f));
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
+
+
 <style>
   .guide .wrap { max-width: calc(var(--maxw-text) + 48px); }
   .crumbs {
@@ -403,6 +439,84 @@ const breadcrumbSchema = {
   @media (min-width: 640px) {
     .guide__body :global(.shots--row) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .guide__body :global(.shots--row:has(img:nth-of-type(2):last-of-type)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* A scam text shown the way it lands on a phone (texts hub, December 16, 2026).
+     Built in HTML so the words stay real text. The sender's number is a covered block,
+     the same cover the real screenshots carry, so the two read as one set:
+       <figure class="sms"><div class="sms__phone">
+         <div class="sms__head">avatar + covered number</div>
+         <div class="sms__meta">Text Message • SMS / time</div>
+         <p class="sms__bubble">the text</p>
+         <div class="sms__note">the unknown-sender warning</div>
+       </div><figcaption>Typical wording.</figcaption></figure> */
+  .guide__body :global(.sms) {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .guide__body :global(.sms__phone) {
+    width: 100%;
+    max-width: 330px;
+    background: var(--white);
+    border: 1px solid var(--line-strong);
+    border-radius: 22px;
+    padding: 16px 14px 14px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    color: #111;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .guide__body :global(.sms__head) { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .guide__body :global(.sms__avatar) {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(#aab1c7, #8b94b6);
+    position: relative; overflow: hidden;
+  }
+  .guide__body :global(.sms__avatar::before) {
+    content: ''; position: absolute; left: 50%; top: 11px; width: 16px; height: 16px;
+    margin-left: -8px; border-radius: 50%; background: var(--white);
+  }
+  .guide__body :global(.sms__avatar::after) {
+    content: ''; position: absolute; left: 50%; top: 30px; width: 32px; height: 32px;
+    margin-left: -16px; border-radius: 50%; background: var(--white);
+  }
+  .guide__body :global(.sms__num) {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #f1f1f3; border-radius: 999px; padding: 6px 12px;
+    font-size: 0.8125rem; font-weight: 600; color: #111;
+  }
+  .guide__body :global(.sms__chev) { color: #8a8a8e; font-size: 1rem; line-height: 1; }
+  .guide__body :global(.sms__hide) {
+    display: inline-block; vertical-align: middle; width: 128px; height: 14px;
+    border-radius: 4px; background: #7a7a80;
+  }
+  .guide__body :global(.sms__hide--short) { width: 74px; height: 12px; margin-left: 1px; }
+  .guide__body :global(.sms__meta) { text-align: center; font-size: 0.6875rem; color: #8a8a8e; margin: 12px 0 10px; line-height: 1.4; }
+  .guide__body :global(.sms__bubble) {
+    background: #e9e9eb; color: #111;
+    border-radius: 18px; border-bottom-left-radius: 5px;
+    padding: 9px 13px; margin: 0 26px 0 0;
+    font-size: 0.9375rem; line-height: 1.35;
+  }
+  .guide__body :global(.sms__link) { color: #1f6feb; text-decoration: underline; overflow-wrap: anywhere; }
+  .guide__body :global(.sms__note) { font-size: 0.6875rem; color: #8a8a8e; text-align: center; margin-top: 12px; line-height: 1.35; }
+  .guide__body :global(.sms figcaption) {
+    font-size: 0.9375rem; line-height: 1.5; color: var(--gray-500); text-align: center;
+  }
+
+  /* The examples appear as the reader scrolls to them: a short fade and rise, once,
+     then still (brand motion rule). The script below marks each figure data-reveal
+     only when JavaScript runs and the reader has not asked for reduced motion, so
+     nothing is ever hidden without it. */
+  .guide__body :global([data-reveal]) { opacity: 0; transform: translateY(16px); }
+  .guide__body :global([data-reveal="in"]) {
+    opacity: 1; transform: none;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    .guide__body :global([data-reveal]) { opacity: 1; transform: none; }
   }
 
   /* Bar charts, built in HTML so the labels stay real text at phone sizes and the

@@ -62,7 +62,7 @@ sources:
     title: Change your Apple Account password
     url: https://support.apple.com/en-us/101567
     date: November 2026
-related: [geek-squad-scam-email, mcafee-scam, what-to-do-if-you-have-been-scammed, scams-targeting-older-adults]
+related: [scam-text-messages, geek-squad-scam-email, what-to-do-if-you-have-been-scammed, scams-targeting-older-adults]
 ---
 
 A text from "Apple Pay" or "Apple Support" that says a charge was flagged, paused, or restricted, and gives you a phone number to call, [is a scam](https://www.aarp.org/money/scams-fraud/iphone-apple-pay-alert/). The charge isn't real, and the number goes to a scammer. Don't call it and don't reply. To see for yourself, open the Wallet app or your bank's own app and look at your recent purchases there.
