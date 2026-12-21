@@ -64,44 +64,21 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
     </div>
   </section>
 
-  <!-- ============ WHY PRACTICES (stat band + ledger) ============ -->
+  <!-- ============ WHY ADVISORS (callout + ledger) ============ -->
   <section class="section section--paper">
     <div class="wrap">
-      <!-- The numbers open the section; heading follows them. Same three-up
-           treatment as the homepage "Why now" band. -->
-      <div class="stat-row" id="why-stats" style="margin-top: 0;">
-        <!-- 7 in 10 — ten client households, seven lit (the ones that walk) -->
-        <div class="stat-col">
-          <div class="stat-line">
-            <span class="stat__num">7 in 10</span>
-            <p class="stat__label">heirs switch advisors after inheriting</p>
-          </div>
-          <div class="stat__graphic dots" aria-hidden="true">
-            <span class="dot dot--on"></span><span class="dot dot--on"></span><span class="dot dot--on"></span>
-            <span class="dot dot--on"></span><span class="dot dot--on"></span><span class="dot dot--on"></span>
-            <span class="dot dot--on"></span>
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          </div>
-        </div>
-
-        <!-- 12,000+ -->
-        <div class="stat-col">
-          <div class="stat-line">
-            <span class="stat__num">12,000+</span>
-            <p class="stat__label">people lost $100k+ each to fraud in 2025</p>
-          </div>
-        </div>
-
-        <!-- $124T -->
-        <div class="stat-col">
-          <div class="stat-line">
-            <span class="stat__num">$124T</span>
-            <p class="stat__label">changing hands in the great wealth transfer</p>
-          </div>
-        </div>
+      <!-- One figure opens the section as a callout, with the dashed connector
+           pointing down at the heading it supports (same grammar as the report
+           band's callouts). -->
+      <div class="annot annot--lead">
+        <p class="annot__chip">
+          <span class="annot__num">12,000+</span>
+          <span>people lost $100k+ each to fraud in 2025</span>
+        </p>
+        <span class="annot__line" aria-hidden="true"></span>
       </div>
 
-      <div style="margin-top: 48px;">
+      <div>
         <p class="kicker">Why advisors use ScamPrep</p>
         <!-- max-width tuned so the line breaks in two on desktop; balance evens the split. -->
         <h2 style="max-width: 38rem;">One convincing scam can undo a decade of careful planning.</h2>
@@ -110,18 +87,18 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
       <ul class="why-list">
         <li>
           <h3><span class="blip" aria-hidden="true"></span>Differentiate your firm from the pack</h3>
-          <p>Show clients and their families you care about their whole financial life, beyond rates and returns. Scam-defense training makes that visible.</p>
+          <p>Show clients and their families you care about their whole financial life, beyond rates and returns. Plus, give them a benefit few firms offer: scam-defense training.</p>
         </li>
         <li>
           <h3><span class="blip" aria-hidden="true"></span>Keep assets through the wealth transfer</h3>
-          <p>When assets pass to the next generation, the financial advisor usually doesn't. The Resilience Report puts your firm’s name in front of clients' adult children every quarter, with good news about their parents and proof you're protecting what the family has built.</p>
+          <p>Seven in ten heirs switch advisors after inheriting, and $124 trillion is on its way to them. The Resilience Report puts your firm’s name in front of clients' adult children every quarter, with good news about their parents and proof you're protecting what the family has built.</p>
         </li>
         <li>
-          <h3><span class="blip" aria-hidden="true"></span>Protect AUM</h3>
-          <p>More than twelve thousand people reported losing $100k+ each to fraud in 2025. Trained clients lower the odds of devastating losses and unexpected hits to your bottom line.</p>
+          <h3><span class="blip" aria-hidden="true"></span>Protect AUM against scams</h3>
+          <p>When a client loses six figures to a scam, that money leaves your book for good. Trained clients lower the odds of devastating losses and unexpected hits to your bottom line.</p>
         </li>
         <li>
-          <h3><span class="blip" aria-hidden="true"></span>Save time</h3>
+          <h3><span class="blip" aria-hidden="true"></span>Save your team time</h3>
           <p>Talking clients out of scams, or supporting them through the fallout, can take days or weeks. Trained clients give your team those hours back.</p>
         </li>
       </ul>
@@ -140,8 +117,8 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
         </p>
         <ul class="deliv-list">
           <li><strong>Helpful news, on a schedule.</strong> Most alerts arrive after something goes wrong. ScamPrep provides recurring proof clients are getting harder to fool.</li>
-          <li><strong>Your name on every one.</strong> Each report is white-labeled with your firm and, if clients and their heirs choose, lands in their inboxes.</li>
-          <li><strong>Your view stays aggregate:</strong> overall participation and catch rates.</li>
+          <li><strong>Your name on every one.</strong> Each report is white-labeled with your firm and, lands in family inboxes once they opt in.</li>
+          <li><strong>Your view stays aggregate:</strong> overall participation and catch rates, so you never get into the weeds.</li>
         </ul>
       </div>
       <div class="report-band__stage">
@@ -178,12 +155,12 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
            Without JS every panel renders open, so nothing is ever hidden. -->
       <div class="runs" id="runs">
         <button type="button" class="runs__panel" aria-expanded="true">
-          <span class="runs__title">Folds into your tools and onboarding<span class="runs__plus" aria-hidden="true">+</span></span>
+          <span class="runs__title">Folds into your tools<span class="runs__plus" aria-hidden="true">+</span></span>
           <span class="runs__body"><span>Enrollment integrates simply into your client onboarding and takes two minutes to complete. Benefits compound from there. No CRM integration needed.</span></span>
         </button>
         <button type="button" class="runs__panel" aria-expanded="true">
           <span class="runs__title">Nothing for your staff to run<span class="runs__plus" aria-hidden="true">+</span></span>
-          <span class="runs__body"><span>ScamPrep handles scam drills, in-the-moment coaching, and briefings on the newest scams.</span></span>
+          <span class="runs__body"><span>ScamPrep handles every scam drill, in-the-moment coaching session, and briefing on the newest scams. Your staff never sends a drill or fields an alert.</span></span>
         </button>
         <button type="button" class="runs__panel" aria-expanded="true">
           <span class="runs__title">Clean on compliance<span class="runs__plus" aria-hidden="true">+</span></span>
@@ -309,30 +286,15 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
     margin-inline: auto;
   }
 
-  /* Solutions figures ("12,000+", "7 in 10") run wider than the homepage's
-     ("71%", "$38k"), so label wrap counts can drift apart between columns.
-     A uniform line-box keeps all three numbers and the dots/trace row on
-     identical baselines at every width; balance evens the label lines. */
-  @media (min-width: 880px) {
-    #why-stats .stat-line { min-height: 92px; }
+  /* Lead callout: the one figure above the section heading, connector
+     pointing down at it. Shares the chip and line styles with the report band. */
+  .annot--lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 14px;
   }
-  #why-stats .stat__label { text-wrap: balance; }
-
-  /* Why-practices stat band — same dot treatment as the homepage "Why now"
-     band (CSS mirrored from index.astro). */
-  .dots { display: flex; gap: 9px; align-items: center; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #b5b0a6; }
-  .dot--on { background: var(--amber); border-color: var(--amber); }
-  .stats--anim .dot--on { opacity: 0.25; }
-  /* The lit dots count up once, then stay lit. Nothing loops. */
-  .stats--play .dot--on { animation: dotOn 0.45s ease-out both; }
-  .stats--play .dot--on:nth-child(2) { animation-delay: 0.25s; }
-  .stats--play .dot--on:nth-child(3) { animation-delay: 0.5s; }
-  .stats--play .dot--on:nth-child(4) { animation-delay: 0.75s; }
-  .stats--play .dot--on:nth-child(5) { animation-delay: 1s; }
-  .stats--play .dot--on:nth-child(6) { animation-delay: 1.25s; }
-  .stats--play .dot--on:nth-child(7) { animation-delay: 1.5s; }
-  @keyframes dotOn { from { opacity: 0.25; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+  .annot--lead .annot__line { height: 28px; margin: 8px 0 0 24px; }
 
   /* ---------- Report band. Inverted from the homepage's: the artifact is
      large and carries the co-branding as a letterhead; one loud tag above,
@@ -676,27 +638,6 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
 </style>
 
 <script>
-  // Why-practices stat band — the dot pictograph is armed and played on scroll
-  // into view (same behavior as the home "Why now" band). Markup ships the
-  // final state, so no-JS and reduced-motion visitors see everything.
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const band = document.getElementById('why-stats');
-  if (band && 'IntersectionObserver' in window && !reduceMotion) {
-    band.classList.add('stats--anim');
-    const bandIo = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            band.classList.add('stats--play');
-            bandIo.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
-    bandIo.observe(band);
-  }
-
   // "Runs itself" panels — titles first; detail on hover (pointer devices),
   // tap (touch), or keyboard focus. Without JS all panels stay open.
   const runs = document.getElementById('runs');
