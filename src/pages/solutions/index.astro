@@ -70,10 +70,13 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
       <!-- One figure opens the section as a callout, with the dashed connector
            pointing down at the heading it supports (same grammar as the report
            band's callouts). -->
-      <div class="annot annot--lead" id="why-lead">
-        <p class="annot__chip">
-          <span class="annot__num" id="why-count" data-count="12444">12,444</span>
-          <span>people 60 and older lost $100k+ each to fraud in 2025</span>
+      <!-- One figure opens the section, set like the homepage stat numbers
+           (no box, no motion), with the dashed connector pointing down at
+           the heading it supports. -->
+      <div class="lead-fig">
+        <p class="stat-line lead-fig__line">
+          <span class="stat__num">12,444</span>
+          <span class="stat__label">people 60+ lost $100k+ each to fraud in ’25</span>
         </p>
         <span class="annot__line" aria-hidden="true"></span>
       </div>
@@ -91,7 +94,7 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
         </li>
         <li>
           <h3><span class="blip" aria-hidden="true"></span>Keep assets through the wealth transfer</h3>
-          <p>Seven in ten heirs switch advisors after inheriting, and $124 trillion is about to change hands. The Resilience Report puts your firm’s name in front of clients' adult children every quarter, with good news about their parents and proof you're protecting what the family has built.</p>
+          <p>Seven in ten heirs switch advisors. The Resilience Report puts your firm’s name in front of clients' adult children every quarter, with proof you're protecting what the family has built.</p>
         </li>
         <li>
           <h3><span class="blip" aria-hidden="true"></span>Protect AUM against scams</h3>
@@ -278,18 +281,17 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
     margin-inline: auto;
   }
 
-  /* Lead callout: the one figure above the section heading, connector
-     pointing down at it. Shares the chip and line styles with the report band. */
-  .annot--lead {
+  /* Lead figure: the one number above the section heading, connector
+     pointing down at it. Number and label reuse the homepage stat styles. */
+  .lead-fig {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     margin-bottom: 14px;
   }
-  .annot--lead .annot__line { height: 28px; margin: 8px 0 0 24px; }
-  /* The caption has to read, not just the number. */
-  .annot--lead .annot__chip { font-size: 1.0625rem; color: var(--ink); padding: 12px 16px; gap: 12px; }
-  .annot--lead .annot__num { font-size: 1.6rem; min-width: 5.2ch; }
+  .lead-fig__line { margin: 0; }
+  .lead-fig .stat__label { max-width: 22rem; text-wrap: balance; }
+  .lead-fig .annot__line { height: 28px; margin: 10px 0 0 8px; }
 
   /* ---------- Report band. Inverted from the homepage's: the artifact is
      large and carries the co-branding as a letterhead; one loud tag above,
@@ -633,34 +635,6 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
 </style>
 
 <script>
-  // Lead figure — counts up once when it scrolls into view, then holds.
-  // Markup ships the final number, so no-JS and reduced-motion visitors see it as is.
-  const countEl = document.getElementById('why-count');
-  const leadWrap = document.getElementById('why-lead');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (countEl && leadWrap && 'IntersectionObserver' in window && !reduceMotion) {
-    const target = Number(countEl.dataset.count);
-    const fmt = (n) => Math.round(n).toLocaleString('en-US');
-    countEl.textContent = fmt(0);
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        io.unobserve(entry.target);
-        const duration = 1400;
-        let start;
-        const step = (now) => {
-          if (start === undefined) start = now;
-          const t = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          countEl.textContent = fmt(target * eased);
-          if (t < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.4 });
-    io.observe(leadWrap);
-  }
-
   // "Runs itself" panels — titles first; detail on hover (pointer devices),
   // tap (touch), or keyboard focus. Without JS all panels stay open.
   const runs = document.getElementById('runs');
