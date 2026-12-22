@@ -73,7 +73,7 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
       <div class="lead-fig">
         <p class="annot__chip lead-fig__chip">
           <span class="annot__num">12,444</span>
-          <span>older adults <strong>lost $100k+ each</strong> in ’25</span>
+          <span>older adults lost<br class="lead-fig__br" /> $100k+ each in ’25</span>
         </p>
         <span class="annot__line" aria-hidden="true"></span>
       </div>
@@ -287,7 +287,9 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
     margin-bottom: 14px;
   }
   .lead-fig__chip { gap: 12px; }
-  .lead-fig__chip strong { font-weight: 800; color: var(--ink); }
+  /* Phone: break after "lost" so the two caption lines come out even. */
+  .lead-fig__br { display: none; }
+  @media (max-width: 519px) { .lead-fig__br { display: inline; } }
   .lead-fig .annot__line { height: 28px; margin: 10px 0 0 24px; }
 
   /* ---------- Report band. Inverted from the homepage's: the artifact is
