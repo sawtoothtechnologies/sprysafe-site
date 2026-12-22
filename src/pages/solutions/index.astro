@@ -428,9 +428,6 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
   .runs { display: grid; gap: 14px; margin-top: 36px; }
   @media (min-width: 760px) {
     .runs { grid-template-columns: 1fr 1fr; align-items: start; }
-    /* Reserve two title lines so a one-line title ("Clean on compliance")
-       doesn't leave its panel shorter than its neighbors, closed or open. */
-    .runs__title { min-height: 2.6em; }
   }
   @media (min-width: 1040px) { .runs { grid-template-columns: repeat(3, 1fr); } }
   .runs__panel {
