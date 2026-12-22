@@ -70,10 +70,10 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
       <!-- One figure opens the section as a callout, with the dashed connector
            pointing down at the heading it supports (same grammar as the report
            band's callouts). -->
-      <div class="annot annot--lead">
+      <div class="annot annot--lead" id="why-lead">
         <p class="annot__chip">
-          <span class="annot__num">12,000+</span>
-          <span>people lost $100k+ each to fraud in 2025</span>
+          <span class="annot__num" id="why-count" data-count="12444">12,444</span>
+          <span>people 60 and older lost $100k+ each to fraud in 2025</span>
         </p>
         <span class="annot__line" aria-hidden="true"></span>
       </div>
@@ -87,7 +87,7 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
       <ul class="why-list">
         <li>
           <h3><span class="blip" aria-hidden="true"></span>Differentiate your firm from the pack</h3>
-          <p>Show clients and their families you care about their whole financial life, beyond rates and returns. Plus, give them a benefit they'll use: scam-defense training.</p>
+          <p>Show clients and their families you care about their whole financial life, beyond rates and returns. Plus, give them a benefit they'll appreciate: scam-defense training.</p>
         </li>
         <li>
           <h3><span class="blip" aria-hidden="true"></span>Keep assets through the wealth transfer</h3>
@@ -113,12 +113,12 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
         <p class="kicker">The deliverable</p>
         <h2>A quarterly report with your name on it</h2>
         <p class="lede">
-          Every three months your client and their chosen family members receive a one-page Resilience Report: what was practiced, what was caught, and what comes next.
+          Each quarter, your client and their family get a one-page Resilience Report: what was practiced, what was caught, and what's next.
         </p>
         <ul class="deliv-list">
-          <li><strong>Helpful news, on a schedule.</strong> Most alerts arrive after something goes wrong. ScamPrep provides recurring proof clients are getting harder to fool.</li>
-          <li><strong>Your name on every one.</strong> Each report is white-labeled with your firm and lands in family inboxes once they opt in.</li>
-          <li><strong>Your view stays aggregate:</strong> overall participation and catch rates, so you never get into the weeds.</li>
+          <li><strong>Helpful news, on a schedule.</strong> Most alerts arrive after something goes wrong. ScamPrep sends steady proof clients are getting harder to fool.</li>
+          <li><strong>Your firm on every one.</strong> Each report is white-labeled with your firm and lands in family inboxes once they opt in.</li>
+          <li><strong>Your view stays aggregate.</strong> You get overall participation and catch rates, so you never need to get into the weeds.</li>
         </ul>
       </div>
       <div class="report-band__stage">
@@ -164,7 +164,7 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
         </button>
         <button type="button" class="runs__panel" aria-expanded="true">
           <span class="runs__title">Clean on compliance<span class="runs__plus" aria-hidden="true">+</span></span>
-          <span class="runs__body"><span>ScamPrep never touches money, accounts, or core systems. There’s no managing integrations, data feeds, or client credentials. Vendor review stays short.</span></span>
+          <span class="runs__body"><span>ScamPrep never touches money, accounts, or core systems. There’s no managing integrations or client credentials. Vendor review stays short.</span></span>
         </button>
       </div>
 
@@ -175,8 +175,8 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
   <section class="section--tight section">
     <div class="wrap center">
       <p class="lede" style="max-width: 48rem; margin-inline: auto;">
-        A 2024 federal research review found one-time scam education fades within weeks. A University of Florida study showed performance on safe practice drills predicts real-world risk. ScamPrep uses the same simulate-coach-measure loop enterprise security teams have run for years.
-        <a href="/why-it-works">Read the full case</a>
+        Research finds one-time scam education fades within weeks, while drill performance predicts real-world risk.
+        <a href="/why-it-works">Read why it works</a>
       </p>
     </div>
   </section>
@@ -232,16 +232,8 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
       <div class="price-open">
         <div>
           <h2>Simple, volume-based pricing</h2>
-          <ul class="price-points">
-            <li>
-              <strong>Firm-sponsored.</strong> You cover enrollment for the clients you choose, at partner pricing.
-            </li>
-            <li>
-              <strong>Firm-referred.</strong> Families pay for their own plan at a discounted rate. Your firm still gets the white-labeled Resilience Report.
-            </li>
-          </ul>
-          <p class="price-points__note">
-            Every founding pilot starts firm-sponsored at the founding-partner rate, then you pick the model that fits.
+          <p class="price-points__model">
+            Your firm covers enrollment for the clients you choose, at partner pricing. Founding pilots run at the founding-partner rate.
           </p>
           <p class="price-points__house">
             <strong>On the house:</strong> every founding partner gets ScamPrep for their own
@@ -295,6 +287,9 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
     margin-bottom: 14px;
   }
   .annot--lead .annot__line { height: 28px; margin: 8px 0 0 24px; }
+  /* The caption has to read, not just the number. */
+  .annot--lead .annot__chip { font-size: 1.0625rem; color: var(--ink); padding: 12px 16px; gap: 12px; }
+  .annot--lead .annot__num { font-size: 1.6rem; min-width: 5.2ch; }
 
   /* ---------- Report band. Inverted from the homepage's: the artifact is
      large and carries the co-branding as a letterhead; one loud tag above,
@@ -547,10 +542,10 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
     background: var(--amber);
   }
   .price-points strong { color: var(--ink); }
-  .price-points__note {
-    margin: 18px 0 0;
-    font-size: 0.95rem;
-    color: var(--gray-500);
+  .price-points__model {
+    margin: 22px 0 0;
+    font-size: 1.0625rem;
+    color: var(--gray-700);
   }
   .price-points__house {
     margin: 22px 0 0;
@@ -638,6 +633,34 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
 </style>
 
 <script>
+  // Lead figure — counts up once when it scrolls into view, then holds.
+  // Markup ships the final number, so no-JS and reduced-motion visitors see it as is.
+  const countEl = document.getElementById('why-count');
+  const leadWrap = document.getElementById('why-lead');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (countEl && leadWrap && 'IntersectionObserver' in window && !reduceMotion) {
+    const target = Number(countEl.dataset.count);
+    const fmt = (n) => Math.round(n).toLocaleString('en-US');
+    countEl.textContent = fmt(0);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        const duration = 1400;
+        let start;
+        const step = (now) => {
+          if (start === undefined) start = now;
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          countEl.textContent = fmt(target * eased);
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    io.observe(leadWrap);
+  }
+
   // "Runs itself" panels — titles first; detail on hover (pointer devices),
   // tap (touch), or keyboard focus. Without JS all panels stay open.
   const runs = document.getElementById('runs');
