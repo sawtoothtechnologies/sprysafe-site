@@ -67,16 +67,13 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
   <!-- ============ WHY ADVISORS (callout + ledger) ============ -->
   <section class="section section--paper">
     <div class="wrap">
-      <!-- One figure opens the section as a callout, with the dashed connector
-           pointing down at the heading it supports (same grammar as the report
-           band's callouts). -->
-      <!-- One figure opens the section, set like the homepage stat numbers
-           (no box, no motion), with the dashed connector pointing down at
-           the heading it supports. -->
+      <!-- One figure opens the section as a chip callout (same grammar as the
+           report band's callouts), with the dashed connector pointing down at
+           the heading it supports. No motion. -->
       <div class="lead-fig">
-        <p class="stat-line lead-fig__line">
-          <span class="stat__num">12,444</span>
-          <span class="stat__label">people 60+ lost $100k+ each to fraud in ’25</span>
+        <p class="annot__chip lead-fig__chip">
+          <span class="annot__num">12,444</span>
+          <span>people 60+ lost $100k+ each to fraud in ’25</span>
         </p>
         <span class="annot__line" aria-hidden="true"></span>
       </div>
@@ -281,17 +278,16 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
     margin-inline: auto;
   }
 
-  /* Lead figure: the one number above the section heading, connector
-     pointing down at it. Number and label reuse the homepage stat styles. */
+  /* Lead figure: one chip above the section heading, connector pointing
+     down at it. Reuses the report band's chip styles. */
   .lead-fig {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     margin-bottom: 14px;
   }
-  .lead-fig__line { margin: 0; }
-  .lead-fig .stat__label { max-width: 22rem; text-wrap: balance; }
-  .lead-fig .annot__line { height: 28px; margin: 10px 0 0 8px; }
+  .lead-fig__chip { gap: 12px; }
+  .lead-fig .annot__line { height: 28px; margin: 10px 0 0 24px; }
 
   /* ---------- Report band. Inverted from the homepage's: the artifact is
      large and carries the co-branding as a letterhead; one loud tag above,
