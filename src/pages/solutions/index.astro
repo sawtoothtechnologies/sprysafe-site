@@ -52,7 +52,7 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
       <p class="kicker">For financial advisors</p>
       <h1 class="soln-hero__title">Defend your clients against scams and set your firm apart.</h1>
       <p class="lede" style="margin-inline: auto;">
-        Train clients to catch scams before money moves, protecting their financial well-being, defending your fees, and building a bridge to the next generation.
+        ScamPrep sends your clients realistic practice scams and coaches them the moment they slip, so they catch the real thing before money moves. You protect their financial well-being, defend your fees, and build a bridge to the next generation.
       </p>
       <div class="btn-row" style="justify-content: center; margin-top: 30px;">
         <a class="btn btn--primary" href={partnerCall}>Book a 20-minute call</a>
@@ -103,6 +103,31 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
         </li>
       </ul>
 
+    </div>
+  </section>
+
+  <!-- ============ WHAT CLIENTS EXPERIENCE ============ -->
+  <!-- Three numbered cards naming the mechanism before the report band
+       explains the deliverable. Numbers, not blips, so the strip reads as
+       a sequence rather than a second benefits list. -->
+  <section class="section section--tight" id="experience">
+    <div class="wrap">
+      <p class="kicker">What your clients experience</p>
+      <ol class="exp-list">
+        <li>
+          <h3>Realistic practice scams</h3>
+          <p>Gentle drills by text, email, and phone that mirror the scams aimed at older adults this month.</p>
+        </li>
+        <li>
+          <h3>Coaching in the moment</h3>
+          <p>Anyone who slips gets a private, 30-second lesson. No shame, no score.</p>
+        </li>
+        <li>
+          <h3>Briefings on the newest scams</h3>
+          <p>Short reads on what is newly circulating and the tells to watch for, sent while the scam is still new.</p>
+        </li>
+      </ol>
+      <p class="exp-link"><a href="/how-it-works">See a drill up close</a></p>
     </div>
   </section>
 
@@ -276,6 +301,35 @@ const partnerCall = 'https://cal.com/scamprep/partner-call';
     font-size: clamp(1.9rem, 4.2vw, 3rem);
     max-width: 54rem;
     margin-inline: auto;
+  }
+
+  /* What clients experience: three numbered cards between the why list and
+     the report band. Same rule-and-heading grammar as the why list, with
+     1 2 3 in place of the blips. */
+  .exp-list {
+    list-style: none;
+    counter-reset: exp;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 48px;
+  }
+  .exp-list li { counter-increment: exp; border-top: 1px solid var(--divider); padding-top: 18px; }
+  .exp-list h3 { display: flex; align-items: baseline; gap: 12px; font-size: 1.15rem; margin: 0 0 8px; }
+  .exp-list h3::before {
+    content: counter(exp);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.9375rem;
+    color: var(--amber-text);
+    flex: none;
+  }
+  .exp-list p { margin: 0; font-size: 1rem; color: var(--gray-700); }
+  .exp-link { margin: 22px 0 0; font-size: 1rem; }
+  .exp-link a { font-weight: 700; color: var(--amber-text); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 759px) {
+    .exp-list { grid-template-columns: 1fr; gap: 18px; }
   }
 
   /* Lead figure: one chip above the section heading, connector pointing
