@@ -189,6 +189,9 @@ const breadcrumbSchema = {
     };
     figures.forEach((f) => f.setAttribute('data-reveal', ''));
     figures.forEach((f) => io.observe(f));
+    // A keyboard user can Tab into a link inside a figure (a caption's source link)
+    // before scrolling to it, so focus inside a figure shows it at once (Dec 23, 2026).
+    figures.forEach((f) => f.addEventListener('focusin', () => show(f)));
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 </script>
@@ -558,6 +561,7 @@ const breadcrumbSchema = {
      only when JavaScript runs and the reader has not asked for reduced motion, so
      nothing is ever hidden without it. */
   .guide__body :global([data-reveal]) { opacity: 0; transform: translateY(16px); }
+  .guide__body :global([data-reveal]:focus-within) { opacity: 1; transform: none; }
   .guide__body :global([data-reveal="in"]) {
     opacity: 1; transform: none;
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
