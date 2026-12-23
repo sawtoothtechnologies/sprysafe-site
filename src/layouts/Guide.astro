@@ -159,7 +159,7 @@ const breadcrumbSchema = {
 </Base>
 
 <script>
-  // Scam text examples (.sms) and screenshots (.shots) appear as they scroll into view.
+  // Scam text examples (.sms, including game chats) and screenshots (.shots) appear as they scroll into view.
   // Plays once per figure and holds still. Skipped when the reader prefers reduced
   // motion, and without JavaScript the figures simply show.
   const figures = [...document.querySelectorAll('.guide__body .sms, .guide__body .shots')];
@@ -505,6 +505,53 @@ const breadcrumbSchema = {
   .guide__body :global(.sms figcaption) {
     font-size: 0.9375rem; line-height: 1.5; color: var(--gray-500); text-align: center;
   }
+
+  /* A game-app chat (Words With Friends guide, December 23, 2026): the same phone panel
+     as .sms with several bubbles in a row, read as one conversation. Same reveal. */
+  .guide__body :global(.sms--chat .sms__bubble + .sms__bubble) { margin-top: 8px; }
+  .guide__body :global(.sms--chat .sms__bubble) { margin-right: 34px; }
+
+  /* A strip of short labels for the steps of a scam (Words With Friends guide: seven
+     steps). Plain list markup so it reads as text; numbered chips that wrap on phones.
+       <ol class="strip" aria-label="..."><li>Invite</li>...</ol> */
+  .guide__body :global(.strip) {
+    list-style: none;
+    counter-reset: strip;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 20px 0 24px;
+  }
+  .guide__body :global(.strip li) {
+    counter-increment: strip;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 12px 6px 6px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink-2);
+  }
+  .guide__body :global(.strip li::before) {
+    content: counter(strip);
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--amber-tint);
+    color: var(--amber-deep);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .guide__body :global(.strip li:last-child) { background: var(--glow); border-color: var(--amber); }
 
   /* The examples appear as the reader scrolls to them: a short fade and rise, once,
      then still (brand motion rule). The script below marks each figure data-reveal
